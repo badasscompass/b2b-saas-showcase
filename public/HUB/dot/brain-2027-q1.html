@@ -422,54 +422,114 @@ fieldset.field{border:0;padding:0;margin:0 0 18px}
     </div>
     <div>
       <form class="form" id="prijedlog-form" novalidate>
-        <div class="row-2">
-          <div class="field">
-            <label for="f-naslov">Naslov aktivnosti <span class="req">*</span></label>
-            <input id="f-naslov" name="naslov" type="text" required placeholder="npr. Sat književnosti uz ChatGPT">
-          </div>
-          <div class="field">
-            <label for="f-format">Format</label>
-            <select id="f-format" name="format">
-              <option value="">— odaberi —</option>
-              <option>Predavanje</option>
-              <option>Radionica</option>
-              <option>Panel / okrugli stol</option>
-              <option>Praktikum</option>
-              <option>Webinar</option>
-              <option>Nešto drugo</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-opis">Kratki opis <span class="req">*</span></label>
-          <span class="hint">Opišite vezu s izazovom kvartala (maks. 300 znakova)</span>
-          <textarea id="f-opis" name="opis" required maxlength="400" oninput="countChars(this)" placeholder="O čemu je riječ, kome je namijenjeno i kako se veže uz pitanje pedagoške odgovornosti u radu s AI alatima."></textarea>
-          <div class="char-row" id="char-ct">0 / 300</div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="f-datum">Predloženi datum</label>
-            <input id="f-datum" name="datum" type="date" min="2027-01-01" max="2027-03-31">
-          </div>
-          <div class="field">
-            <label for="f-grad">Grad / lokacija</label>
-            <select id="f-grad" name="grad">
-              <option value="">— odaberi —</option>
-              <option>Zagreb</option><option>Osijek</option><option>Rijeka</option><option>Split</option>
-              <option>Online</option><option>Drugi grad</option>
-            </select>
-          </div>
-        </div>
+
+        <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 14px">1 · Predlagatelj</p>
         <div class="row-2">
           <div class="field">
             <label for="f-ime">Ime i prezime <span class="req">*</span></label>
             <input id="f-ime" name="ime" type="text" autocomplete="name" required placeholder="npr. Maja Horvat">
           </div>
           <div class="field">
-            <label for="f-email">E-pošta (AAI@EduHr ili CARNET)</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="korisnik@skola.hr">
+            <label for="f-ustanova">Ustanova / tvrtka <span class="req">*</span></label>
+            <input id="f-ustanova" name="ustanova" type="text" required placeholder="npr. OŠ Retfala Osijek">
           </div>
         </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="f-uloga">Uloga <span class="req">*</span></label>
+            <select id="f-uloga" name="uloga" required>
+              <option value="">— odaberi —</option>
+              <option>Učitelj / nastavnik razredne nastave</option>
+              <option>Učitelj / nastavnik predmetne nastave</option>
+              <option>Nastavnik srednje škole</option>
+              <option>Odgajatelj / pedagog vrtića</option>
+              <option>Stručni suradnik</option>
+              <option>Ravnatelj / voditeljica</option>
+              <option>Istraživač / akademska zajednica</option>
+              <option>CARNET suradnik</option>
+              <option>Ostalo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-kontakt">E-pošta (kontakt) <span class="req">*</span></label>
+            <input id="f-kontakt" name="kontakt" type="email" autocomplete="email" required placeholder="korisnik@skola.hr">
+          </div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid #e8e8e8;margin:8px 0 20px">
+        <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 14px">2 · Tema aktivnosti</p>
+        <div class="field">
+          <label for="f-naslov">Naslov <span class="req">*</span></label>
+          <input id="f-naslov" name="naslov" type="text" required placeholder="npr. Sat književnosti uz ChatGPT — što učenici zaista napišu sami?">
+        </div>
+        <div class="field">
+          <label for="f-opis">Kratki opis <span class="req">*</span></label>
+          <span class="hint">O čemu je riječ, kome je namijenjeno i kako se veže uz izazov kvartala (maks. 500 znakova)</span>
+          <textarea id="f-opis" name="opis" required maxlength="600" oninput="countChars(this,'char-ct',500)" rows="4" placeholder="Opišite aktivnost i njenu vezu s pitanjem pedagoške odgovornosti u radu s AI alatima."></textarea>
+          <div class="char-row" id="char-ct">0 / 500</div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid #e8e8e8;margin:8px 0 20px">
+        <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 14px">3 · Pedagoška vrijednost</p>
+        <div class="field">
+          <label for="f-pedagoska">Koji problem u nastavi ili učenju ova aktivnost rješava? <span class="req">*</span></label>
+          <textarea id="f-pedagoska" name="pedagoska" required rows="3" placeholder="npr. Nastavnici nemaju zajednički okvir za ocjenjivanje radova nastalih uz pomoć AI — ova radionica nudi praktičan pristup koji se može odmah primijeniti."></textarea>
+        </div>
+
+        <hr style="border:0;border-top:1px solid #e8e8e8;margin:8px 0 20px">
+        <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 14px">4 · Oblik i publika</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="f-oblik">Oblik aktivnosti <span class="req">*</span></label>
+            <select id="f-oblik" name="oblik" required>
+              <option value="">— odaberi —</option>
+              <option>Demonstracija</option>
+              <option>Radionica</option>
+              <option>Interesna skupina (working group)</option>
+              <option>Panel / okrugli stol</option>
+              <option>Webinar</option>
+              <option>Drugo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-sudionici">Okvirni broj sudionika</label>
+            <select id="f-sudionici" name="sudionici">
+              <option value="">— odaberi —</option>
+              <option>Do 10</option>
+              <option>10 – 30</option>
+              <option>30 – 60</option>
+              <option>Više od 60</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-publika">Ciljana publika</label>
+          <input id="f-publika" name="publika" type="text" placeholder="npr. Učitelji predmetne nastave OŠ i SŠ koji već koriste AI alate">
+        </div>
+
+        <hr style="border:0;border-top:1px solid #e8e8e8;margin:8px 0 20px">
+        <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:0 0 14px">5 · Lokacija i resursi</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="f-lokacija">Željena lokacija</label>
+            <select id="f-lokacija" name="lokacija">
+              <option value="">— odaberi —</option>
+              <option>Zagreb</option><option>Osijek</option><option>Rijeka</option><option>Split</option>
+              <option>Online</option><option>Bez preferencije</option><option>Drugi grad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-razdoblje">Željeno razdoblje</label>
+            <input id="f-razdoblje" name="razdoblje" type="text" placeholder="npr. veljača 2027. ili Q1 2027.">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-resursi">Potrebni resursi i oprema</label>
+          <span class="hint">Npr. projektor, učionica s računalima, pristup internetu, posebni alati…</span>
+          <textarea id="f-resursi" name="resursi" rows="2" placeholder="Navedite što je potrebno za izvođenje aktivnosti."></textarea>
+        </div>
+
+        <hr style="border:0;border-top:1px solid #e8e8e8;margin:8px 0 20px">
         <label class="opt" style="margin-bottom:18px">
           <input type="checkbox" name="privola" required>
           <span>Suglasan/na sam da se podaci koriste za kontakt u vezi s programom BrAIn u skladu s <a href="https://www.hr/" style="color:var(--link)">pravilima privatnosti</a>. <span class="req">*</span></span>
@@ -562,9 +622,9 @@ function filter(btn, src) {
   empty.style.display=visible===0?'block':'none';
 }
 
-function countChars(el){
-  var max=300, len=el.value.length;
-  var ct=document.getElementById('char-ct');
+function countChars(el, ctId, max){
+  var len=el.value.length;
+  var ct=document.getElementById(ctId);
   ct.textContent=len+' / '+max;
   ct.className='char-row'+(len>max?' over':'');
 }
@@ -573,16 +633,26 @@ document.getElementById('prijedlog-form').addEventListener('submit',function(e){
   e.preventDefault();
   var err=document.getElementById('form-err');
   err.style.display='none';
+  var ime=document.getElementById('f-ime').value.trim();
+  var ustanova=document.getElementById('f-ustanova').value.trim();
+  var uloga=document.getElementById('f-uloga').value;
+  var kontakt=document.getElementById('f-kontakt').value.trim();
   var naslov=document.getElementById('f-naslov').value.trim();
   var opis=document.getElementById('f-opis').value.trim();
-  var ime=document.getElementById('f-ime').value.trim();
-  if(!naslov||!opis||!ime){
-    err.textContent='Molimo ispunite obavezna polja: naslov, opis i ime.';
+  var pedagoska=document.getElementById('f-pedagoska').value.trim();
+  var oblik=document.getElementById('f-oblik').value;
+  if(!ime||!ustanova||!uloga||!kontakt||!naslov||!opis||!pedagoska||!oblik){
+    err.textContent='Molimo ispunite sva obavezna polja (označena zvjezdicom).';
     err.style.display='block';
     return;
   }
-  if(opis.length>300){
-    err.textContent='Opis je predug — skratite na 300 znakova.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kontakt)){
+    err.textContent='Unesite valjanu e-poštu u polju Kontakt.';
+    err.style.display='block';
+    return;
+  }
+  if(opis.length>500){
+    err.textContent='Kratki opis je predug — skratite na 500 znakova.';
     err.style.display='block';
     return;
   }
