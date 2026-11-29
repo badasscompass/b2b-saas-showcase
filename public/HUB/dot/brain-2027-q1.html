@@ -136,6 +136,23 @@ a{color:inherit}
 .badge--zajednica{background:#eef4c8;color:#5a6218}
 .act-empty{display:none;padding:32px;text-align:center;color:var(--ink-3);font-size:15px;border:1px dashed var(--line);border-radius:var(--r-panel)}
 .note{margin-top:28px;background:#fff;border-left:4px solid var(--lime);padding:14px 18px;border-radius:0 8px 8px 0;font-size:15px;color:var(--ink-2)}
+/* ── Calendar layout ── */
+.cal-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px;font-size:13.5px;align-items:center;color:var(--ink-2)}
+.cal-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle;flex:none}
+.cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.cal-month{display:flex;flex-direction:column;gap:10px}
+.cal-month-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding:0 0 10px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.cal-month-hd span{font-size:11px;font-weight:400;color:var(--ink-3)}
+.cal-event{background:#fff;border-radius:10px;border:1px solid #e8e8e8;overflow:hidden;display:flex;position:relative;padding:14px 14px 14px 18px;gap:10px;transition:box-shadow .15s;cursor:default}
+.cal-event:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.cal-event[hidden]{display:none}
+.cal-stripe{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0}
+.cal-day{font-size:26px;font-weight:700;line-height:1;color:var(--ink);min-width:28px;padding-top:2px;letter-spacing:-.03em}
+.cal-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cal-title{font-size:13.5px;font-weight:600;line-height:1.3;margin:0}
+.cal-meta{font-size:12px;color:var(--ink-3);line-height:1.4}
+.cal-badges{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+@media (max-width:900px){.cal-grid{grid-template-columns:1fr}}
 
 /* ── Form ── */
 .form-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
@@ -287,7 +304,7 @@ fieldset.field{border:0;padding:0;margin:0 0 18px}
 <section class="section" id="izazov" aria-labelledby="iz-h">
   <div class="wrap">
     <h2 class="heading" id="iz-h">Izazov kvartala</h2>
-    <p class="lead">Programski odbor CARNET Huba izabrat će programski izazov. Izazov na služi kao okvir, a aktivnosti koje ga prate zaokružuju ga iz različitih perspektiva, metodologija i oblika događanja.</p>
+    <p class="lead">Programski odbor CARNET Huba izabrat će programski izazov. Izazov nam služi kao okvir, a aktivnosti koje ga prate zaokružuju ga iz različitih perspektiva, metodologija i oblika događanja.</p>
     <div class="challenge-wrap">
       <div class="tags">
         <span class="tag" style="background:var(--lime);border-color:var(--lime)">Aktivni izazov · Q1 2027</span>
@@ -328,85 +345,91 @@ fieldset.field{border:0;padding:0;margin:0 0 18px}
       <button aria-selected="false" onclick="filter(this,'carnet')">CARNET</button>
       <button aria-selected="false" onclick="filter(this,'zajednica')">Zajednica</button>
     </div>
-    <div class="acts" id="acts-list">
+    <div class="cal-legend" aria-label="Legenda vrsta aktivnosti">
+      <span><span class="cal-dot" style="background:var(--blue)"></span>Webinar</span>
+      <span><span class="cal-dot" style="background:var(--green)"></span>Radionica</span>
+      <span><span class="cal-dot" style="background:var(--orange)"></span>Panel / okrugli stol</span>
+      <span><span class="cal-dot" style="background:var(--lime)"></span>Praktikum</span>
+    </div>
+    <div class="cal-grid" id="cal-grid">
 
-      <div class="act" data-src="carnet">
-        <div class="act-body">
-          <h3 class="act-title">AI asistent u razredu: praktični uvod za nastavnike</h3>
-          <p class="act-desc">Pregled alata koji se koriste u osnovnim i srednjim školama. Fokus na postavljanje upita, provjeri i kritičkom vrednovanju AI odgovora u nastavnom procesu.</p>
-          <div class="act-info">
-            <span>22. siječnja 2027.</span>
-            <span>Webinar · online</span>
-            <span>CARNET / EduPoint</span>
+      <!-- Siječanj -->
+      <div class="cal-month" id="cal-sij">
+        <div class="cal-month-hd">Siječanj 2027 <span>1 aktivnost</span></div>
+
+        <div class="cal-event" data-src="carnet">
+          <div class="cal-stripe" style="background:var(--blue)"></div>
+          <div class="cal-day">22</div>
+          <div class="cal-body">
+            <div class="cal-title">AI asistent u razredu: praktični uvod za nastavnike</div>
+            <div class="cal-meta">Webinar · online</div>
+            <div class="cal-badges">
+              <span class="badge badge--carnet">CARNET</span>
+              <span class="badge badge--active">U tijeku</span>
+            </div>
           </div>
-        </div>
-        <div class="act-side">
-          <span class="badge badge--carnet">CARNET</span>
-          <span class="badge badge--active">U tijeku</span>
         </div>
       </div>
 
-      <div class="act" data-src="carnet">
-        <div class="act-body">
-          <h3 class="act-title">Autorstvo, plagijat i AI: što kažu pravilnici škola?</h3>
-          <p class="act-desc">Pregled postojećih školskih pravilnika i prijedlog zajedničkog okvira za ocjenjivanje radova nastalih uz pomoć AI alata. Uvode CARNET stručnjaci i pravna služba.</p>
-          <div class="act-info">
-            <span>12. veljače 2027.</span>
-            <span>Panel · Zagreb, MultiLab</span>
-            <span>CARNET / Pravna služba</span>
+      <!-- Veljača -->
+      <div class="cal-month" id="cal-velj">
+        <div class="cal-month-hd">Veljača 2027 <span>2 aktivnosti</span></div>
+
+        <div class="cal-event" data-src="zajednica">
+          <div class="cal-stripe" style="background:var(--green)"></div>
+          <div class="cal-day">5</div>
+          <div class="cal-body">
+            <div class="cal-title">Sat matematike s AI: tri scenarija za 5. razred</div>
+            <div class="cal-meta">Radionica · Osijek, MultiLab</div>
+            <div class="cal-badges">
+              <span class="badge badge--zajednica">Zajednica</span>
+              <span class="badge badge--new">Novo</span>
+            </div>
           </div>
         </div>
-        <div class="act-side">
-          <span class="badge badge--carnet">CARNET</span>
-          <span class="badge badge--soon">Najava</span>
+
+        <div class="cal-event" data-src="carnet">
+          <div class="cal-stripe" style="background:var(--orange)"></div>
+          <div class="cal-day">12</div>
+          <div class="cal-body">
+            <div class="cal-title">Autorstvo, plagijat i AI: što kažu pravilnici škola?</div>
+            <div class="cal-meta">Panel · Zagreb, MultiLab</div>
+            <div class="cal-badges">
+              <span class="badge badge--carnet">CARNET</span>
+              <span class="badge badge--soon">Najava</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="act" data-src="zajednica">
-        <div class="act-body">
-          <h3 class="act-title">Sat matematike s AI: tri scenarija za 5. razred</h3>
-          <p class="act-desc">Nastavnica dijeli tri konkretna scenarija: kad AI pomaže učeniku, kad mu ne pomaže, i kad mu zapravo odmaže. Demonstracija snimljena na pravoj nastavi.</p>
-          <div class="act-info">
-            <span>5. veljače 2027.</span>
-            <span>Radionica · Osijek, MultiLab</span>
-            <span>Zajednica · Martina Kovač, OŠ Retfala</span>
-          </div>
-        </div>
-        <div class="act-side">
-          <span class="badge badge--zajednica">Zajednica</span>
-          <span class="badge badge--new">Novo</span>
-        </div>
-      </div>
+      <!-- Ožujak -->
+      <div class="cal-month" id="cal-ozuj">
+        <div class="cal-month-hd">Ožujak 2027 <span>2 aktivnosti</span></div>
 
-      <div class="act" data-src="zajednica">
-        <div class="act-body">
-          <h3 class="act-title">Brze provjere znanja uz AI: iskustvo iz prakse</h3>
-          <p class="act-desc">Nastavnik fizike dijeli kako koristi AI za generiranje quiz pitanja i kako učenici kritički vrednuju točnost AI odgovora kao dio sata — bez ekstra pripreme.</p>
-          <div class="act-info">
-            <span>19. ožujka 2027.</span>
-            <span>Praktikum · Rijeka, MultiLab + prijenos</span>
-            <span>Zajednica · Ivan Blažević, Tehnička škola Rijeka</span>
+        <div class="cal-event" data-src="zajednica">
+          <div class="cal-stripe" style="background:var(--lime)"></div>
+          <div class="cal-day">19</div>
+          <div class="cal-body">
+            <div class="cal-title">Brze provjere znanja uz AI: iskustvo iz prakse</div>
+            <div class="cal-meta">Praktikum · Rijeka, MultiLab + prijenos</div>
+            <div class="cal-badges">
+              <span class="badge badge--zajednica">Zajednica</span>
+              <span class="badge badge--new">Novo</span>
+            </div>
           </div>
         </div>
-        <div class="act-side">
-          <span class="badge badge--zajednica">Zajednica</span>
-          <span class="badge badge--new">Novo</span>
-        </div>
-      </div>
 
-      <div class="act" data-src="zajednica">
-        <div class="act-body">
-          <h3 class="act-title">AI u predškolskom odgoju: gdje je granica?</h3>
-          <p class="act-desc">Odgajatelji i pedagozi raspravljaju o primjerenosti AI alata s djecom do 7 godina. Praktični primjeri i etički okvir za vrtiće.</p>
-          <div class="act-info">
-            <span>26. ožujka 2027.</span>
-            <span>Okrugli stol · Split, MultiLab</span>
-            <span>Zajednica · Ana Petrović, DV Grigor Vitez</span>
+        <div class="cal-event" data-src="zajednica">
+          <div class="cal-stripe" style="background:var(--orange)"></div>
+          <div class="cal-day">26</div>
+          <div class="cal-body">
+            <div class="cal-title">AI u predškolskom odgoju: gdje je granica?</div>
+            <div class="cal-meta">Okrugli stol · Split, MultiLab</div>
+            <div class="cal-badges">
+              <span class="badge badge--zajednica">Zajednica</span>
+              <span class="badge badge--soon">Najava</span>
+            </div>
           </div>
-        </div>
-        <div class="act-side">
-          <span class="badge badge--zajednica">Zajednica</span>
-          <span class="badge badge--soon">Najava</span>
         </div>
       </div>
 
@@ -621,14 +644,17 @@ fieldset.field{border:0;padding:0;margin:0 0 18px}
 function filter(btn, src) {
   document.querySelectorAll('.filter-row button').forEach(function(b){b.setAttribute('aria-selected','false')});
   btn.setAttribute('aria-selected','true');
-  var visible=0;
-  document.querySelectorAll('.act').forEach(function(a){
+  var total=0;
+  document.querySelectorAll('.cal-event').forEach(function(a){
     var show=src==='sve'||a.dataset.src===src;
     a.hidden=!show;
-    if(show)visible++;
+    if(show)total++;
   });
-  var empty=document.getElementById('act-empty');
-  empty.style.display=visible===0?'block':'none';
+  document.querySelectorAll('.cal-month').forEach(function(m){
+    var vis=m.querySelectorAll('.cal-event:not([hidden])').length;
+    m.style.display=vis===0?'none':'';
+  });
+  document.getElementById('act-empty').style.display=total===0?'block':'none';
 }
 
 function toggleExtra(){
