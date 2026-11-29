@@ -2,334 +2,430 @@
 <html lang="hr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BrAIn Q1 2027 · Portal DOT</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrAIn · AI u obrazovanju · CARNET Hub</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="description" content="Portal DOT · BrAIn program, Q1 2027: pedagoški izazov kvartala, aktivnosti zajednice i prijava prijedloga.">
+<meta name="description" content="BrAIn – program CARNET Huba o AI u obrazovanju. Kvartalni pedagoški izazov, aktivnosti zajednice i prijava prijedloga.">
+<!--
+  NAPOMENA ZA IZVOĐAČA (DOT tema):
+  - Struktura i stilovi preslikavaju predložak stranice https://www.hr/multilab/
+  - Ovo je stranica programa BrAIn unutar sekcije CARNET Hub: /hub/brain-ai-u-obrazovanju/
+  - Obrazac za prijavu prijedloga (#prijedlog) je PLACEHOLDER – nema backenda.
+  - Sve oznake [TBD] potrebno je potvrditi prije objave.
+-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: portal entry — challenge hero · activity listing with filter · registration form · resource shelf */
 :root{
-  --bg:#f3eee6; --surface:#fffcf7; --surface-2:#eef5fb; --ink:#10182a; --muted:#3d4b61; --line:#d4c8b8;
-  --accent:#1a4bd4; --accent-soft:#d9e6ff;
-  --coral:#c43c28; --coral-soft:#fde6df;
-  --teal:#0b7a6e; --teal-soft:#d7f3ee;
-  --amber:#b56a00; --amber-soft:#ffe9bf;
-  --violet:#5a47a8; --violet-soft:#ece6ff;
-  --mark:#ffd56a; --mark-ink:#3a2800;
-  --good:#147a4b; --warn:#b45309;
-  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  color-scheme:light
+  --ink:#262626; --ink-2:#4a4a4a; --ink-3:#68696d; --black:#000;
+  --paper:#ffffff; --light:#f0f0f0; --line:#dcdcdc;
+  --dark:#262626; --dark-2:#323232;
+  --blue:#1299bf; --green:#a7af38; --lime:#d0df2d; --link:#1863dc;
+  --orange:#f26a3d; --yellow:#f6d53b;
+  --r-panel:16px; --r-pill:50px;
+  --wrap:1200px;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121018; --surface:#1a2234; --surface-2:#152033; --ink:#f1f3fa; --muted:#b4bfd4; --line:#3a3348;
-  --accent:#8fb0ff; --accent-soft:#24365c;
-  --coral:#ff8d78; --coral-soft:#3a1f1c;
-  --teal:#5fe0d0; --teal-soft:#163833;
-  --amber:#f0b44a; --amber-soft:#3a2c12;
-  --violet:#c4b4ff; --violet-soft:#2a2444;
-  --mark:#e0b93f; --mark-ink:#1c1500;
-  --good:#5cc995; --warn:#f0a948; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121018; --surface:#1a2234; --surface-2:#152033; --ink:#f1f3fa; --muted:#b4bfd4; --line:#3a3348;
-  --accent:#8fb0ff; --accent-soft:#24365c;
-  --coral:#ff8d78; --coral-soft:#3a1f1c;
-  --teal:#5fe0d0; --teal-soft:#163833;
-  --amber:#f0b44a; --amber-soft:#3a2c12;
-  --violet:#c4b4ff; --violet-soft:#2a2444;
-  --mark:#e0b93f; --mark-ink:#1c1500;
-  --good:#5cc995; --warn:#f0a948; color-scheme:dark}
 *{box-sizing:border-box}
-body{
-  background:
-    radial-gradient(1100px 420px at 0% -8%,#d7e6ff 0%,transparent 58%),
-    radial-gradient(900px 380px at 100% 0%,#ffd8c8 0%,transparent 52%),
-    radial-gradient(800px 460px at 80% 100%,#c8f0e8 0%,transparent 50%),
-    var(--bg);
-  color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:28px 64px
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:8px;background:#fff;padding:8px 12px;z-index:99}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ── Header ── */
+.header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #eee}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.logo img{height:26px;width:auto}
+.logo__fallback{display:inline-flex;align-items:center;gap:2px}
+.logo__fallback i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-bottom:12px}
+.nav{display:flex;gap:28px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink)}
+.nav a:hover{color:var(--blue)}
+.nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0}
+@media (max-width:900px){
+  .nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid #eee}
+  .nav.open{display:flex}
+  .nav a{padding:14px 24px;border-top:1px solid #f2f2f2}
+  .nav-toggle{display:block}
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:
-  radial-gradient(1100px 420px at 0% -8%,#1a2a4a 0%,transparent 58%),
-  radial-gradient(900px 380px at 100% 0%,#3a221c 0%,transparent 52%),
-  radial-gradient(800px 460px at 80% 100%,#14332e 0%,transparent 50%),
-  var(--bg)}}
-:root[data-theme="dark"] body{background:
-  radial-gradient(1100px 420px at 0% -8%,#1a2a4a 0%,transparent 58%),
-  radial-gradient(900px 380px at 100% 0%,#3a221c 0%,transparent 52%),
-  radial-gradient(800px 460px at 80% 100%,#14332e 0%,transparent 50%),
-  var(--bg)}
-.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:700}
-h2{font-size:22px;font-weight:700}
-h3{font-size:16px;font-weight:700;margin:0}
-p{margin:0;max-width:68ch}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
-.crumb{font-size:13px;color:var(--muted)}
-.crumb a{color:var(--coral);text-decoration:none;font-weight:600}
-.crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+.crumbs{font-size:13px;color:var(--ink-3);padding:14px 0}
+.crumbs a{text-decoration:none}.crumbs span{margin:0 6px}
 
-/* ── header ── */
-header{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:14px}
-.prog-badge{display:inline-flex;align-items:center;gap:9px;background:var(--accent-soft);border-radius:999px;padding:5px 14px 5px 6px;align-self:flex-start}
-.prog-dot{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--f-display);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;letter-spacing:-.01em}
-.prog-badge span{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.05em}
-.lede{font-size:17px;color:var(--muted);max-width:72ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
-.meta span{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.meta b{color:var(--ink);font-weight:600}
-.meta .m-a{background:var(--accent-soft);border-color:transparent}
-.meta .m-t{background:var(--teal-soft);border-color:transparent}
-.meta .m-b{background:var(--amber-soft);border-color:transparent}
-.meta .m-c{background:var(--coral-soft);border-color:transparent}
+/* ── DOT headings with coloured dot ── */
+.heading{position:relative;padding-left:28px;font-weight:500;font-size:28px;line-height:1.2;margin:0 0 18px;color:var(--black)}
+.heading::before{content:"";position:absolute;left:0;top:.38em;width:16px;height:16px;border-radius:50%;background:var(--blue)}
+.heading--green::before{background:var(--green)}
+.heading--lime::before{background:var(--lime)}
+.heading--orange::before{background:var(--orange)}
+.heading--white{color:#fff}
+.lead{font-size:18px;color:var(--ink-2);max-width:760px}
 
-/* ── sections ── */
-section{display:flex;flex-direction:column;gap:16px}
-.sec-head{display:flex;flex-direction:column;gap:6px}
-.sec-head .eyebrow{color:var(--sc,var(--accent))}
-.note{font-size:13px;color:var(--muted)}
+/* ── Intro (DOT .intro-slider) ── */
+.intro{background:var(--light);padding:0 0 56px}
+.intro__art{height:340px;position:relative;overflow:hidden;background:var(--light)}
+.intro__body{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding-top:28px}
+.intro h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0 0 6px;padding-left:34px;position:relative}
+.intro h1::before{content:"";position:absolute;left:0;top:.33em;width:20px;height:20px;border-radius:50%;background:var(--blue)}
+.intro .kicker{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-left:34px;margin:0 0 14px}
+.intro p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:#fff;padding:14px 16px}
+.facts b{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.facts span{font-size:16px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 30px;border-radius:var(--r-pill);font:500 15px/1.4 Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn--lime{background:var(--lime);color:var(--ink)}
+.btn--lime:hover{background:#c2d11f}
+.btn--ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.btn--ghost-w{border-color:#fff;color:#fff}
+.btn--ghost-w:hover{background:#fff;color:var(--ink)}
+@media (max-width:900px){
+  .intro__art{height:200px}
+  .intro__body{grid-template-columns:1fr;gap:24px}
+  .intro h1{font-size:32px}
+}
 
-/* ── challenge card ── */
-.challenge-wrap{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:0 12px 12px 0;padding:22px 24px;display:flex;flex-direction:column;gap:16px}
-.challenge-q{font-family:var(--f-display);font-size:clamp(18px,3vw,24px);line-height:1.2;font-weight:700}
-.challenge-ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.cc{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.cc .cl{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);font-weight:500}
-.cc p{font-size:13.5px;color:var(--muted);max-width:none}
+/* ── Sections ── */
+.section{padding:72px 0}
+.section--light{background:var(--light)}
+.section--black{background:var(--dark);color:#fff}
+.section--black .lead{color:#d6d6d6}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media (max-width:900px){.grid-3,.grid-2{grid-template-columns:1fr;gap:20px}}
+
+/* ── Challenge (izazov) ── */
+.challenge-wrap{background:#fff;border-radius:var(--r-panel);padding:32px;border:1px solid #ececec;display:flex;flex-direction:column;gap:20px;margin-top:28px}
+.challenge-q{font-size:22px;font-weight:600;line-height:1.35;margin:0;max-width:800px}
+.challenge-ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.challenge-ctx{grid-template-columns:1fr}}
+.cc{background:var(--light);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.cc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600}
+.cc p{margin:0;font-size:15px;color:var(--ink-2)}
+.tag{display:inline-block;align-self:flex-start;border:1px solid var(--ink);border-radius:8px;font-size:13px;padding:2px 10px;font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 
-/* ── activity listing ── */
-.filter-row{display:flex;flex-wrap:wrap;gap:6px}
-.filter-row button{all:unset;cursor:pointer;font-family:var(--f-body);font-size:13.5px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.filter-row button[aria-selected="true"]{border-color:transparent;background:var(--accent-soft);color:var(--accent);font-weight:600}
-.filter-row button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.acts{display:flex;flex-direction:column;gap:8px}
-.act{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start;transition:border-color .15s}
-.act:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+/* ── Activities ── */
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.filter-row button{all:unset;cursor:pointer;font:500 14px Inter,sans-serif;padding:6px 16px;border:1.5px solid var(--line);border-radius:var(--r-pill);background:#fff}
+.filter-row button[aria-selected="true"]{border-color:var(--blue);color:var(--blue);background:#e8f6fa}
+.filter-row button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.acts{display:flex;flex-direction:column;gap:12px}
+.act{background:#fff;border-radius:var(--r-panel);padding:22px 24px;border:1px solid #ececec;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:start;transition:box-shadow .15s}
+.act:hover{box-shadow:0 4px 16px rgba(0,0,0,.07)}
 .act[hidden]{display:none}
 .act-body{display:flex;flex-direction:column;gap:4px;min-width:0}
-.act-title{font-weight:600;font-size:15px;line-height:1.3}
-.act-desc{font-size:13.5px;color:var(--muted);max-width:none}
-.act-info{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
-.act-side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.pill{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:2px 9px;border-radius:999px;border:0;font-weight:600;white-space:nowrap;line-height:1.6}
-.pill.p-zajednica{color:var(--good);background:var(--teal-soft)}
-.pill.p-carnet{color:var(--accent);background:var(--accent-soft)}
-.pill.p-u-tijeku{color:var(--warn);background:var(--amber-soft)}
-.pill.p-najava{color:var(--muted);background:var(--surface-2);border:1px solid var(--line)}
-.pill.p-novo{color:var(--coral);background:var(--coral-soft)}
-.act-empty{display:none;padding:28px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px}
+.act-title{font-size:18px;font-weight:600;line-height:1.3;margin:0}
+.act-desc{font-size:15px;color:var(--ink-2);margin:4px 0 0}
+.act-info{font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.act-info span::before{content:"· ";opacity:.5}
+.act-info span:first-child::before{content:""}
+.act-side{display:flex;flex-direction:column;gap:6px;align-items:flex-end;white-space:nowrap}
+.badge{display:inline-block;align-self:flex-start;border-radius:8px;font-size:12px;font-weight:700;padding:2px 10px;text-transform:uppercase;letter-spacing:.05em}
+.badge--active{background:var(--lime);color:var(--ink)}
+.badge--new{background:var(--orange);color:#fff}
+.badge--soon{background:transparent;border:1px dashed var(--ink-3);color:var(--ink-3)}
+.badge--carnet{background:#d9f0f6;color:#0a7a9a}
+.badge--zajednica{background:#eef4c8;color:#5a6218}
+.act-empty{display:none;padding:32px;text-align:center;color:var(--ink-3);font-size:15px;border:1px dashed var(--line);border-radius:var(--r-panel)}
+.note{margin-top:28px;background:#fff;border-left:4px solid var(--lime);padding:14px 18px;border-radius:0 8px 8px 0;font-size:15px;color:var(--ink-2)}
 
-/* ── form ── */
-.form-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;gap:20px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:13.5px;font-weight:600}
-.field .hint{font-size:12px;color:var(--muted)}
-.field input,.field textarea,.field select{font-family:var(--f-body);font-size:14.5px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);width:100%;transition:border-color .15s;-webkit-appearance:none}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent)}
-.field textarea{resize:vertical;min-height:90px}
-.char-row{display:flex;justify-content:flex-end}
-.char-ct{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
-.char-ct.over{color:var(--coral)}
-.form-footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.btn{all:unset;cursor:pointer;font-family:var(--f-display);font-size:15px;font-weight:700;padding:11px 26px;border-radius:8px;transition:opacity .15s}
-.btn-submit{background:var(--accent);color:#fff}
-.btn-submit:hover{opacity:.88}
-.btn-submit:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.btn-submit:disabled{opacity:.45;cursor:default}
-.form-note{font-size:12.5px;color:var(--muted)}
-.success{display:none;background:var(--teal-soft);border:1px solid var(--teal);border-radius:10px;padding:20px 22px;flex-direction:column;gap:8px}
-.success.show{display:flex}
-.success h3{color:var(--teal)}
-.success p{font-size:14px;color:var(--muted);max-width:none}
+/* ── Form ── */
+.form-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+@media (max-width:900px){.form-wrap{grid-template-columns:1fr;gap:28px}}
+.form{background:#fff;color:var(--ink);border-radius:var(--r-panel);padding:32px}
+.field{margin-bottom:18px}
+.field label,.field legend{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field .req{color:#d23c3c}
+.field .hint{font-size:12.5px;color:var(--ink-3);margin-bottom:6px;display:block}
+.field input[type=text],.field input[type=email],.field input[type=date],.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid #c8c8c8;border-radius:8px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(18,153,191,.2)}
+.field textarea{resize:vertical;min-height:88px}
+fieldset.field{border:0;padding:0;margin:0 0 18px}
+.field .opt,.opt{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0;font-weight:400}
+.opt input{margin-top:5px;accent-color:var(--blue);flex:none}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.char-row{text-align:right;font-size:12px;color:var(--ink-3);margin-top:4px}
+.char-row.over{color:var(--orange)}
+@media (max-width:560px){.row-2{grid-template-columns:1fr}.form{padding:22px}}
+.form .btn{width:100%}
+.form small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+.ok{display:none;background:#eef6d0;border-radius:10px;padding:18px;font-size:15px}
+.ok.show{display:block}
+.contact{margin-top:24px;font-size:15px;color:#d6d6d6}
+.contact a{color:var(--lime)}
 
-/* ── resources ── */
-.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.res{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--accent));border-radius:0 0 10px 10px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.res-name{font-family:var(--f-display);font-size:18px;font-weight:700}
-.res p{font-size:13.5px;color:var(--muted);max-width:none}
-.res-tag{font-family:var(--f-mono);font-size:11px;color:var(--c,var(--accent));font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+/* ── Resources ── */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.res a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:#fff;border:1px solid #e3e3e3;border-radius:var(--r-panel);padding:22px;transition:transform .15s,box-shadow .15s}
+.res a:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.res em{font-style:normal;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.res b{font-size:18px;font-weight:600;color:var(--ink)}
+.res span{font-size:14.5px;color:var(--ink-2)}
+.res .res-note{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+@media (max-width:900px){.res{grid-template-columns:1fr}}
 
-footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--accent);padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* ── Footer ── */
+.footer__top{background:var(--dark);color:#fff;padding:56px 0 32px;border-top:1px solid #3a3a3a}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.footer__grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.footer__grid a{text-decoration:none;font-size:15px;color:#f1f1f1}
+.footer__grid a:hover{color:var(--lime)}
+.footer__copy{border-top:1px solid #444;margin-top:36px;padding-top:18px;font-size:13.5px;color:#bdbdbd;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer__bottom{background:var(--dark-2);color:#fff;padding:28px 0}
+.footer__bottom .wrap{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.eu{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.25}
+.eu__flag{width:56px;height:38px;border:1px solid #888;display:grid;place-items:center}
+.wordmark{font-size:26px;font-weight:500;letter-spacing:.12em}
+.esv{font-size:19px;font-weight:300;letter-spacing:.02em}
+@media (max-width:900px){.footer__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer__grid{grid-template-columns:1fr}}
+.ai-note{font-size:12px;color:#9a9a9a;margin-top:10px}
 </style>
 </head>
 <body>
+<a class="skip" href="#sadrzaj">Preskoči do glavnog sadržaja</a>
 
-<div class="wrap">
-
-<!-- ── HEADER ── -->
-<header>
-  <p class="crumb"><a href="../">CARNET Hub</a> · Portal DOT · BrAIn</p>
-  <div class="prog-badge">
-    <div class="prog-dot">Br</div>
-    <span>BrAIn · AI u obrazovanju</span>
-  </div>
-  <h1>Može li AI biti dobar učiteljev suradnik?</h1>
-  <p class="lede">Pedagoški izazov 1. kvartala 2027. Istražujemo kako nastavnici preuzimaju odgovornost za učenje čak i kad AI alati postaju sve sposobniji. Zajednica predlaže, CARNET podupire.</p>
-  <div class="meta">
-    <span class="m-a">Kvartal <b>Q1 2027 · sij–ožu</b></span>
-    <span class="m-t">Kategorija <b>istraživanje · razvoj</b></span>
-    <span class="m-b">Rok prijave <b>15. veljače 2027.</b></span>
-    <span class="m-c">Status <b>aktivno · prijedlozi otvoreni</b></span>
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="https://www.hr/" aria-label="DOT - www.hr, povratak na naslovnicu">
+      <img src="https://www.hr/wp-content/uploads/2025/10/dot_logo.svg" alt="DOT"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo__fallback',innerHTML:'<i style=&quot;background:#f26a3d&quot;></i>dot<i style=&quot;background:#1299bf&quot;></i>'}))">
+    </a>
+    <button class="nav-toggle" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="CARNET Hub · BrAIn">
+      <a href="#izazov">Izazov</a>
+      <a href="#aktivnosti">Aktivnosti</a>
+      <a href="#prijedlog">Predloži aktivnost</a>
+      <a href="#materijali">Materijali</a>
+    </nav>
   </div>
 </header>
 
-<!-- ── IZAZOV ── -->
-<section aria-labelledby="izazov-h" style="--sc:var(--accent)">
-  <div class="sec-head">
-    <span class="eyebrow">Pedagoški izazov kvartala</span>
-    <h2 id="izazov-h">Izazov</h2>
-    <p class="note">Programski odbor biraoizazov kvartala na sjednici u prosincu 2026. Izazov je okvir, ne tema: aktivnosti mogu ga dirati s raznih strana.</p>
+<main id="sadrzaj">
+
+<!-- ═══════════ INTRO ═══════════ -->
+<section class="intro" aria-labelledby="brain-h">
+  <div class="wrap">
+    <div class="crumbs"><a href="https://www.hr/">DOT - www.hr</a><span>›</span><a href="https://www.hr/hub/">CARNET Hub</a><span>›</span>BrAIn</div>
   </div>
-  <div class="challenge-wrap">
-    <p class="challenge-q">Gdje AI pomaže, a gdje preuzima? Kako nastavnik zadržava pedagošku odgovornost kada AI alat rješava ono što je dosad radio sam?</p>
-    <div class="challenge-ctx">
-      <div class="cc">
-        <span class="cl">Zašto sad</span>
-        <p>Generativni AI alati ušli su u učionice brže nego pedagoške smjernice. Nastavnici improviziraju bez zajedničkog okvira.</p>
-      </div>
-      <div class="cc">
-        <span class="cl">Što tražimo</span>
-        <p>Konkretne primjere iz prakse: gdje AI stvarno pomaže, gdje izmiče odgovornost, što se može prenijeti u druge škole.</p>
-      </div>
-      <div class="cc">
-        <span class="cl">Ishod kvartala</span>
-        <p>Kompaktni pregled prakse dostupan na Edutoriju nakon Hub dana u ožujku 2027.</p>
-      </div>
+  <div class="wrap">
+    <div class="intro__art" aria-hidden="true">
+      <svg viewBox="0 0 1200 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="#262626" stroke-width=".6" opacity=".12"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="340" fill="url(#grid)"/>
+        <!-- Large circle: AI/brain node -->
+        <circle cx="600" cy="170" r="130" fill="#1299bf" opacity=".9"/>
+        <!-- Satellite nodes -->
+        <circle cx="320" cy="90"  r="52" fill="#f6d53b"/>
+        <circle cx="880" cy="80"  r="66" fill="#d0df2d"/>
+        <circle cx="200" cy="260" r="40" fill="#f26a3d" opacity=".85"/>
+        <circle cx="1000" cy="260" r="48" fill="#a7af38" opacity=".9"/>
+        <!-- Connections -->
+        <g stroke="#262626" stroke-width="2" stroke-dasharray="6 5" opacity=".3" fill="none">
+          <line x1="600" y1="170" x2="320" y2="90"/>
+          <line x1="600" y1="170" x2="880" y2="80"/>
+          <line x1="600" y1="170" x2="200" y2="260"/>
+          <line x1="600" y1="170" x2="1000" y2="260"/>
+          <line x1="320"  y1="90"  x2="200" y2="260"/>
+          <line x1="880"  y1="80"  x2="1000" y2="260"/>
+        </g>
+        <!-- White ring nodes at connection points -->
+        <g fill="#fff" stroke="#262626" stroke-width="2.5">
+          <circle cx="600" cy="170" r="18"/>
+          <circle cx="320"  cy="90"  r="11"/>
+          <circle cx="880"  cy="80"  r="11"/>
+          <circle cx="200" cy="260" r="9"/>
+          <circle cx="1000" cy="260" r="9"/>
+        </g>
+        <!-- BrAIn label -->
+        <text x="600" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#262626">BrAIn</text>
+        <!-- Node labels -->
+        <text x="320" y="94"   text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#262626">Nastava</text>
+        <text x="880" y="84"   text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#262626">Alati</text>
+        <text x="200" y="264"  text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#262626">Etika</text>
+        <text x="1000" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#262626">Praksa</text>
+      </svg>
     </div>
-    <div class="tags">
-      <span class="pill p-carnet">AI alati</span>
-      <span class="pill p-carnet">pedagoška odgovornost</span>
-      <span class="pill p-zajednica">praksa iz razreda</span>
-      <span class="pill p-zajednica">vrednovanje</span>
-      <span class="pill p-najava">autorstvo učeničkih radova</span>
+    <div class="intro__body">
+      <div>
+        <p class="kicker">CARNET Hub · program · Q1 2027</p>
+        <h1 id="brain-h">BrAIn</h1>
+        <p class="lead">AI u obrazovanju: gdje pomaže, a gdje preuzima. Nastavnici i CARNET zajedno istražuju pedagošku odgovornost u doba AI alata.</p>
+        <div class="btns">
+          <a class="btn btn--lime" href="#prijedlog">Predloži aktivnost</a>
+          <a class="btn btn--ghost" href="#aktivnosti">Što se događa</a>
+        </div>
+      </div>
+      <div class="facts" role="list" aria-label="BrAIn Q1 2027 ukratko">
+        <div role="listitem"><b>Kvartal</b><span>Q1 2027 · sij – ožu</span></div>
+        <div role="listitem"><b>Kategorija</b><span>istraživanje · razvoj</span></div>
+        <div role="listitem"><b>Rok prijave</b><span>15. veljače 2027.</span></div>
+        <div role="listitem"><b>Prijedlozi</b><span>Otvoreni</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── AKTIVNOSTI ── -->
-<section aria-labelledby="aktivnosti-h" style="--sc:var(--teal)">
-  <div class="sec-head">
-    <span class="eyebrow">Aktivnosti</span>
-    <h2 id="aktivnosti-h">Što se događa ovaj kvartal</h2>
-    <p class="note">Aktivnosti predlažu odjeli CARNET-a i zajednica. Svaka je neovisna: zajednički ih veže izazov kvartala, ne organizator.</p>
+<!-- ═══════════ IZAZOV ═══════════ -->
+<section class="section" id="izazov" aria-labelledby="iz-h">
+  <div class="wrap">
+    <h2 class="heading" id="iz-h">Izazov kvartala</h2>
+    <p class="lead">Programski odbor biraoizazov na sjednici u prosincu 2026. Izazov je okvir: aktivnosti ga mogu dirati s raznih strana.</p>
+    <div class="challenge-wrap">
+      <div class="tags">
+        <span class="tag" style="background:var(--lime);border-color:var(--lime)">Aktivni izazov · Q1 2027</span>
+      </div>
+      <p class="challenge-q">Može li AI biti dobar učiteljev suradnik? Gdje AI pomaže nastavniku u pedagoškom radu, a gdje nevidljivo preuzima odgovornost koja pripada njemu?</p>
+      <div class="challenge-ctx">
+        <div class="cc">
+          <b>Zašto sad</b>
+          <p>Generativni AI alati ušli su u učionice brže nego pedagoške smjernice. Nastavnici improviziraju bez zajedničkog okvira.</p>
+        </div>
+        <div class="cc">
+          <b>Što tražimo</b>
+          <p>Konkretne primjere iz prakse: gdje AI stvarno pomaže, gdje izmiče odgovornost, što se može prenijeti u druge škole.</p>
+        </div>
+        <div class="cc">
+          <b>Ishod kvartala</b>
+          <p>Kompaktni pregled prakse dostupan na Edutoriju nakon Hub dana u ožujku 2027.</p>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">AI alati</span>
+        <span class="tag">pedagoška odgovornost</span>
+        <span class="tag">vrednovanje</span>
+        <span class="tag">autorstvo učeničkih radova</span>
+        <span class="tag">predškolski odgoj</span>
+      </div>
+    </div>
   </div>
-  <div class="filter-row" role="group" aria-label="Filtriraj po predlagaču">
-    <button aria-selected="true" onclick="filter(this,'sve')">Sve</button>
-    <button aria-selected="false" onclick="filter(this,'carnet')">CARNET</button>
-    <button aria-selected="false" onclick="filter(this,'zajednica')">Zajednica</button>
-  </div>
-  <div class="acts" id="acts-list">
-
-    <div class="act" data-src="carnet">
-      <div class="act-body">
-        <div class="act-title">AI asistent u razredu: praktični uvod za nastavnike</div>
-        <div class="act-desc">Pregled alata koji se koriste u osnovnim i srednjim školama u HR. Fokus na postavljanje upita, provjeri i kritičkom vrednovanju AI odgovora.</div>
-        <div class="act-info">
-          <span>22. siječnja 2027.</span>
-          <span>Webinar · online</span>
-          <span>CARNET / EduPoint</span>
-        </div>
-      </div>
-      <div class="act-side">
-        <span class="pill p-carnet">CARNET</span>
-        <span class="pill p-u-tijeku">u tijeku</span>
-      </div>
-    </div>
-
-    <div class="act" data-src="carnet">
-      <div class="act-body">
-        <div class="act-title">Autorstvo, plagijat i AI: što kažu pravilnici škola?</div>
-        <div class="act-desc">Pregled postojećih školskih pravilnika i prijedlog zajedničkog okvira za ocjenjivanje radova nastalih uz pomoć AI alata.</div>
-        <div class="act-info">
-          <span>12. veljače 2027.</span>
-          <span>Panel · Zagreb, MultiLab</span>
-          <span>CARNET / Pravna služba</span>
-        </div>
-      </div>
-      <div class="act-side">
-        <span class="pill p-carnet">CARNET</span>
-        <span class="pill p-najava">najava</span>
-      </div>
-    </div>
-
-    <div class="act" data-src="zajednica">
-      <div class="act-body">
-        <div class="act-title">Sat matematike s AI: tri scenarija za 5. razred</div>
-        <div class="act-desc">Nastavnica dijeli tri konkretna scenarija: kad AI pomaže učeniku, kad mu ne pomaže, i kad mu zapravo odmaže. Demonstracija s prave nastave.</div>
-        <div class="act-info">
-          <span>5. veljače 2027.</span>
-          <span>Radionica · Osijek, MultiLab</span>
-          <span>Zajednica · Martina Kovač, OŠ Retfala</span>
-        </div>
-      </div>
-      <div class="act-side">
-        <span class="pill p-zajednica">Zajednica</span>
-        <span class="pill p-novo">novo</span>
-      </div>
-    </div>
-
-    <div class="act" data-src="zajednica">
-      <div class="act-body">
-        <div class="act-title">Brze provjere znanja uz AI alate: iskustvo iz prakse</div>
-        <div class="act-desc">Nastavnik fizike dijeli kako koristi AI za generiranje quiz pitanja i kako učenici kritički vrednuju točnost AI odgovora kao dio sata.</div>
-        <div class="act-info">
-          <span>19. ožujka 2027.</span>
-          <span>Praktikum · Rijeka, MultiLab + prijenos</span>
-          <span>Zajednica · Ivan Blažević, Tehnička škola Rijeka</span>
-        </div>
-      </div>
-      <div class="act-side">
-        <span class="pill p-zajednica">Zajednica</span>
-        <span class="pill p-novo">novo</span>
-      </div>
-    </div>
-
-    <div class="act" data-src="zajednica">
-      <div class="act-body">
-        <div class="act-title">AI u predškolskom odgoju: gdje je granica?</div>
-        <div class="act-desc">Odgajatelji i pedagozi raspravljaju o primjerenosti AI alata s djecom do 7 godina. Praktični primjeri i etički okvir za vrtiće.</div>
-        <div class="act-info">
-          <span>26. ožujka 2027.</span>
-          <span>Okrugli stol · Split, MultiLab</span>
-          <span>Zajednica · Ana Petrović, DV Grigor Vitez</span>
-        </div>
-      </div>
-      <div class="act-side">
-        <span class="pill p-zajednica">Zajednica</span>
-        <span class="pill p-najava">najava</span>
-      </div>
-    </div>
-
-  </div>
-  <div class="act-empty" id="act-empty" aria-live="polite">Nema aktivnosti za odabrani filter.</div>
 </section>
 
-<!-- ── PRIJAVA ── -->
-<section aria-labelledby="prijava-h" style="--sc:var(--coral)">
-  <div class="sec-head">
-    <span class="eyebrow" style="color:var(--coral)">Prijava prijedloga</span>
-    <h2 id="prijava-h">Predloži aktivnost</h2>
-    <p class="note">Rok za prijedloge uz izazov Q1 2027: <strong>15. veljače 2027.</strong> Prijedlog ne obvezuje — DOT tim javlja se u roku 5 radnih dana.</p>
+<!-- ═══════════ AKTIVNOSTI ═══════════ -->
+<section class="section section--light" id="aktivnosti" aria-labelledby="ak-h">
+  <div class="wrap">
+    <h2 class="heading heading--green" id="ak-h">Aktivnosti ovog kvartala</h2>
+    <p class="lead">Aktivnosti predlažu odjeli CARNET-a i zajednica. Svaka je neovisna: zajednički ih veže izazov kvartala.</p>
+    <div class="filter-row" role="group" aria-label="Filtriraj po predlagaču">
+      <button aria-selected="true" onclick="filter(this,'sve')">Sve</button>
+      <button aria-selected="false" onclick="filter(this,'carnet')">CARNET</button>
+      <button aria-selected="false" onclick="filter(this,'zajednica')">Zajednica</button>
+    </div>
+    <div class="acts" id="acts-list">
+
+      <div class="act" data-src="carnet">
+        <div class="act-body">
+          <h3 class="act-title">AI asistent u razredu: praktični uvod za nastavnike</h3>
+          <p class="act-desc">Pregled alata koji se koriste u osnovnim i srednjim školama. Fokus na postavljanje upita, provjeri i kritičkom vrednovanju AI odgovora u nastavnom procesu.</p>
+          <div class="act-info">
+            <span>22. siječnja 2027.</span>
+            <span>Webinar · online</span>
+            <span>CARNET / EduPoint</span>
+          </div>
+        </div>
+        <div class="act-side">
+          <span class="badge badge--carnet">CARNET</span>
+          <span class="badge badge--active">U tijeku</span>
+        </div>
+      </div>
+
+      <div class="act" data-src="carnet">
+        <div class="act-body">
+          <h3 class="act-title">Autorstvo, plagijat i AI: što kažu pravilnici škola?</h3>
+          <p class="act-desc">Pregled postojećih školskih pravilnika i prijedlog zajedničkog okvira za ocjenjivanje radova nastalih uz pomoć AI alata. Uvode CARNET stručnjaci i pravna služba.</p>
+          <div class="act-info">
+            <span>12. veljače 2027.</span>
+            <span>Panel · Zagreb, MultiLab</span>
+            <span>CARNET / Pravna služba</span>
+          </div>
+        </div>
+        <div class="act-side">
+          <span class="badge badge--carnet">CARNET</span>
+          <span class="badge badge--soon">Najava</span>
+        </div>
+      </div>
+
+      <div class="act" data-src="zajednica">
+        <div class="act-body">
+          <h3 class="act-title">Sat matematike s AI: tri scenarija za 5. razred</h3>
+          <p class="act-desc">Nastavnica dijeli tri konkretna scenarija: kad AI pomaže učeniku, kad mu ne pomaže, i kad mu zapravo odmaže. Demonstracija snimljena na pravoj nastavi.</p>
+          <div class="act-info">
+            <span>5. veljače 2027.</span>
+            <span>Radionica · Osijek, MultiLab</span>
+            <span>Zajednica · Martina Kovač, OŠ Retfala</span>
+          </div>
+        </div>
+        <div class="act-side">
+          <span class="badge badge--zajednica">Zajednica</span>
+          <span class="badge badge--new">Novo</span>
+        </div>
+      </div>
+
+      <div class="act" data-src="zajednica">
+        <div class="act-body">
+          <h3 class="act-title">Brze provjere znanja uz AI: iskustvo iz prakse</h3>
+          <p class="act-desc">Nastavnik fizike dijeli kako koristi AI za generiranje quiz pitanja i kako učenici kritički vrednuju točnost AI odgovora kao dio sata — bez ekstra pripreme.</p>
+          <div class="act-info">
+            <span>19. ožujka 2027.</span>
+            <span>Praktikum · Rijeka, MultiLab + prijenos</span>
+            <span>Zajednica · Ivan Blažević, Tehnička škola Rijeka</span>
+          </div>
+        </div>
+        <div class="act-side">
+          <span class="badge badge--zajednica">Zajednica</span>
+          <span class="badge badge--new">Novo</span>
+        </div>
+      </div>
+
+      <div class="act" data-src="zajednica">
+        <div class="act-body">
+          <h3 class="act-title">AI u predškolskom odgoju: gdje je granica?</h3>
+          <p class="act-desc">Odgajatelji i pedagozi raspravljaju o primjerenosti AI alata s djecom do 7 godina. Praktični primjeri i etički okvir za vrtiće.</p>
+          <div class="act-info">
+            <span>26. ožujka 2027.</span>
+            <span>Okrugli stol · Split, MultiLab</span>
+            <span>Zajednica · Ana Petrović, DV Grigor Vitez</span>
+          </div>
+        </div>
+        <div class="act-side">
+          <span class="badge badge--zajednica">Zajednica</span>
+          <span class="badge badge--soon">Najava</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="act-empty" id="act-empty">Nema aktivnosti za odabrani filter.</div>
+    <p class="note">Aktivnosti se nadopunjuju. Posljednji datum prijave prijedloga za ovaj kvartal: <strong>15. veljače 2027.</strong></p>
   </div>
-  <div class="form-card">
-    <div id="form-wrap">
-      <form id="prijedlog-form" novalidate>
-        <div class="form-grid" style="margin-bottom:16px">
+</section>
+
+<!-- ═══════════ PRIJAVA PRIJEDLOGA ═══════════ -->
+<section class="section section--black" id="prijedlog" aria-labelledby="pr-h">
+  <div class="wrap form-wrap">
+    <div>
+      <h2 class="heading heading--lime heading--white" id="pr-h">Predloži aktivnost</h2>
+      <p class="lead">Rok za prijedloge uz izazov Q1 2027: <strong>15. veljače 2027.</strong> Prijedlog ne obvezuje — DOT tim javlja se u roku 5 radnih dana.</p>
+      <p style="color:#d6d6d6">Aktivnost ne mora biti predavanje. Radionica, okrugli stol, praktikum ili demo iz vašeg razreda — sve je dobrodošlo ako se veže uz izazov kvartala.</p>
+      <p class="contact">Pitanja? Pišite na <a href="mailto:hub@carnet.hr">hub@carnet.hr</a></p>
+    </div>
+    <div>
+      <form class="form" id="prijedlog-form" novalidate>
+        <div class="row-2">
           <div class="field">
-            <label for="f-naslov">Naslov aktivnosti <span aria-hidden="true" style="color:var(--coral)">*</span></label>
-            <input type="text" id="f-naslov" name="naslov" required placeholder="npr. Sat književnosti uz ChatGPT">
+            <label for="f-naslov">Naslov aktivnosti <span class="req">*</span></label>
+            <input id="f-naslov" name="naslov" type="text" required placeholder="npr. Sat književnosti uz ChatGPT">
           </div>
           <div class="field">
             <label for="f-format">Format</label>
@@ -343,137 +439,156 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--accent);pa
               <option>Nešto drugo</option>
             </select>
           </div>
+        </div>
+        <div class="field">
+          <label for="f-opis">Kratki opis <span class="req">*</span></label>
+          <span class="hint">Opišite vezu s izazovom kvartala (maks. 300 znakova)</span>
+          <textarea id="f-opis" name="opis" required maxlength="400" oninput="countChars(this)" placeholder="O čemu je riječ, kome je namijenjeno i kako se veže uz pitanje pedagoške odgovornosti u radu s AI alatima."></textarea>
+          <div class="char-row" id="char-ct">0 / 300</div>
+        </div>
+        <div class="row-2">
           <div class="field">
             <label for="f-datum">Predloženi datum</label>
-            <input type="date" id="f-datum" name="datum" min="2027-01-01" max="2027-03-31">
+            <input id="f-datum" name="datum" type="date" min="2027-01-01" max="2027-03-31">
           </div>
           <div class="field">
             <label for="f-grad">Grad / lokacija</label>
             <select id="f-grad" name="grad">
               <option value="">— odaberi —</option>
-              <option>Zagreb</option>
-              <option>Osijek</option>
-              <option>Rijeka</option>
-              <option>Split</option>
-              <option>Online</option>
-              <option>Drugi grad</option>
+              <option>Zagreb</option><option>Osijek</option><option>Rijeka</option><option>Split</option>
+              <option>Online</option><option>Drugi grad</option>
             </select>
           </div>
         </div>
-        <div class="field" style="margin-bottom:16px">
-          <label for="f-opis">Kratki opis <span aria-hidden="true" style="color:var(--coral)">*</span></label>
-          <span class="hint">Opišite aktivnost i vezu s izazovom kvartala (maks. 300 znakova)</span>
-          <textarea id="f-opis" name="opis" required maxlength="400" oninput="countChars(this)" placeholder="O čemu je riječ, kome je namijenjeno, i kako se veže uz pitanje pedagoške odgovornosti u radu s AI alatima."></textarea>
-          <div class="char-row"><span class="char-ct" id="char-ct">0 / 300</span></div>
-        </div>
-        <div class="form-grid" style="margin-bottom:20px">
+        <div class="row-2">
           <div class="field">
-            <label for="f-ime">Ime i prezime <span aria-hidden="true" style="color:var(--coral)">*</span></label>
-            <input type="text" id="f-ime" name="ime" required placeholder="npr. Maja Horvat">
+            <label for="f-ime">Ime i prezime <span class="req">*</span></label>
+            <input id="f-ime" name="ime" type="text" autocomplete="name" required placeholder="npr. Maja Horvat">
           </div>
           <div class="field">
-            <label for="f-email">E-mail (AAI@EduHr ili CARNET)</label>
-            <input type="email" id="f-email" name="email" placeholder="korisnik@skola.hr">
+            <label for="f-email">E-pošta (AAI@EduHr ili CARNET)</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="korisnik@skola.hr">
           </div>
         </div>
-        <div class="form-footer">
-          <button type="submit" class="btn btn-submit" id="btn-submit">Pošalji prijedlog</button>
-          <p class="form-note">Prijedlog se šalje DOT timu. Nećemo ga javno objaviti bez vašeg pristanka.</p>
-        </div>
-        <div id="form-err" role="alert" style="display:none;margin-top:12px;font-size:13.5px;color:var(--coral)"></div>
+        <label class="opt" style="margin-bottom:18px">
+          <input type="checkbox" name="privola" required>
+          <span>Suglasan/na sam da se podaci koriste za kontakt u vezi s programom BrAIn u skladu s <a href="https://www.hr/" style="color:var(--link)">pravilima privatnosti</a>. <span class="req">*</span></span>
+        </label>
+        <button class="btn btn--lime" type="submit">Pošalji prijedlog</button>
+        <small>Polja označena zvjezdicom (*) su obvezna.</small>
+        <div id="form-err" role="alert" style="display:none;margin-top:12px;font-size:13.5px;color:var(--orange)"></div>
+        <div class="ok" id="ok" role="status" aria-live="polite">Hvala! DOT tim javit će se u roku 5 radnih dana. Ako aktivnost uđe u program, bit će objavljena ovdje.</div>
       </form>
     </div>
-    <div class="success" id="form-success" role="status">
-      <h3>Prijedlog primljen!</h3>
-      <p>Hvala. DOT tim javit će se na navedeni e-mail u roku 5 radnih dana. Ako aktivnost uđe u program, bit će objavljena ovdje.</p>
-      <p style="font-size:13px;color:var(--muted)">Poslano: <span id="success-naslov"></span></p>
+  </div>
+</section>
+
+<!-- ═══════════ MATERIJALI ═══════════ -->
+<section class="section section--light" id="materijali" aria-labelledby="mat-h">
+  <div class="wrap">
+    <h2 class="heading heading--green" id="mat-h">Materijali i arhiva</h2>
+    <p class="lead">Materijali nastaju aktivnostima — dodaju ih sami vlasnici aktivnosti, DOT tim provjerava i objavljuje.</p>
+    <div class="res">
+      <a href="https://edutorij.carnet.hr/">
+        <em>Edutorij · polica</em>
+        <b>Materijali Q1 2027</b>
+        <span>Prezentacije, sažetci i preporuke iz aktivnosti ovog kvartala. Objavljuje se tijekom kvartala, kompletno nakon Hub dana u ožujku.</span>
+        <span class="res-note">Dostupno od ožujka 2027.</span>
+      </a>
+      <a href="#">
+        <em>Meduza · arhiva</em>
+        <b>BrAIn · prethodni kvartali</b>
+        <span>Arhiva svih aktivnosti programa BrAIn od pokretanja. Pretraživo po kvartalu, formatu i autoru.</span>
+        <span class="res-note">Dostupno odmah</span>
+      </a>
+      <a href="#">
+        <em>Hub dan · Q1 2027</em>
+        <b>27. ožujka 2027.</b>
+        <span>Događaj aktivacije u sva četiri града s prijenosom iz Splita. Uvodi izazov za Q2. Dan otvorenih vrata bez prijave AAI@EduHr.</span>
+        <span class="res-note">Zagreb · Osijek · Rijeka · Split</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ── MATERIJALI ── -->
-<section aria-labelledby="mat-h" style="--sc:var(--violet)">
-  <div class="sec-head">
-    <span class="eyebrow" style="color:var(--violet)">Materijali</span>
-    <h2 id="mat-h">Polica i arhiva</h2>
-    <p class="note">Materijali nastaju aktivnostima — dodaju ih sami vlasnici aktivnosti. DOT tim provjerava i objavljuje.</p>
-  </div>
-  <div class="res-grid">
-    <div class="res" style="--c:var(--violet)">
-      <span class="res-tag">Edutorij · polica</span>
-      <div class="res-name">Materijali Q1 2027</div>
-      <p>Prezentacije, sažetci i preporuke iz aktivnosti ovog kvartala. Objavljuje se tijekom kvartala, kompletno nakon Hub dana u ožujku.</p>
-      <span style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">edutorij.carnet.hr · <em>dostupno od ožujka 2027.</em></span>
-    </div>
-    <div class="res" style="--c:var(--teal)">
-      <span class="res-tag">Meduza · arhiva</span>
-      <div class="res-name">BrAIn prethodni kvartali</div>
-      <p>Arhiva svih aktivnosti programa BrAIn od pokretanja. Pretraživo po kvartalu, formatu i autoru. Materijali ostaju trajno dostupni.</p>
-      <span style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">meduza.carnet.hr · <em>dostupno odmah</em></span>
-    </div>
-    <div class="res" style="--c:var(--amber)">
-      <span class="res-tag">Hub dan · Q1</span>
-      <div class="res-name">27. ožujka 2027.</div>
-      <p>Događaj aktivacije: isti dan u sva četiri grada s prijenosom iz Splita. Uvodi izazov za Q2 2027. Bez prijave AAI@EduHr za Dan otvorenih vrata.</p>
-      <span style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">Zagreb · Osijek · Rijeka · Split</span>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <span>Portal DOT · CARNET Hub · BrAIn Q1 2027</span>
-  <span>Prijedlozi: <a href="#prijava-h" style="color:var(--accent)">do 15. veljače 2027.</a></span>
+  <div class="footer__top">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p style="font-size:22px;font-weight:700;margin:0 0 10px">CARNET Hub · BrAIn</p>
+          <p style="color:#cfcfcf;font-size:15px;margin:0">Dio portala DOT i programa CARNET Hub. AI u obrazovanju.</p>
+        </div>
+        <ul><li><a href="https://www.hr/">O Hubu</a></li><li><a href="https://www.hr/">Impressum</a></li><li><a href="https://www.hr/">Upute za autore</a></li></ul>
+        <ul><li><a href="https://www.hr/">Uvjeti korištenja</a></li><li><a href="https://www.hr/">Politika privatnosti</a></li><li><a href="https://www.hr/">Izjava o pristupačnosti</a></li></ul>
+        <ul><li><a href="https://www.hr/">Mapa weba</a></li><li><a href="https://edutorij.carnet.hr/">Edutorij</a></li><li><a href="https://loomen.carnet.hr/">Loomen</a></li></ul>
+      </div>
+      <div class="footer__copy"><span>© 2027 DOT CARNET</span><span>BrAIn Q1 2027 · nacrt</span></div>
+      <p class="ai-note">Sadržaj ove stranice izrađen je uz pomoć umjetne inteligencije.</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="wrap">
+      <div class="eu">
+        <div class="eu__flag" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="#f6d53b">
+          <circle cx="15" cy="4" r="1.5"/><circle cx="20.5" cy="5.5" r="1.5"/><circle cx="24.5" cy="9.5" r="1.5"/><circle cx="26" cy="15" r="1.5"/><circle cx="24.5" cy="20.5" r="1.5"/><circle cx="20.5" cy="24.5" r="1.5"/><circle cx="15" cy="26" r="1.5"/><circle cx="9.5" cy="24.5" r="1.5"/><circle cx="5.5" cy="20.5" r="1.5"/><circle cx="4" cy="15" r="1.5"/><circle cx="5.5" cy="9.5" r="1.5"/><circle cx="9.5" cy="5.5" r="1.5"/></g></svg></div>
+        <div><strong>Financira<br>Europska unija</strong><br>NextGenerationEU</div>
+      </div>
+      <span class="esv">e-Sveučilišta</span>
+      <span class="wordmark">CARNET</span>
+    </div>
+  </div>
 </footer>
 
-</div><!-- .wrap -->
-
 <script>
+(function(){
+  var t=document.querySelector('.nav-toggle'), n=document.getElementById('nav');
+  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');t.setAttribute('aria-expanded',false)}});
+})();
+
 function filter(btn, src) {
-  document.querySelectorAll('.filter-row button').forEach(b => b.setAttribute('aria-selected','false'));
+  document.querySelectorAll('.filter-row button').forEach(function(b){b.setAttribute('aria-selected','false')});
   btn.setAttribute('aria-selected','true');
-  const acts = document.querySelectorAll('.act');
-  let visible = 0;
-  acts.forEach(a => {
-    const show = src === 'sve' || a.dataset.src === src;
-    a.hidden = !show;
-    if (show) visible++;
+  var visible=0;
+  document.querySelectorAll('.act').forEach(function(a){
+    var show=src==='sve'||a.dataset.src===src;
+    a.hidden=!show;
+    if(show)visible++;
   });
-  const empty = document.getElementById('act-empty');
-  empty.style.display = visible === 0 ? 'block' : 'none';
+  var empty=document.getElementById('act-empty');
+  empty.style.display=visible===0?'block':'none';
 }
 
-function countChars(el) {
-  const max = 300;
-  const len = el.value.length;
-  const ct = document.getElementById('char-ct');
-  ct.textContent = len + ' / ' + max;
-  ct.classList.toggle('over', len > max);
+function countChars(el){
+  var max=300, len=el.value.length;
+  var ct=document.getElementById('char-ct');
+  ct.textContent=len+' / '+max;
+  ct.className='char-row'+(len>max?' over':'');
 }
 
-document.getElementById('prijedlog-form').addEventListener('submit', function(e) {
+document.getElementById('prijedlog-form').addEventListener('submit',function(e){
   e.preventDefault();
-  const err = document.getElementById('form-err');
-  err.style.display = 'none';
-  const naslov = document.getElementById('f-naslov').value.trim();
-  const opis = document.getElementById('f-opis').value.trim();
-  const ime = document.getElementById('f-ime').value.trim();
-  if (!naslov || !opis || !ime) {
-    err.textContent = 'Molimo ispunite obavezna polja: naslov, opis i ime.';
-    err.style.display = 'block';
+  var err=document.getElementById('form-err');
+  err.style.display='none';
+  var naslov=document.getElementById('f-naslov').value.trim();
+  var opis=document.getElementById('f-opis').value.trim();
+  var ime=document.getElementById('f-ime').value.trim();
+  if(!naslov||!opis||!ime){
+    err.textContent='Molimo ispunite obavezna polja: naslov, opis i ime.';
+    err.style.display='block';
     return;
   }
-  if (opis.length > 300) {
-    err.textContent = 'Opis je predug — skratite na 300 znakova.';
-    err.style.display = 'block';
+  if(opis.length>300){
+    err.textContent='Opis je predug — skratite na 300 znakova.';
+    err.style.display='block';
     return;
   }
-  document.getElementById('success-naslov').textContent = naslov;
-  document.getElementById('form-wrap').style.display = 'none';
-  const success = document.getElementById('form-success');
-  success.classList.add('show');
-  success.scrollIntoView({behavior:'smooth', block:'nearest'});
+  document.getElementById('ok').classList.add('show');
+  e.target.querySelector('button[type=submit]').disabled=true;
 });
 </script>
-
 </body>
 </html>
