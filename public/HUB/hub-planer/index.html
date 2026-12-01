@@ -206,6 +206,17 @@ details.step>summary .t{font-weight:700;font-family:var(--f-display);font-size:1
 :is(.chip,.ev .ss)[data-st="Održano"]{background:var(--violet-soft)}
 :is(.chip,.ev .ss)[data-st="Otkazano"]{background:var(--coral-soft);text-decoration:line-through}
 .evlist{display:flex;flex-direction:column;gap:10px}
+/* Service-chain explainer (model Aktivacija povezivanjem) */
+details.lanac{border:1px dashed var(--line);border-radius:10px;background:var(--surface-2)}
+details.lanac>summary{cursor:pointer;padding:10px 14px;font-size:14px;font-weight:600}
+details.lanac .lbody{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.lsteps{list-style:none;counter-reset:ls;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media (max-width:820px){.lsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.lsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lsteps li{counter-increment:ls;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--violet);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px}
+.lsteps li b::before{content:counter(ls) ". ";color:var(--violet)}
+.lsteps li span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.lsteps li.here{background:var(--violet-soft);border-color:transparent;border-top-color:var(--violet)}
 .evsel{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 2px}
 .evsel .cb{min-height:0}
 .evsel input{width:18px;height:18px;min-height:0;accent-color:var(--violet)}
@@ -350,6 +361,21 @@ body.ov-on .wrap,body.ov-on .sbar{display:none!important}
     <button class="btn ghost" id="btnAddCycle" type="button">+ Dodaj susrete ciklusa (koraci 3–7)</button>
   </div>
   <p class="note" id="evGuide">Što se događa na kojem susretu opisuje vodič: <a href="../ciklus-aktivacije/?korak=3" target="_blank" rel="noopener" data-korak="3">slušanje</a> · <a href="../ciklus-aktivacije/?korak=4" target="_blank" rel="noopener" data-korak="4">sukreacija</a> · <a href="../ciklus-aktivacije/?korak=5" target="_blank" rel="noopener" data-korak="5">isprobavanje</a> · <a href="../ciklus-aktivacije/?korak=6" target="_blank" rel="noopener" data-korak="6">predstavljanje</a> · <a href="../ciklus-aktivacije/?korak=7" target="_blank" rel="noopener" data-korak="7">refleksija</a> ↗</p>
+  <details class="lanac">
+    <summary>Lanac usluga oko izazova: gdje je koje događanje <span class="note">(6 koraka)</span></summary>
+    <div class="lbody">
+      <p class="note">U modelu Aktivacija povezivanjem svaki izazov kvartala povezuje usluge CARNET-a u isti lanac. Događanja koja ovdje planirate većinom su korak 3; ostali koraci odvijaju se na DOT-u, Loomenu, Edutoriju i u učionici.</p>
+      <ol class="lsteps">
+        <li><b>Otkrivanje</b><span>DOT · Posjetitelj</span></li>
+        <li><b>Priprema</b><span>Loomen, Edutorij, Meduza · Posjetitelj</span></li>
+        <li class="here"><b>Uživo</b><span>MultiLab: Hub dan, demonstracija, radionica · Posjetitelj, Sudionik</span></li>
+        <li><b>Primjena u nastavi</b><span>Učionica; Loomen · Sudionik</span></li>
+        <li><b>Dijeljenje</b><span>DOT; Edutorij od 2028. · Kreator</span></li>
+        <li><b>Zajednica i nalazi</b><span>SIG, CUC · Sumoderator, Ambasador</span></li>
+      </ol>
+      <p class="note">Prijelaze između koraka nose anketa na kraju aktivnosti, naknadna anketa nakon 6–8 tjedana i obrazac na DOT-u. <a href="../povezivanje/#lanac" target="_blank" rel="noopener">Cijeli lanac u vodiču Aktivacija povezivanjem ↗</a></p>
+    </div>
+  </details>
   <div class="evsel" id="evsel" hidden>
     <label class="cb"><input type="checkbox" id="selAll">Odaberi sva</label>
     <button class="btn ghost" id="btnDelSel" type="button" disabled>Ukloni odabrana</button>
