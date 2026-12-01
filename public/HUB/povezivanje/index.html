@@ -175,6 +175,16 @@ tr:nth-child(even) td{background:var(--surface-2)}
 .rung{border-radius:8px;padding:12px;background:var(--cs);border-top:4px solid var(--c);display:flex;flex-direction:column;gap:4px;min-width:0}
 .rung b{font-size:14.5px}
 .rung span{font-size:12.5px;color:var(--muted)}
+/* Service chain: six steps around the quarterly challenge */
+.stepper.l6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:820px){.stepper.l6{grid-template-columns:repeat(3,minmax(0,1fr))}.stepper.l6 .st{border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stepper.l6{grid-template-columns:repeat(2,minmax(0,1fr))}.stepper.l6 .st{border-right:1px solid var(--line)}}
+.stepper.l6 .st{background:var(--rs,var(--surface))}
+.stepper.l6 .st .bar{background:var(--rc,var(--line))}
+.stepper.l6 .st[aria-selected="true"]{background:var(--amber-soft)}
+.rchip{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--cs);border-left:3px solid var(--c);margin:0 4px 4px 0}
+.chain-q{margin:0;font-size:14px;padding:10px 14px;border-radius:8px;background:var(--surface-2);border-left:5px solid var(--mark)}
+.chain-notes{display:flex;flex-direction:column;gap:8px}
 details.annex{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0}
 details.annex summary{cursor:pointer;padding:16px 18px;font-family:var(--f-display);font-weight:700;font-size:18px}
 details.annex[open] summary{border-bottom:1px solid var(--line)}
@@ -199,7 +209,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--coral);pad
     <span>Ritam <b>jedan izazov i jedan Hub dan po kvartalu</b></span>
     <span>Kategorije <b>istraživanje · razvoj · obrazovanje</b></span>
     <span>Godišnje <b>48 Hub događanja u 4 grada + CUC</b></span>
-    <span>Status <b>v0.6 · prijedlog</b></span>
+    <span>Status <b>v0.7 · prijedlog</b></span>
   </div>
 </header>
 
@@ -324,11 +334,35 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--coral);pad
   <p class="note">Plan MultiLaba navodi 1–2 h za demonstraciju; ovdje je predloženo pravilo „jedan alat, jedan sat”. Način prijave na radionice i demonstracije otvoreno je pitanje u planu MultiLaba.</p>
 </section>
 
+<section aria-labelledby="lanac-h" style="--sc:var(--accent)" id="lanac">
+  <div class="sec-head">
+    <span class="eyebrow">Od otkrivanja do zajednice</span>
+    <h2 id="lanac-h">Lanac usluga oko pedagoškog izazova</h2>
+    <p class="note">Svaki pedagoški izazov kvartala povezuje usluge CARNET-a u jedan lanac od šest koraka. Lanac pokazuje što koja usluga doprinosi izazovu i kako sudionik prelazi s jedne usluge na drugu. Isti je u svakom kvartalu, a mijenja se samo sadržaj. Kliknite korak za detalje.</p>
+  </div>
+  <p class="chain-q" id="chainQ"></p>
+  <div class="stepper l6" role="tablist" id="lstepper" aria-label="Koraci lanca usluga"></div>
+  <div class="detail" id="ldetail" role="tabpanel" aria-live="polite"></div>
+  <div class="chain-notes">
+    <p class="note"><b>Lanac ne uvodi nove korake.</b> Prijelaze nose tri alata koja plan već propisuje: anketa na kraju aktivnosti, naknadna anketa i obrazac na DOT-u. Dio pokazatelja u lancu prijedlog je dodatka i označen je tako i u tablici pokazatelja.</p>
+    <p class="note"><b>Praćenje jednim identitetom.</b> Prijelazi se mogu mjeriti ako se sudionik prati jednim elektroničkim identitetom (AAI@EduHr) kroz prijave, ankete i objave. Hub dan i dan otvorenih vrata ostaju bez prijave, pa se posjetitelji s njih broje na ulazu. O tome ovisi odluka o kanalu prijava predviđena za siječanj 2027.</p>
+    <p class="note"><b>Uzori.</b> Peti korak slijedi model usluge Switch OER iz <a href="../">desk istraživanja</a>: objava preko identiteta ustanove i obavezna urednička provjera. Šesti korak slijedi model EDUCAUSE-a, u kojem zajednica prerasta u radnu skupinu s objavljenim rezultatom. Objava na Edutoriju počinje 2028., pa u 2027. peti korak završava na DOT-u.</p>
+    <p class="note"><b>Primjer.</b> Kako izgleda lanac za jedan izazov pokazuje <a href="#annex" id="toBrain">primjer programa BrAIn</a> u prilogu ove stranice.</p>
+  </div>
+  <details class="annex">
+    <summary>Cijeli lanac u tablici</summary>
+    <div class="in"><div class="tbl"><table>
+      <thead><tr><th>Korak</th><th>Usluga</th><th>Doprinos izazovu</th><th>Prijelaz na sljedeći korak</th><th>Stepenica ljestvice</th><th>Pokazatelj</th></tr></thead>
+      <tbody id="ltable"></tbody>
+    </table></div></div>
+  </details>
+</section>
+
 <section aria-labelledby="path-h" style="--sc:var(--teal)">
   <div class="sec-head">
     <span class="eyebrow">Od posjetitelja do aktivnog člana</span>
     <h2 id="path-h">Put kroz oblike aktivnosti</h2>
-    <p class="note">Svaki oblik u kalendaru je jedna stuba. Ljestvica je okvirni prijedlog modela ambasadora; mehanizam napredovanja određuje Programski odbor.</p>
+    <p class="note">Svaki oblik u kalendaru je jedna stuba. Ljestvica je okvirni prijedlog modela ambasadora; mehanizam napredovanja određuje Programski odbor. Koja usluga vodi na koju stubu prikazuje <a href="#lanac">lanac usluga</a>.</p>
   </div>
   <div class="ladder">
     <div class="rung" style="--c:var(--accent);--cs:var(--accent-soft)"><b>Posjetitelj</b><span>Dođe na Hub dan, bez prijave</span></div>
@@ -343,7 +377,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--coral);pad
   <div class="sec-head">
     <span class="eyebrow">Aktivacija kao signal</span>
     <h2 id="sig-h">Pokazatelji</h2>
-    <p class="note">Hub koristi pokazatelje koje plan MultiLaba već prikuplja na razinama 1–4 i dodaje jedan vlastiti, uz još jedan prijedlog. Sve se zbraja po kvartalu u izvještaju DOT tima. Mjeri se aktivnost zajednice, a ne kvaliteta usluga.</p>
+    <p class="note">Hub koristi pokazatelje koje plan MultiLaba već prikuplja na razinama 1–4 i dodaje jedan vlastiti, uz nekoliko prijedloga dodatka; dio njih proizlazi iz <a href="#lanac">lanca usluga</a>. Sve se zbraja po kvartalu u izvještaju DOT tima. Mjeri se aktivnost zajednice, a ne kvaliteta usluga.</p>
   </div>
   <div class="tbl"><table>
     <thead><tr><th>Pokazatelj</th><th>Za koga</th><th>Razina u planu MultiLaba</th><th>Izvor</th></tr></thead>
@@ -353,9 +387,13 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--coral);pad
       <tr><td>Prijedlozi s DOT obrasca i udio prihvaćenih</td><td>CARNET</td><td><span class="pill v">4 · ekosustav</span></td><td>Evidencija DOT tima</td></tr>
       <tr><td>Broj nastavnika-predavača</td><td>CARNET</td><td><span class="pill v">4 · ekosustav</span></td><td>Evidencija DOT tima</td></tr>
       <tr><td>Prošli materijali ponovno korišteni u novim inicijativama</td><td>CARNET</td><td><span class="pill d">prijedlog dodatka</span></td><td>Registar materijala</td></tr>
+      <tr><td>Popunjenost aktivnosti uživo</td><td>CARNET</td><td><span class="pill d">prijedlog dodatka</span></td><td>Evidencija prijava i dolazaka (lanac, korak 3)</td></tr>
+      <tr><td>Broj primjera prakse na DOT-u i, od 2028., OER-a na Edutoriju</td><td>CARNET</td><td><span class="pill d">prijedlog dodatka</span></td><td>Evidencija DOT tima; Edutorij (lanac, korak 5)</td></tr>
+      <tr><td>Broj aktivnih interesnih skupina (SIG)</td><td>CARNET</td><td><span class="pill d">prijedlog dodatka</span></td><td>Evidencija DOT tima (lanac, korak 6)</td></tr>
       <tr><td>Broj sudionika i udio novih</td><td>Nastavnici</td><td><span class="pill f">1 · doseg</span></td><td>Evidencija; na danu otvorenih vrata brojanje na ulazu</td></tr>
       <tr><td>Ocjena aktivnosti (1–5) i preporuka kolegi (NPS)</td><td>Nastavnici</td><td><span class="pill f">2 · zadovoljstvo</span></td><td>Anketa na kraju aktivnosti</td></tr>
       <tr><td>Udio sudionika koji su primijenili nešto naučeno</td><td>Nastavnici</td><td><span class="pill v">3 · primjena</span></td><td>Naknadna anketa nakon 6–8 tjedana</td></tr>
+      <tr><td>Završeni sadržaji za pripremu i digitalne značke</td><td>Nastavnici</td><td><span class="pill d">prijedlog dodatka</span></td><td>Loomen, Edutorij (lanac, korak 2)</td></tr>
     </tbody>
   </table></div>
   <p class="note"><b>Kada je zajednica aktivirana:</b> kada kroz uzastopne kvartale rastu prijedlozi s obrasca, broj nastavnika-predavača i udio onih koji su nešto primijenili. Prijedlog definicije, za potvrdu odbora. Prva dva kvartala služe za polazišne vrijednosti, a ciljane određuje odbor od trećeg. U prvoj godini većina tema ide od CARNET-a prema korisnicima, pa će pokazatelji sukreacije krenuti nisko. NPS je kratica za Net Promoter Score.</p>
@@ -370,7 +408,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--coral);pad
   <div class="tpl" id="tpl"></div>
 </section>
 
-<details class="annex">
+<details class="annex" id="annex">
   <summary>Prilog za DOT tim i predsjednika/cu odbora</summary>
   <div class="in">
     <p class="note">Ovo su pravila u pozadini. Interni dionici ih ne moraju pratiti.</p>
@@ -433,11 +471,13 @@ footer{font-size:12.5px;color:var(--muted);border-top:2px solid var(--coral);pad
     <li>Odgovori na CARNET-ov upitnik „Hub – sukreacija odgovori” (interno, listopad–studeni 2026.): izvor primjera izazova.</li>
     <li>CARNET, mrežna stranica projekta BrAIn i javni poziv za program „Nastavnici za nastavnike” (pristupljeno 17. studenoga 2026.): izvor primjera BrAIn.</li>
     <li>Bilić Meštrić, Maravić i Hribar (2024.), <i>Multimedia Use in Higher Education: e-Universities project</i>, CEUR Workshop Proceedings Vol-3938. Zajednica prakse kao glavni rezultat pilota.</li>
-    <li>Hub dan, rotacija grada domaćina, dva oblika događaja aktivacije, ljestvica po oblicima, dodatni pokazatelji i definicija aktivacije prijedlog su radnog tima CARNET Hub-a.</li>
+    <li>Desk istraživanje referentnih hubova (<a href="../">stranica CARNET Huba</a>): model usluge Switch OER (objava preko identiteta ustanove, urednička provjera) i model zajednica EDUCAUSE-a (zajednica koja prerasta u radnu skupinu s objavljenim rezultatom) kao osnova za korake 5 i 6 lanca usluga.</li>
+    <li>Operativni plan MultiLaba, Prilog 1 (program BrAIn), i dodatak „Mapiranje obrazovnih programa na model Huba 2027.–2030.”, poglavlje „Lanac usluga: primjeri za 2027.” (interno): razrada lanca usluga na primjerima.</li>
+    <li>Hub dan, rotacija grada domaćina, dva oblika događaja aktivacije, ljestvica po oblicima, lanac usluga, dodatni pokazatelji i definicija aktivacije prijedlog su radnog tima CARNET Hub-a.</li>
   </ul>
 </section>
 
-<footer>Nacrt v0.6 · 17. studenoga 2026. · Izrađeno uz pomoć umjetne inteligencije, označeno u skladu s točkom 7.4. specifikacije CARNET Hub-a.</footer>
+<footer>Nacrt v0.7 · 1. prosinca 2026. (v0.6: 17. studenoga 2026.) · Izrađeno uz pomoć umjetne inteligencije, označeno u skladu s točkom 7.4. specifikacije CARNET Hub-a.</footer>
 </div>
 
 <script>
@@ -580,6 +620,39 @@ Naknadna povezivanja predsjednika/ce odbora:
 Prijedlog izazova za sljedeći kvartal:`}
 ];
 
+/* Service chain around the quarterly challenge. ind: [text, "postoji" | "prijedlog"] */
+const RUNGS = {
+  "Posjetitelj":["--accent","--accent-soft"], "Sudionik":["--teal","--teal-soft"], "Kreator":["--amber","--amber-soft"],
+  "Sumoderator":["--coral","--coral-soft"], "Ambasador":["--violet","--violet-soft"]
+};
+const LANAC = [
+  {n:"1", t:"Otkrivanje", svc:"DOT",
+   doprinos:"Stranica izazova okuplja nove aktivnosti, aktivnosti u tijeku i materijale iz prošlih aktivnosti; prijave na radionice i demonstracije.",
+   prijelaz:"Dolazak na Hub dan, bez prijave, ili prijava na radionicu ili demonstraciju.",
+   rung:["Posjetitelj"], ind:[["Broj sudionika po gradu: brojanje na ulazu Hub dana i prijave na aktivnosti","postoji"]]},
+  {n:"2", t:"Priprema", svc:"Loomen, Edutorij, Meduza",
+   doprinos:"E-kolegij, otvoreni obrazovni sadržaji i snimke vezani uz izazov.",
+   prijelaz:"Poveznice na dva do tri sadržaja za pripremu na stranici izazova.",
+   rung:["Posjetitelj"], ind:[["Završeni sadržaji, digitalne značke","prijedlog"]]},
+  {n:"3", t:"Uživo", svc:"MultiLab",
+   doprinos:"Hub dan, demonstracija ili radionica oko izazova.",
+   prijelaz:"Anketa na kraju aktivnosti: „Što ćete primijeniti?”",
+   rung:["Posjetitelj","Sudionik"], rungNote:"Posjetitelj na Hub danu, Sudionik na radionici ili demonstraciji.",
+   ind:[["Ocjena aktivnosti (1–5) i NPS","postoji"],["Popunjenost","prijedlog"]]},
+  {n:"4", t:"Primjena u nastavi", svc:"Učionica sudionika; Loomen kao nastavak",
+   doprinos:"Isprobavanje naučenog s učenicima.",
+   prijelaz:"Naknadna anketa nakon 6–8 tjedana, s pozivom da sudionik podijeli primjer.",
+   rung:["Sudionik"], ind:[["Udio sudionika koji su primijenili naučeno","postoji"]]},
+  {n:"5", t:"Dijeljenje", svc:"DOT; Edutorij od 2028.; Meduza",
+   doprinos:"Primjer prakse ili članak na DOT-u; od 2028. materijal kao OER na Edutoriju, uz uredničku provjeru i objavu preko AAI@EduHr.",
+   prijelaz:"Prijedlog prihvaćen preko obrasca na DOT-u.",
+   rung:["Kreator"], ind:[["Prijedlozi s DOT obrasca i udio prihvaćenih","postoji"],["Broj sadržaja na DOT-u i OER-a na Edutoriju","prijedlog"]]},
+  {n:"6", t:"Zajednica i nalazi", svc:"SIG, CUC, godišnji pregled nalaza",
+   doprinos:"Sudionik vodi aktivnost ili SIG; nalazi ulaze u godišnje istraživačko pitanje i preporuke.",
+   prijelaz:"Odabir programskog odbora ili uloga koordinatora SIG-a.",
+   rung:["Sumoderator","Ambasador"], ind:[["Broj nastavnika-predavača","postoji"],["Broj aktivnih SIG-ova","prijedlog"]]}
+];
+let lcur = 0;
 let cat = null, challenge = null, current = 0, tpl = 0;
 const store = {
   get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
@@ -619,7 +692,7 @@ function renderPanel(){
   CHALLENGES.filter(x=>x.cat===c.id).forEach(t=>{
     const btn=document.createElement("button");btn.className="tp";btn.setAttribute("aria-pressed",String(challenge===t.id));
     btn.innerHTML=`<span class="fmt">Primjer pedagoškog izazova</span><span class="q">${esc(t.q)}</span><span class="tt">${t.src?esc(t.src):"Iz upitnika"}: ${esc(t.t)}</span>`;
-    btn.onclick=()=>{challenge=challenge===t.id?null:t.id;store.set("hubpov-hr-challenge",challenge);renderPanel();renderActive();renderDetail();renderTpl()};
+    btn.onclick=()=>{challenge=challenge===t.id?null:t.id;store.set("hubpov-hr-challenge",challenge);renderPanel();renderActive();renderDetail();renderTpl();renderChain()};
     grid.appendChild(btn);
   });
 }
@@ -664,6 +737,34 @@ function renderDetail(){
     const arr=ticks[s.k]||[];arr[+cb.dataset.i]=cb.checked;ticks[s.k]=arr;store.set("hubpov5-hr-ticks",ticks);renderStepper();
   });
 }
+function rungChips(l){return l.rung.map(r=>{const c=RUNGS[r];return `<span class="rchip" style="--c:var(${c[0]});--cs:var(${c[1]})">${esc(r)}</span>`}).join("")}
+function indHtml(l){return l.ind.map(([t,k])=>`${esc(t)} <span class="pill ${k==="postoji"?"v":"d"}">${k==="postoji"?"postoji":"prijedlog dodatka"}</span>`).join("<br>")}
+function renderChain(){
+  const q=document.getElementById("chainQ");
+  q.innerHTML=chById(challenge)?`<b>Primjer izazova:</b> kako bi nastavnici mogli <span class="challenge-in">${esc(chText())}</span>?`:`<b>Izazov nije odabran.</b> Odaberite primjer izazova u odjeljku <a href="#cat-h">Tri kategorije</a>; lanac je isti za svaki izazov.`;
+  const el=document.getElementById("lstepper");el.innerHTML="";
+  LANAC.forEach((l,i)=>{
+    const b=document.createElement("button");b.className="st";b.setAttribute("role","tab");b.id="lst-"+l.n;
+    const c=RUNGS[l.rung[0]];b.setAttribute("style",`--rs:var(${c[1]});--rc:var(${c[0]})`);
+    b.setAttribute("aria-selected",String(i===lcur));b.tabIndex=i===lcur?0:-1;
+    b.innerHTML=`<span class="n"><i>${l.n}</i>${esc(l.t)}</span><span class="t">${esc(l.svc)}</span><span class="w">${l.rung.map(esc).join(" · ")}</span><span class="bar"></span>`;
+    b.onclick=()=>{lcur=i;renderChain()};
+    b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();lcur=(lcur+(e.key==="ArrowRight"?1:-1)+LANAC.length)%LANAC.length;renderChain();document.getElementById("lst-"+LANAC[lcur].n).focus()}};
+    el.appendChild(b);
+  });
+  const l=LANAC[lcur], d=document.getElementById("ldetail");
+  d.setAttribute("aria-labelledby","lst-"+l.n);
+  d.innerHTML=`
+   <div class="dcol">
+     <div class="dhead"><span class="eyebrow">Korak ${l.n} od 6 · ${esc(l.t)}</span><h3 style="font-size:22px">${esc(l.svc)}</h3><p>${esc(l.doprinos)}</p></div>
+     <div class="block"><h4>Prijelaz na sljedeći korak</h4><p>${lcur<LANAC.length-1?esc(l.prijelaz)+` <span class="note">→ korak ${LANAC[lcur+1].n}, ${esc(LANAC[lcur+1].t)}</span>`:esc(l.prijelaz)}</p></div>
+   </div>
+   <div class="dcol">
+     <dl class="facts"><dt>Usluga</dt><dd>${esc(l.svc)}</dd><dt>Stepenica</dt><dd>${rungChips(l)}${l.rungNote?`<br><span class="note">${esc(l.rungNote)}</span>`:""}</dd><dt>Pokazatelj</dt><dd>${indHtml(l)}</dd></dl>
+   </div>`;
+  document.getElementById("ltable").innerHTML=LANAC.map(x=>`<tr><td><b>${x.n}. ${esc(x.t)}</b></td><td>${esc(x.svc)}</td><td>${esc(x.doprinos)}</td><td>${esc(x.prijelaz)}</td><td>${x.rung.map(esc).join(", ")}${x.rungNote?`<br><span class="note">${esc(x.rungNote)}</span>`:""}</td><td>${indHtml(x)}</td></tr>`).join("");
+}
+document.getElementById("toBrain").onclick=()=>{document.getElementById("annex").open=true};
 function renderTpl(){
   const tabs=document.getElementById("tpltabs");tabs.innerHTML="";
   TEMPLATES.forEach((x,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",String(i===tpl));b.textContent=x.t;b.onclick=()=>{tpl=i;renderTpl()};tabs.appendChild(b)});
@@ -677,7 +778,7 @@ function renderTpl(){
     try{navigator.clipboard.writeText(body).then(done,fallback)}catch(err){fallback()}
   };
 }
-renderCats();renderPanel();renderActive();renderStepper();renderDetail();renderTpl();
+renderCats();renderPanel();renderActive();renderStepper();renderDetail();renderTpl();renderChain();
 </script>
 
 </body></html>
