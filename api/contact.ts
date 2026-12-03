@@ -1,5 +1,14 @@
 import { Resend } from 'resend';
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+// Request/response shapes of Vercel's Node.js runtime (the parts this handler uses).
+// Declared locally so the @vercel/node package and its dependencies are not needed.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- parsed JSON body, validated below
+type VercelRequest = IncomingMessage & { body: any };
+type VercelResponse = ServerResponse & {
+  status: (statusCode: number) => VercelResponse;
+  json: (body: unknown) => VercelResponse;
+};
 
 // In-memory rate limiting (per serverless instance)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
