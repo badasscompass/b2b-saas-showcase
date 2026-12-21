@@ -48,7 +48,7 @@ interface FloatingItem {
   discount?: string;
 }
 
-const PROMO_CODE = "LMN3HOLIDAY25";
+const PROMO_CODE = "LMN3HOLIDAY26";
 const CLICK_TARGET = 5;
 const DISCOUNT_PERCENT = "15%";
 
