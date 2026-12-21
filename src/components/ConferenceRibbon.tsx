@@ -22,7 +22,7 @@ export const ConferenceRibbon = () => {
           <div className="flex items-center justify-center gap-3 md:gap-4 text-white font-manrope">
             <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-yellow-300 animate-pulse flex-shrink-0" />
             <span className="font-semibold text-sm sm:text-base md:text-lg lg:text-xl text-center">
-              Wishing you Peaceful Holidays and Prosperous New Year
+              Wishing you Peaceful Holidays and a Prosperous New Year 2027
             </span>
             <Star className="w-4 h-4 md:w-5 md:h-5 text-yellow-300 animate-pulse flex-shrink-0" />
           </div>

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 
-const EXPIRY_DATE = new Date('2026-01-31T23:59:59');
+const EXPIRY_DATE = new Date('2027-01-31T23:59:59');
 
 const useCountdown = () => {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0 });
@@ -48,7 +48,7 @@ interface FloatingItem {
   discount?: string;
 }
 
-const PROMO_CODE = "LMN3HOLIDAY25";
+const PROMO_CODE = "LMN3HOLIDAY26";
 const CLICK_TARGET = 5;
 const DISCOUNT_PERCENT = "15%";
 
@@ -440,7 +440,7 @@ export const ChristmasModal = ({ open, onOpenChange }: ChristmasModalProps) => {
               {/* Year */}
               <div className="pt-2">
                 <p className="text-[#EA3E3A] font-semibold text-xl font-manrope">
-                  See you in 2026!
+                  See you in 2027!
                 </p>
               </div>
 
@@ -453,7 +453,7 @@ export const ChristmasModal = ({ open, onOpenChange }: ChristmasModalProps) => {
               {discountRevealed && (
                 <div className="absolute bottom-4 left-0 right-0 text-center">
                   <p className="text-gray-400 text-xs font-manrope">
-                    Claim expires January 31, 2026 ( {timeLeft.days}d {timeLeft.hours}h {timeLeft.minutes}m )
+                    Claim expires January 31, 2027 ( {timeLeft.days}d {timeLeft.hours}h {timeLeft.minutes}m )
                   </p>
                 </div>
               )}
