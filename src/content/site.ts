@@ -33,8 +33,6 @@ export interface Service {
   letter: string;
   name: string;
   short: string;
-  /** Label used on the Experience page (filters and tags). */
-  workLabel: string;
   summary: string;
   intro: string;
   problems: string[];
@@ -46,9 +44,8 @@ export const services: Service[] = [
   {
     id: "strategy",
     letter: "A",
-    name: "Product Strategy & Definition",
-    short: "product strategy",
-    workLabel: "Product inception and direction",
+    name: "Product inception and direction",
+    short: "inception and direction",
     summary: "From an opportunity, challenge or early concept to a clearly defined product and a plan to build it.",
     intro:
       "Helping organisations translate business opportunities, complex challenges and initial concepts into clearly defined product propositions and development strategies.",
@@ -75,9 +72,8 @@ export const services: Service[] = [
   {
     id: "operating-models",
     letter: "B",
-    name: "Product Operating Models & Governance",
-    short: "operating models",
-    workLabel: "Product Operations and Governance",
+    name: "Product Operations and Governance",
+    short: "operations and governance",
     summary: "The structures, roles and decision-making that let an organisation develop and manage products well.",
     intro:
       "Helping organisations establish the structures, processes and decision-making mechanisms required to develop and manage products effectively.",
@@ -104,9 +100,8 @@ export const services: Service[] = [
   {
     id: "advisory",
     letter: "C",
-    name: "Strategic Product Advisory",
+    name: "Strategic product advisory",
     short: "advisory",
-    workLabel: "Strategic product advisory",
     summary: "Ongoing, independent senior perspective on complex product and organisational decisions.",
     intro:
       "Providing ongoing independent expertise to organisations navigating complex product and organisational decisions.",
@@ -296,8 +291,8 @@ export const faqs = [
 ];
 
 export const enquiryAreas = [
-  { value: "strategy", label: "Product Strategy & Definition" },
-  { value: "operating-models", label: "Product Operating Models & Governance" },
-  { value: "advisory", label: "Strategic Product Advisory" },
+  { value: "strategy", label: "Product inception and direction" },
+  { value: "operating-models", label: "Product Operations and Governance" },
+  { value: "advisory", label: "Strategic product advisory" },
   { value: "not-sure", label: "Not sure yet" },
 ];

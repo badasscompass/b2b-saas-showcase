@@ -37,7 +37,7 @@ const Work = () => {
           <button type="button" className={chip(filter === "all")} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All</button>
           {services.map((s) => (
             <button key={s.id} type="button" className={chip(filter === s.id)} aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}>
-              {s.workLabel}
+              {s.name}
             </button>
           ))}
         </div>

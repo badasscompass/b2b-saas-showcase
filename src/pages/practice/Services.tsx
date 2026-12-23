@@ -11,9 +11,9 @@ const PAGE = "services";
 const Services = () => {
   useScrollDepth(PAGE);
   useSEO({
-    title: `Services: Product Strategy, Operating Models & Advisory | ${site.name}`,
+    title: `Services: Product Inception, Operations & Governance, Advisory | ${site.name}`,
     description:
-      "Three service areas: Product Strategy & Definition, Product Operating Models & Governance, and Strategic Product Advisory. Problems addressed, typical activities and engagement formats.",
+      "Three service areas: Product inception and direction, Product Operations and Governance, and Strategic product advisory. Problems addressed, typical activities and engagement formats.",
     keywords: ["product strategy consultant", "product operating model", "product governance", "strategic product advisory", "Iva Rumora"],
     canonicalUrl: `${site.url}/services`,
     openGraph: { type: "website", url: `${site.url}/services` },
