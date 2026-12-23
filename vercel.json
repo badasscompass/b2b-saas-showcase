@@ -1,12 +1,62 @@
 {
+  "redirects": [
+    {
+      "source": "/product-development",
+      "destination": "/services#strategy",
+      "permanent": true
+    },
+    {
+      "source": "/strategic-advisory",
+      "destination": "/services#advisory",
+      "permanent": true
+    },
+    {
+      "source": "/product-marketing-gtm",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/startup-health",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/classic",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/product-development", "destination": "/index.html" },
-    { "source": "/strategic-advisory", "destination": "/index.html" },
-    { "source": "/product-marketing-gtm", "destination": "/index.html" },
-    { "source": "/about-us", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" },
-    { "source": "/startup-health", "destination": "/index.html" },
-    { "source": "/v2", "destination": "/index.html" }
+    {
+      "source": "/services",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {

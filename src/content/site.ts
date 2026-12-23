@@ -1,0 +1,298 @@
+/**
+ * All website copy for the consulting site lives in this file.
+ * Edit text here (on GitHub or in Lovable); the pages read from it.
+ * Items marked TO CONFIRM are drafts that need Iva's sign-off.
+ */
+
+export const site = {
+  name: "Iva Rumora",
+  practice: "LMN3",
+  title: "Independent Strategic Product Consultant",
+  positioning:
+    "I help organisations turn complex challenges and strategic ambitions into coherent digital products, operating models and actionable development strategies.",
+  email: "iva@lmn3.digital",
+  linkedin: "https://www.linkedin.com/in/irumora/",
+  writing: "https://irumora.substack.com/",
+  calendly: "https://calendly.com/iva-lmn3/30min",
+  portrait: "/lovable-uploads/195b913c-4f2a-4d17-9a3f-b9e1751cb51c.png", // TO CONFIRM: replace with a new professional portrait
+  url: "https://lmn3.digital",
+  cta: { primary: "Discuss a project", secondary: "Explore my work" },
+  responseTime: "usually within one working day", // TO CONFIRM
+};
+
+export const nav = [
+  { to: "/services", label: "Services" },
+  { to: "/work", label: "Experience" },
+  { to: "/about", label: "About" },
+];
+
+export type ServiceId = "strategy" | "operating-models" | "advisory";
+
+export interface Service {
+  id: ServiceId;
+  letter: string;
+  name: string;
+  short: string;
+  summary: string;
+  intro: string;
+  problems: string[];
+  activities: string[];
+  outcomes: string[];
+}
+
+export const services: Service[] = [
+  {
+    id: "strategy",
+    letter: "A",
+    name: "Product inception and direction",
+    short: "inception and direction",
+    summary: "From an opportunity, challenge or early concept to a clearly defined product and a plan to build it.",
+    intro:
+      "Helping organisations translate business opportunities, complex challenges and initial concepts into clearly defined product propositions and development strategies.",
+    problems: [
+      "An initiative has executive backing, but no shared view of what the product actually is.",
+      "Several stakeholders, partners or user groups pull the scope in different directions.",
+      "A technically strong capability hasn't yet become a product people would use or buy.",
+      "A team is ready to build, but the riskiest assumptions haven't been tested.",
+    ],
+    activities: [
+      "Product vision and strategy",
+      "Problem and opportunity assessment",
+      "Stakeholder and user analysis",
+      "Product requirements and capability definition",
+      "Roadmap and prioritisation",
+      "Validation and implementation strategy",
+    ],
+    outcomes: [
+      "A product definition that leadership, delivery teams and partners can agree on",
+      "A prioritised roadmap tied to the problems it addresses",
+      "A plan for validating what is still uncertain",
+    ],
+  },
+  {
+    id: "operating-models",
+    letter: "B",
+    name: "Product Operations and Governance",
+    short: "operations and governance",
+    summary: "The structures, roles and decision-making that let an organisation develop and manage products well.",
+    intro:
+      "Helping organisations establish the structures, processes and decision-making mechanisms required to develop and manage products effectively.",
+    problems: [
+      "Product decisions are made in too many places, or in none.",
+      "Roles between business, product, delivery and suppliers overlap or leave gaps.",
+      "Priorities change with whoever spoke last, and delivery stalls as a result.",
+      "An organisation is moving from projects to products and needs a way of working to match.",
+    ],
+    activities: [
+      "Product operating model design",
+      "Governance and decision-making frameworks",
+      "Roles and responsibilities",
+      "Product lifecycle definition",
+      "Cross-functional alignment",
+      "Delivery and prioritisation mechanisms",
+    ],
+    outcomes: [
+      "Clear ownership of product decisions, documented and agreed",
+      "Lightweight governance that fits the organisation's size and context",
+      "A working rhythm for prioritisation and delivery",
+    ],
+  },
+  {
+    id: "advisory",
+    letter: "C",
+    name: "Strategic product advisory",
+    short: "advisory",
+    summary: "Ongoing, independent senior perspective on complex product and organisational decisions.",
+    intro:
+      "Providing ongoing independent expertise to organisations navigating complex product and organisational decisions.",
+    problems: [
+      "Leadership needs an independent view before a significant product commitment.",
+      "A programme's scope, requirements or roadmap need an objective assessment.",
+      "There is no senior product role in-house, and hiring one isn't the right move yet.",
+      "Product and programme goals have drifted apart.",
+    ],
+    activities: [
+      "Strategic product reviews",
+      "Product and roadmap assessments",
+      "Leadership advisory",
+      "Product and programme alignment",
+      "Scope and requirements assessment",
+      "Strategic development guidance",
+    ],
+    outcomes: [
+      "An independent, written assessment with clear recommendations",
+      "A senior sounding board for leadership on a regular cadence",
+      "Decisions documented with their reasoning",
+    ],
+  },
+];
+
+export const engagementFormats = [
+  {
+    name: "Initial conversation",
+    detail: "30–45 minutes, no charge",
+    text: "We discuss the challenge and its context. You get an honest view on whether, and how, I can help.",
+  },
+  {
+    name: "Scoped engagement",
+    detail: "Fixed scope, typically several weeks", // TO CONFIRM
+    text: "A defined piece of work, such as a product definition, an operating model or an assessment, with agreed outputs and timeline.",
+  },
+  {
+    name: "Ongoing advisory",
+    detail: "Part-time, monthly",
+    text: "Regular senior input alongside your leadership and teams, adjusted as needs change.",
+  },
+];
+
+export const pricingNote = "Engagements are scoped and quoted after an initial conversation."; // TO CONFIRM
+
+export const audience = {
+  organisations: [
+    "Established companies developing new digital products or transforming existing services",
+    "Innovation programmes and multi-stakeholder initiatives",
+    "Technology startups and scale-ups that need senior product expertise",
+    "Research and innovation organisations",
+    "Public-interest and mission-driven organisations",
+  ],
+  roles: ["Founders and CEOs", "Programme and Innovation Directors", "Heads of Product", "Chief Digital Officers", "Transformation Directors"],
+};
+
+export const approach = {
+  heading: "Most product problems aren't only product problems.",
+  text: "They sit between strategy, organisation and technology. I work across all three, with the people involved, to define what should be built, how decisions get made and what to do next.",
+  principles: [
+    { title: "Independent", text: "No software to sell and no agency capacity to fill. My recommendation is the one I'd make if it were my organisation." },
+    { title: "Systems-minded", text: "I look at the product, the organisation around it and the technology underneath together, because that is where problems usually connect." },
+    { title: "Practical", text: "Strategy that can't be implemented isn't finished. Every engagement ends with something a team can act on." },
+  ],
+};
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  domain: string;
+  year: number;
+  duration?: string;
+  services: ServiceId[];
+  context: string;
+  challenge: string;
+  approach: string;
+  outcome: string;
+  featured?: boolean;
+}
+
+/* Anonymised by default. TO CONFIRM: which clients may be named. */
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "aviation-operations",
+    title: "Preparing an airline disruption-management module for its first airline pilot",
+    domain: "Aviation operations software",
+    year: 2026,
+    duration: "3 months",
+    services: ["strategy", "advisory"],
+    context: "A B2B software company building a platform for airline irregular-operations (IROPS) management was extending its product for an airline pilot.",
+    challenge: "Technical and domain assumptions hadn't been tested with airline stakeholders, and operations teams needed workflows that held up under real disruption.",
+    approach: "Ran a pilot-readiness assessment with industry stakeholders, refined the core business logic, improved the operations-team user experience and prototyped an AI co-pilot to support agents during disruption events.",
+    outcome: "Pilot readiness validated, business logic refined, and the AI co-pilot concept prototyped for the next phase.",
+    featured: true,
+  },
+  {
+    id: "proptech-regulation",
+    title: "Re-framing a community platform around upcoming EU regulation",
+    domain: "PropTech, residential community and facility management",
+    year: 2025,
+    duration: "5 months",
+    services: ["strategy", "advisory"],
+    context: "A bootstrapped Central and Eastern European platform for multi-owner residential communities had unclear direction, onboarding friction and stalled momentum.",
+    challenge: "The product served several roles (owners, residents, managers) without a clear core, and growth options were unclear.",
+    approach: "Provided part-time product leadership: stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
+    outcome: "A growth path built on a compliance-driven module, connecting the existing community product to a scalable B2B opportunity.",
+    featured: true,
+  },
+  {
+    id: "delivery-model",
+    title: "Restoring delivery flow in a remote engineering team",
+    domain: "B2B travel technology",
+    year: 2025,
+    duration: "3 weeks",
+    services: ["operating-models"],
+    context: "A remote development team was absorbed in legacy refactoring, with no agreed processes and asynchronous bottlenecks slowing every release.",
+    challenge: "Restore a working delivery rhythm without pausing development.",
+    approach: "Restructured the backlog, focused the first sprint on stabilising fixes, and in the second sprint resolved a contributor bottleneck that was causing conflicts. Agreed clearer working guidelines with the team.",
+    outcome: "A functional delivery flow re-established within two sprints, with the main bottleneck cleared.",
+    featured: true,
+  },
+  {
+    id: "platform-positioning",
+    title: "Defining what a content platform is, and who it is for",
+    domain: "B2B content-management infrastructure",
+    year: 2024,
+    duration: "12 weeks, about 45 hours",
+    services: ["strategy"],
+    context: "An agency's in-house team was building a backend-as-a-service product for content-management use cases.",
+    challenge: "The team lacked a shared definition of the product, its users and its scope.",
+    approach: "Co-created the product vision, mission and value proposition, researched the competitive landscape and refined scope against the chosen positioning.",
+    outcome: "A shared product definition and pitch used for both internal alignment and external conversations.",
+  },
+  {
+    id: "founder-advisory",
+    title: "Advising a founder through an unstable beta",
+    domain: "AI developer tools",
+    year: 2024,
+    services: ["advisory"],
+    context: "A solo founder had an unstable beta and unclear direction, while the AI developer-tool market was changing quickly.",
+    challenge: "Decide what to fix, what to drop and where the product's edge lay.",
+    approach: "Light-touch advisory sessions on priorities, user experience and value delivery.",
+    outcome: "The product moved from beta to a functional state, with a clearer direction for its next phase.",
+  },
+];
+
+export const about = {
+  intro:
+    "I'm Iva Rumora, an independent strategic product consultant. For more than nine years I've worked in product across startups, agencies and scale-ups, in domains from aviation operations to property technology and developer tools.",
+  paragraphs: [
+    "My work sits where business strategy, product development, organisational structures and technology meet. That's usually where complex initiatives stall: not for lack of ideas or delivery capacity, but because the product, the organisation and the decisions around it aren't yet aligned.",
+    "I approach these situations analytically: understanding the system before proposing changes to it, testing assumptions with the people closest to the problem, and writing recommendations down so they can be examined and acted on.",
+    "I work independently through LMN3, my consulting practice. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+  ],
+  expertise: [
+    "Product strategy and definition",
+    "Discovery and validation",
+    "Operating models and governance",
+    "Multi-stakeholder alignment",
+    "Roadmapping and prioritisation",
+    "AI product questions",
+  ],
+  credentials: [
+    "Speaker at Product World Europe and Ladies of New Business: Product edition",
+    "Behind the ProductBoat product conference", // TO CONFIRM wording
+    "Writes on product practice on Substack",
+  ],
+};
+
+export const faqs = [
+  {
+    q: "How are engagements priced?",
+    a: "Each engagement is scoped and quoted after an initial conversation, as a fixed fee for defined work or a monthly fee for ongoing advisory.", // TO CONFIRM
+  },
+  {
+    q: "We already have a product team or a delivery partner. Does this still help?",
+    a: "Yes. That is the most common situation. I work alongside existing teams and suppliers rather than replacing them.",
+  },
+  {
+    q: "Do you work in a particular industry?",
+    a: "No. What my clients have in common is the kind of challenge: complex, involving several stakeholders, and with real consequences if the product or organisation gets it wrong.",
+  },
+  {
+    q: "Remote or on site?",
+    a: "Mostly remote, with on-site workshops where they make a difference.",
+  },
+];
+
+export const enquiryAreas = [
+  { value: "strategy", label: "Product inception and direction" },
+  { value: "operating-models", label: "Product Operations and Governance" },
+  { value: "advisory", label: "Strategic product advisory" },
+  { value: "not-sure", label: "Not sure yet" },
+];

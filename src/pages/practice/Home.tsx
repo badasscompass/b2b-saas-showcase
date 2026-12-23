@@ -1,0 +1,145 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { site, services, caseStudies, audience, approach } from "@/content/site";
+import {
+  PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, SecondaryCta, CaseStudySummary, ContactInvitation,
+} from "@/components/practice/Layout";
+import { SystemsDiagram } from "@/components/practice/SystemsDiagram";
+import { useSEO } from "@/hooks/useSEO";
+import { useScrollDepth } from "@/hooks/useScrollDepth";
+
+const PAGE = "home";
+
+const Home = () => {
+  useScrollDepth(PAGE);
+  useSEO({
+    title: `${site.name} | ${site.title}`,
+    description: site.positioning,
+    keywords: ["Iva Rumora", "independent product consultant", "product strategy", "product operating model", "product governance", "strategic product advisory", "LMN3"],
+    canonicalUrl: `${site.url}/`,
+    openGraph: { type: "website", url: `${site.url}/` },
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: `${site.practice} · ${site.name}`,
+      url: site.url,
+      description: site.positioning,
+      founder: { "@type": "Person", name: site.name, jobTitle: site.title, sameAs: [site.linkedin, site.writing] },
+      areaServed: "Worldwide",
+      serviceType: services.map((s) => s.name),
+    },
+  });
+
+  const featured = caseStudies.filter((c) => c.featured);
+
+  return (
+    <PracticeLayout>
+      {/* 1. Positioning */}
+      <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-7">
+          <p className="mb-6 font-manrope text-sm font-semibold text-[#4B5563]">
+            {site.name} · <span className="text-[#111827]">{site.title}</span>
+          </p>
+          <Heading as="h1" className="text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
+            {site.positioning}
+          </Heading>
+          <p className="mt-6 max-w-xl font-manrope text-lg leading-relaxed text-[#374151]">
+            Working across business strategy, product development, organisational structures and technology, particularly where several stakeholders are involved.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <PrimaryCta location="home_hero" />
+            <SecondaryCta location="home_hero" />
+          </div>
+        </div>
+        <div className="hidden lg:col-span-5 lg:block">
+          <SystemsDiagram className="mx-auto w-full max-w-sm" />
+        </div>
+      </Container>
+
+      {/* 2. Approach */}
+      <Section id="approach" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+        <Container className="grid gap-10 py-20 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionLabel number="01">Approach</SectionLabel>
+            <Heading className="text-3xl leading-tight sm:text-4xl">{approach.heading}</Heading>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="mb-10 font-manrope text-lg leading-relaxed text-[#374151]">{approach.text}</p>
+            <dl className="grid gap-8 sm:grid-cols-3">
+              {approach.principles.map((p) => (
+                <div key={p.title} className="border-t border-[#111827] pt-4">
+                  <dt className="mb-2 font-manrope font-bold">{p.title}</dt>
+                  <dd className="font-manrope text-[0.95rem] leading-relaxed text-[#4B5563]">{p.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 3. Services overview */}
+      <Section id="services" page={PAGE} className="border-t border-[#E5E7EB]">
+        <Container className="py-20">
+          <SectionLabel number="02">Services</SectionLabel>
+          <Heading className="mb-12 max-w-2xl text-3xl leading-tight sm:text-4xl">Three ways I work with organisations</Heading>
+          <ol className="grid gap-px overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#E5E7EB] md:grid-cols-3">
+            {services.map((s) => (
+              <li key={s.id} className="flex flex-col bg-[#FAFAF7] p-8">
+                <span className="mb-6 font-editorial text-4xl text-[#B42318]" aria-hidden="true">{s.letter}</span>
+                <Heading as="h3" className="mb-3 text-2xl leading-snug">{s.name}</Heading>
+                <p className="mb-8 flex-1 font-manrope leading-relaxed text-[#374151]">{s.summary}</p>
+                <Link to={`/services#${s.id}`} className="inline-flex items-center gap-2 font-manrope font-semibold underline decoration-[#EA3E3A] decoration-2 underline-offset-4 hover:text-[#B42318]">
+                  More on {s.short} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+
+      {/* 4. Selected experience */}
+      <Section id="experience" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+        <Container className="py-20">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <SectionLabel number="03">Selected experience</SectionLabel>
+              <Heading className="max-w-2xl text-3xl leading-tight sm:text-4xl">Recent work across different domains</Heading>
+            </div>
+            <SecondaryCta location="home_experience" />
+          </div>
+          <div className="grid gap-10 md:grid-cols-3">
+            {featured.map((c) => <CaseStudySummary key={c.id} study={c} />)}
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5. Who it's for */}
+      <Section id="who" page={PAGE} className="border-t border-[#E5E7EB]">
+        <Container className="grid gap-10 py-20 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionLabel number="04">Who I work with</SectionLabel>
+            <Heading className="text-3xl leading-tight sm:text-4xl">Organisations with substantive product and organisational challenges</Heading>
+          </div>
+          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
+            <div>
+              <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Organisations</h3>
+              <ul className="space-y-3 font-manrope leading-relaxed text-[#374151]">
+                {audience.organisations.map((o) => <li key={o} className="border-l-2 border-[#EA3E3A] pl-4">{o}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Usually with</h3>
+              <ul className="space-y-3 font-manrope leading-relaxed text-[#374151]">
+                {audience.roles.map((r) => <li key={r} className="border-l-2 border-[#E5E7EB] pl-4">{r}</li>)}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <ContactInvitation page={PAGE} />
+    </PracticeLayout>
+  );
+};
+
+export default Home;

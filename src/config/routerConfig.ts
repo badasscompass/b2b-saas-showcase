@@ -29,58 +29,50 @@ const createLazyComponentWithErrorHandler = (importFn: () => Promise<any>) => {
 export const routeConfig: RouteConfig[] = [
   {
     path: '/',
-    component: React.lazy(() => import('../pages/Index')),
-    title: 'Iva Rumora & LMN3 | Product Leadership & Advisory',
-    description: 'Iva Rumora leads LMN3, providing strategic product development, advisory services, and go-to-market expertise for startups and product teams.',
-    keywords: ['Iva Rumora', 'LMN3', 'product development', 'strategic advisory', 'product consultant', 'startup advisor', 'product manager', 'product management', 'product leadership'],
+    component: React.lazy(() => import('../pages/practice/Home')),
+    title: 'Iva Rumora | Independent Strategic Product Consultant',
+    description: 'I help organisations turn complex challenges and strategic ambitions into coherent digital products, operating models and actionable development strategies.',
     preload: true
   },
   {
-    path: '/v2',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/IndexV2')),
-    title: 'Turn Product Uncertainty Into Confident Bets | LMN3',
-    description: 'Hidden A/B variant of the LMN3 homepage focused on product decision-making, discovery and AI products.'
+    path: '/services',
+    component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Services')),
+    title: 'Services | Iva Rumora',
+    description: 'Product inception and direction, Product Operations and Governance, and Strategic product advisory.'
   },
   {
-    path: '/product-development',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/ProductDevelopment')),
-    title: 'Product Development Services - LMN3',
-    description: 'From MVP to launch - comprehensive product development services with proven processes.',
-    keywords: ['product development', 'MVP', 'product strategy', 'development process', 'product manager', 'product management', 'senior product manager']
+    path: '/work',
+    component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Work')),
+    title: 'Experience & Selected Work | Iva Rumora',
+    description: 'Selected product strategy, operating model and advisory engagements across different domains.'
   },
   {
-    path: '/strategic-advisory',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/StrategicAdvisory')),
-    title: 'Strategic Advisory Services - LMN3',
-    description: 'Clear direction and positioning for early-stage founders and product teams.',
-    keywords: ['strategic advisory', 'positioning', 'value proposition', 'market strategy', 'product manager', 'product management', 'product leadership']
-  },
-  {
-    path: '/product-marketing-gtm',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/ProductMarketingGTM')),
-    title: 'Product Marketing & GTM - LMN3',
-    description: 'Launch smarter and reach buyers faster with data-driven go-to-market strategies.',
-    keywords: ['product marketing', 'go-to-market', 'GTM strategy', 'launch strategy', 'product manager', 'product management', 'product marketing manager']
-  },
-  {
-    path: '/about-us',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/AboutUs')),
-    title: 'About Iva Rumora & LMN3 | Product Leadership & Advisory for Startups',
-    description: 'Meet Iva Rumora and the strategic minds behind LMN3. Expert product development consultants helping startups and enterprises build products that scale.',
-    keywords: ['Iva Rumora', 'LMN3', 'about', 'team', 'product consultant', 'strategic advisory', 'product manager', 'product management', 'senior product manager', 'product leadership', 'startup advisor']
+    path: '/about',
+    component: createLazyComponentWithErrorHandler(() => import('../pages/practice/About')),
+    title: 'About | Iva Rumora',
+    description: 'Independent strategic product consultant working across strategy, product, organisation and technology.'
   },
   {
     path: '/contact',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/Contact')),
-    title: 'Contact LMN3 | Get in Touch with Our Product Leadership',
-    description: 'Contact LMN3 for product development, strategic advisory, and go-to-market services. Send RFPs and project inquiries directly to our team.',
-    keywords: ['contact', 'contact form', 'get in touch', 'RFP', 'project inquiry', 'product development', 'strategic advisory', 'LMN3']
+    component: createLazyComponentWithErrorHandler(() => import('../pages/practice/ContactPage')),
+    title: 'Discuss a project | Iva Rumora',
+    description: 'Tell me about your organisation and the challenge you are working on.'
   },
   {
-    path: '/startup-health',
-    component: createLazyComponentWithErrorHandler(() => import('../pages/StartupHealth')),
-    title: 'Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics — LMN3',
-    description: 'MRR is weight. NRR is cardiovascular health. CAC is metabolic cost. LTV is lifespan. Discover whether your startup is an endurance athlete or headed for cardiac arrest.',
-    keywords: ['startup health', 'SaaS metrics', 'unit economics', 'MRR', 'NRR', 'CAC', 'LTV', 'churn', 'startup KPIs', 'LMN3']
+    path: '/privacy',
+    component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Privacy')),
+    title: 'Privacy notice | Iva Rumora',
+    description: 'How personal data is handled on this website.'
   }
 ];
+
+/** Old URLs from the previous site. Vercel redirects them permanently (vercel.json); this map covers in-app navigation and local dev. */
+export const legacyRedirects: Record<string, string> = {
+  '/product-development': '/services#strategy',
+  '/strategic-advisory': '/services#advisory',
+  '/product-marketing-gtm': '/services',
+  '/about-us': '/about',
+  '/startup-health': '/',
+  '/v2': '/',
+  '/classic': '/',
+};
