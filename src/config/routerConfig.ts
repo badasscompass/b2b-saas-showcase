@@ -29,11 +29,18 @@ const createLazyComponentWithErrorHandler = (importFn: () => Promise<any>) => {
 export const routeConfig: RouteConfig[] = [
   {
     path: '/',
-    component: React.lazy(() => import('../pages/Index')),
+    component: React.lazy(() => import('../pages/ConsultantHome')),
+    title: 'Iva Rumora | Product Decisions & Discovery',
+    description: 'Iva Rumora helps established, mission-driven organisations decide what digital product to build, and why, before committing budget.',
+    keywords: ['Iva Rumora', 'product discovery', 'product strategy consultant', 'product decisions', 'digital service transformation', 'LMN3'],
+    preload: true
+  },
+  {
+    path: '/classic',
+    component: createLazyComponentWithErrorHandler(() => import('../pages/Index')),
     title: 'Iva Rumora & LMN3 | Product Leadership & Advisory',
     description: 'Iva Rumora leads LMN3, providing strategic product development, advisory services, and go-to-market expertise for startups and product teams.',
-    keywords: ['Iva Rumora', 'LMN3', 'product development', 'strategic advisory', 'product consultant', 'startup advisor', 'product manager', 'product management', 'product leadership'],
-    preload: true
+    keywords: ['Iva Rumora', 'LMN3', 'product development', 'strategic advisory', 'product consultant', 'startup advisor', 'product manager', 'product management', 'product leadership']
   },
   {
     path: '/v2',

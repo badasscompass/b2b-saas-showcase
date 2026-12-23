@@ -33,8 +33,8 @@ export const Navigation = ({ logoOnly = false }: NavigationProps) => {
   const isServicesActive = SERVICE_PATHS.includes(currentPath);
   const isAboutActive = currentPath === "/about-us";
   const isContactActive = currentPath === "/contact";
-  const isWhoActive = currentPath === "/" && currentHash === "#who-we-serve";
-  const isWhyActive = currentPath === "/" && currentHash === "#why-choose-us";
+  const isWhoActive = currentPath === "/classic" && currentHash === "#who-we-serve";
+  const isWhyActive = currentPath === "/classic" && currentHash === "#why-choose-us";
 
   const linkBase =
     "relative text-gray-700 hover:text-[#EA3E3A] font-manrope transition-colors py-1 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-gradient-to-r after:from-[#EA3E3A] after:to-[#F4A42C] after:transition-all after:duration-300";
@@ -95,8 +95,8 @@ export const Navigation = ({ logoOnly = false }: NavigationProps) => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Link to="/#who-we-serve" onClick={() => handleNavClick('who_we_serve')} className={`${linkBase} ${isWhoActive ? activeUnderline : inactiveUnderline}`}>Who Is It For</Link>
-            <Link to="/#why-choose-us" onClick={() => handleNavClick('why_choose_us')} className={`${linkBase} ${isWhyActive ? activeUnderline : inactiveUnderline}`}>Why LMN3</Link>
+            <Link to="/classic#who-we-serve" onClick={() => handleNavClick('who_we_serve')} className={`${linkBase} ${isWhoActive ? activeUnderline : inactiveUnderline}`}>Who Is It For</Link>
+            <Link to="/classic#why-choose-us" onClick={() => handleNavClick('why_choose_us')} className={`${linkBase} ${isWhyActive ? activeUnderline : inactiveUnderline}`}>Why LMN3</Link>
             <Link to="/about-us" onClick={() => handleNavClick('about')} className={`${linkBase} ${isAboutActive ? activeUnderline : inactiveUnderline}`}>About</Link>
             <a href="https://irumora.substack.com/" target="_blank" rel="noopener noreferrer" onClick={() => handleNavClick('blog', true)} className={`${linkBase} ${inactiveUnderline}`}>Blog</a>
             <Link to="/contact" onClick={() => handleNavClick('contact')} className={`px-4 py-2 rounded-md font-manrope font-semibold transition-all ${isContactActive ? 'bg-gradient-to-r from-[#EA3E3A] to-[#F4A42C] text-white ring-2 ring-[#EA3E3A]/30 ring-offset-2' : 'bg-gradient-to-r from-[#EA3E3A] to-[#F4A42C] text-white hover:opacity-90'}`}>Contact</Link>
@@ -146,14 +146,14 @@ export const Navigation = ({ logoOnly = false }: NavigationProps) => {
                 </div>
               </div>
               <Link 
-                to="/#who-we-serve" 
+                to="/classic#who-we-serve" 
                 className={`font-manrope transition-colors py-2 ${isWhoActive ? 'text-[#EA3E3A] font-semibold' : 'text-gray-700 hover:text-[#EA3E3A]'}`}
                 onClick={() => { setIsMenuOpen(false); handleNavClick('who_we_serve'); }}
               >
                 Who Is It For
               </Link>
               <Link 
-                to="/#why-choose-us" 
+                to="/classic#why-choose-us" 
                 className={`font-manrope transition-colors py-2 ${isWhyActive ? 'text-[#EA3E3A] font-semibold' : 'text-gray-700 hover:text-[#EA3E3A]'}`}
                 onClick={() => { setIsMenuOpen(false); handleNavClick('why_choose_us'); }}
               >
