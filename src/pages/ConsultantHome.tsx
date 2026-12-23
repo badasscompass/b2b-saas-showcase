@@ -166,9 +166,14 @@ const Header = () => {
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <a href="#top" className="font-manrope leading-tight">
-          <span className="block text-lg font-extrabold text-gray-900">Iva Rumora</span>
-          <span className="block text-xs text-gray-500">Product decisions & discovery · LMN3</span>
+        <a href="#top" className="flex items-center gap-3 font-manrope leading-tight" aria-label="Iva Rumora, LMN3 – home">
+          <img src="/lovable-uploads/logo-mark-128.webp" alt="" width={32} height={32} decoding="async" className="w-8 h-8" />
+          <span>
+            <span className="block text-lg font-extrabold text-gray-900">Iva Rumora</span>
+            <span className="block text-xs text-gray-500">
+              <span className="font-bold text-[#EA3E3A]">LMN3</span> · Product decisions & discovery
+            </span>
+          </span>
         </a>
         <nav className="hidden md:flex items-center gap-7 font-manrope text-gray-700">
           {navLinks.map((l) => (

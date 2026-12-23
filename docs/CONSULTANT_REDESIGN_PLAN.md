@@ -1,93 +1,114 @@
-# Consultant-led redesign: review and plan
+# Website update: review and plan
 
-Branch: `claude/ecstatic-wright-qyx1it` · Written December 2026
+Branch: `claude/ecstatic-wright-qyx1it` · Draft PR: badasscompass/b2b-saas-showcase#17 · Revised December 2026 against the *Website Update Brief: Independent Strategic Product Consulting*
 
-> **About the evidence.** This review comes from reading the site's code and copy. I had no access to GA4 (Google Analytics 4), Microsoft Clarity or HubSpot data. The diagnosis and recommendations below are my own judgement, not backed by measured data or cited research. Use the measurement plan in section 5 to check them.
+> **About the evidence.** This review comes from reading the site's code and copy against the brief. I had no access to GA4 (Google Analytics 4), Microsoft Clarity or HubSpot data. The diagnosis of low engagement is my own judgement, not measured. Where a point rests on a standard, the standard is named.
 
-## 1. Who the site is for (new brief)
+## 1. The brief in one paragraph
 
-- **Buyer:** an established, mission-driven organisation or innovation-led company with 15–200 employees, working in a complex or regulated domain. It is building a digital product or transforming an existing service.
-- **Offer:** help making product decisions and doing discovery, i.e. deciding what to build, for whom, and why, before committing budget.
-- **Brand:** Iva Rumora first. LMN3 becomes the name of the practice.
+**Independent Strategic Product Consultant.** *"I help organisations turn complex challenges and strategic ambitions into coherent digital products, operating models and actionable development strategies."*
 
-## 2. What the current site does (diagnosis)
+- **Scope:** industry-agnostic, focused on complex, multi-stakeholder product and organisational challenges.
+- **Services:** three areas: (A) Product Strategy & Definition, (B) Product Operating Models & Governance, (C) Strategic Product Advisory.
+- **Pages:** Home, Services, Experience, About, Contact.
+- **Calls to action:** primary **Discuss a project**, secondary **Explore my work**.
+- **Look and tone:** editorial, minimalist, restrained colour; no buzzwords and no unsupported outcome promises.
 
-| # | Finding | Where | Why it likely hurts |
-|---|---------|-------|---------------------|
-| 1 | **Too many offers.** 3 service pages, 7 named packages (Product Clarity Sprint, Fractional Product Leadership, Product Ops-in-a-Box, Product Strategy Blueprint, Discovery-to-Strategy Accelerator, …), plus 2 "guide me" wizards and a SaaS-metrics quiz | `Navigation.tsx`, `ServicesSection.tsx`, `data/contactPackageOptions.ts`, `HomeGuideWizard.tsx`, `/startup-health` | The visitor has to work out the solution themselves. Many choices and no clear default means they leave without deciding. |
-| 2 | **Three audiences at once:** startups/founders, scale-ups, and agencies/SMBs | `WhoWeServeSection.tsx` | None of them feels the site is for them, and the new target buyer isn't on the list at all. |
-| 3 | **Startup language:** MVP, product–market fit, "launch your MVP in 4–6 weeks", SaaS unit economics | Hero, `productDevelopmentData.ts`, `/startup-health` | A 15–200-person regulated organisation doesn't see itself in it. |
-| 4 | **Company voice, not a person.** "We / LMN3", logo in the hero, About is a team page | `HeroSection.tsx`, `AboutUs.tsx`, `PartnersSection.tsx` | People buy advisory from a person. Iva's face and point of view only appear three clicks in. |
-| 5 | **Generic proof.** "Tailored Solutions", "Agile Mindset", "Continuous Partnership" | `WhyChooseUs.tsx` | Interchangeable with any consultancy. The strongest proof, regulated-domain work in aviation operations and the EU-compliance proptech pivot, is buried on service sub-pages. |
-| 6 | **Hard to get in touch.** Either book a Calendly call cold, or fill in a 6-field form: inquiry type (8 options), title (≥5 chars), message (≥20 chars), file, and a math question | `ContactForm.tsx`, `PageCTA.tsx` | A big ask for a first contact, and the form makes the visitor classify themselves into a package before talking. This is a likely cause of zero form submissions. |
-| 7 | **Competing pop-ups:** the holiday ribbon + modal with a promo code, and the cookie banner | `ConferenceRibbon.tsx`, `ChristmasModal.tsx` | A discount code signals "commodity service" to an established-organisation buyer, and it distracts from the main call to action. |
-| 8 | **Low senior signal on price.** "40/h (starting rate)" is shown on the partner card | `data/partnerBios.ts` | It undercuts a senior advisory position with this buyer. |
-| 9 | **Measurement gaps.** Events exist (Calendly click, form submit, scroll depth), but there is no form-start event and no funnel per call to action | `services/analyticsService.ts` | You can't see where people drop out. |
+## 2. Review of the first draft (PR #17) against the brief
 
-A good start already exists: the hidden `/v2` page (`IndexV2.tsx`) has strong decision and discovery messaging ("Not another pair of hands", stuck signals). The draft reuses its tone.
+| Brief section | First draft | Gap | Fix |
+|---|---|---|---|
+| 2. Title & positioning | "Product decisions & discovery"; hero: "Make the product decision you can defend" | Wrong title. The draft is narrower than the brief: it covers decisions only, not operating models or organisational structures | Use the title and positioning statement word for word as the H1 and lead |
+| 2. Industry-agnostic | Eyebrow "for complex, regulated domains"; fit list "15–200 people, regulated domain" | Too narrow, and excludes startups, scale-ups and research organisations | Frame by type of challenge (complex, multi-stakeholder), not by sector or headcount |
+| 3. Audience | One buyer type | The brief lists 5 organisation types and 5 decision-maker roles | Add a "Who I work with" block: organisation types plus roles, in one line each |
+| 4. Services | One offer, the "Product Decision Sprint", in 3 steps | **The biggest gap.** The brief asks for 3 service areas; operating models & governance is missing entirely | Replace the offer ladder with services A, B and C. Move engagement formats (call → scoped engagement → retainer) to the Services page |
+| 5. Structure | A single long page with anchors | The brief asks for separate Services, Experience, About and Contact pages | Five pages, see section 3 below |
+| 5. Experience | 3 short cards, no structure | Needs context → challenge → approach → outcome, and anonymisation | Case-study template with those four fields. Anonymise by default ("European airline-operations software company") unless the client agrees to be named |
+| 5. Contact | 4 fields: name, email, organisation (optional), decision | Missing "potential engagement" | Add an "Area of interest" choice (A / B / C / not sure yet), make organisation required, show email and LinkedIn next to the form |
+| 6. Tone | "Decision you can defend to your board", "No more opinions dressed up as facts", "No sales sequence" | Edges into promises and slogans | Rewrite in a calmer, precise voice. Describe what the work involves, not what it guarantees |
+| 7. Visual | Red→orange gradients, glows, shadows, hover lifts, a circular selfie-style photo | Not restrained or editorial | See section 5 below |
+| 8. CTAs | "Book a 30-min decision call" / "See how it works" | Wording doesn't match | **Discuss a project** goes to the Contact page. **Explore my work** goes to the Experience page. Calendly becomes a secondary option on Contact |
+| 9. Accessibility | Orange `#F4A42C` small labels on white: contrast **2.1:1**; red `#EA3E3A` on white: **4.0:1** | Below the WCAG (Web Content Accessibility Guidelines) 2.2 AA minimum of 4.5:1 for normal-size text | Use dark ink for text. Use the accent only for large text, rules and the logo |
+| 9. GDPR | Cookie banner with Consent Mode v2 exists, but there is **no privacy policy page**, and the form has no data notice | GDPR Article 13 requires telling people, at the point of collection, who processes their data and why | Add a `/privacy` page, link it under the form and in the cookie banner. A short legal review is advisable (not done here) |
+| 9. Editable content | Copy is hard-coded inside the components | Not editable without touching code | Step 1: move all copy into one content file (`src/content/site.ts`) that can be edited on GitHub or in Lovable. Step 2 (optional): a git-based CMS (content management system) later, if you want a visual editor |
+| 9. Spam protection | Hidden honeypot field | Adequate for low volume (my judgement) | Keep it. Add server-side rate limiting only if spam appears |
+| 9. SEO | One page, static meta updated; `sitemap.xml` still lists the old pages | The new pages need their own titles and descriptions, and the sitemap needs updating | Unique title, description and H1 per page. Update `sitemap.xml` and add redirects from old URLs |
+| 9. No complex animation | Classic site has pulsing and pinging elements; the draft has hover lifts | Minor | Remove motion except focus and hover colour changes. Respect `prefers-reduced-motion` |
+| Header | Name only | You asked to keep the logo | **Done:** the LMN3 mark plus "Iva Rumora / LMN3" |
 
-## 3. New site structure
+**What already fits the brief and stays:** your photo and the first-person voice, one main call to action throughout, the short form posting to the existing API, the honeypot instead of a math question, the old pages kept during the transition, the analytics events (`form_start`, `section_view`), the good fit / not a fit block, and the FAQ.
 
-**One page, one offer, one main action.** The new homepage reads top to bottom as a single argument:
+## 3. Revised sitemap
 
-1. **Hero:** Iva's photo and name. A one-sentence promise for the target buyer, then the main action, "Book a 30-min decision call", and a secondary "See how it works".
-2. **"Does this sound familiar?"** Six signals written for established organisations: digitising a service, a reactive roadmap, regulator or stakeholder pressure, AI questions, and so on.
-3. **The solution:** three steps in order, so the offer is obvious:
-   - **Decision call** (free, 30 min). Is there a real decision to make, and is Iva the right person?
-   - **Product Decision Sprint** (fixed scope, the flagship). Diagnose → test the key assumptions → a recommended decision.
-   - **Ongoing product advisory** (optional). Senior support while the team delivers.
-4. **What you walk away with:** concrete deliverables (decision brief, evidence map, prioritised bets, next-quarter plan).
-5. **Proof:** three case studies with the most relevant ones first: airline operations (aviation), the EU-compliance proptech pivot, and B2B CMS (content management system) positioning.
-6. **About Iva:** short, first person, with photo, 9+ years, speaking credits and LinkedIn.
-7. **Good fit / not a fit:** a plain list. It filters out leads who aren't a fit and reassures the right ones.
-8. **FAQ:** price model, time commitment, working with in-house teams and regulated contexts, remote/on-site.
-9. **Short contact form:** name, work email, organisation, "What decision are you facing?". No math question (a hidden honeypot field catches bots instead), no file upload, no package picker.
-
-**Navigation on the new page:** How it works · Work · About · Writing · **Book a call**.
-
-**What happens to the rest of the site:**
-- The current homepage moves to `/classic`, so nothing is lost during the test.
-- The service pages stay live for SEO (search engine optimisation) but are no longer promoted.
-- Recommended later: redirect them to the new page's sections, or shorten them.
-- Drop `/startup-health` and the wizards from the main journey.
-- Keep the holiday ribbon off the new homepage.
-
-## 4. What the draft on this branch does
-
-- `src/pages/ConsultantHome.tsx`: the new homepage, mounted at `/`.
-- `src/components/consultant/DecisionCallForm.tsx`: a 4-field form. It posts to the existing `/api/contact` route, so the API doesn't change. The decision text is sent as `body`, and the title is built from the organisation name.
-- The old homepage is now at `/classic`. The "Who Is It For" and "Why LMN3" links in the site-wide navigation now point there, so they still work from the service pages.
-- The static title and description in `index.html` (what Google and LinkedIn previews read) now match the new positioning.
-- Two new analytics events: `form_start` (first keystroke in the form) and `section_view` (each section's first appearance on screen).
-- The holiday ribbon and the old wizards aren't on the new homepage. The cookie banner stays, since it's needed for consent.
-
-**To confirm before going live**. These are placeholders I chose; they aren't in the current site:
-- [ ] Sprint name ("Product Decision Sprint") and length ("about 4 weeks").
-- [ ] The pricing answer in the FAQ (currently "fixed fee, quoted after the call").
-- [ ] The hero promise wording.
-- [ ] Iva's photo: the draft uses the one already in `partnerBios.ts`. A more professional portrait would help.
-- [ ] The cookie banner covers about a third of the mobile screen on first visit. Consider a slimmer bar.
-- [ ] The "Behind the ProductBoat product conference" credit in the About section: check that the wording matches your role.
-- [ ] The case-study wording. It is condensed from `data/*ClientWork.ts`; check that each client is fine being described by sector.
-- [ ] Whether to remove the "40/h" rate from the partner card on the classic pages.
-
-## 5. How to measure it
-
-Track for 4–6 weeks after launch, compared with the same period before:
-
-| Metric | Event (GA4) | Target |
+| Page | URL | Content |
 |---|---|---|
-| Engaged sessions on `/` | built-in `user_engagement` | up |
-| Reached "The solution" section | `section_view` `{section: 'solution'}` (added in the draft) | ≥50% of sessions |
-| Started the form | `form_start` (added in the draft) | measurable baseline |
-| Submitted the form | `form_submit` | >0, then up |
-| Booked a call | `calendly_click` `{location}` | up |
+| **Home** | `/` | Title and positioning statement → short approach paragraph → three service cards → 2–3 featured case studies → "Who I work with" → contact invitation |
+| **Services** | `/services` (anchors `#strategy`, `#operating-models`, `#advisory`) | Per service: problems it addresses, typical activities (the brief's lists), typical outcomes (described, not promised). Then engagement formats: initial conversation → scoped engagement → ongoing advisory |
+| **Experience** | `/work` | 5–6 case studies, each with context, challenge, approach and outcome, tagged by service (A/B/C) and domain, anonymised where needed |
+| **About** | `/about` | Background, approach to complex problems, domain and cross-functional range, the independent model (LMN3 as the practice, specialists brought in when needed), speaking and writing |
+| **Contact** | `/contact` | Email, LinkedIn, Calendly link, form (name, email, organisation, area of interest, challenge), privacy note |
+| Privacy | `/privacy` | New page, required (see section 2, GDPR) |
 
-Also: review Clarity heatmaps and recordings of the new page after about 200 sessions.
+**Retired, with permanent redirects:**
+- `/product-development`, `/strategic-advisory` and `/product-marketing-gtm` → `/services`
+- `/about-us` → `/about`
+- `/startup-health`, `/v2` and `/classic` → `/`
 
-## 6. Order of work
+These redirects are set up in `vercel.json` once the new pages go live.
 
-1. Review this draft on the Vercel preview of the branch.
-2. Fill in the open items from section 4.
-3. Merge to `main` and launch the new homepage.
-4. After 4–6 weeks, decide what happens to the old service pages and `/classic`.
+**Navigation:** Services · Experience · About · Writing (Substack) · **Discuss a project**.
+
+## 4. Messaging and copy
+
+- **H1:** Independent Strategic Product Consultant. Or lead with the positioning statement as the H1 and put the title in the eyebrow above it. Recommended: the statement as the H1, because it explains the value on the first screen (success criterion 1).
+- **Approach paragraph (draft):** "Most product problems aren't only product problems. They sit between strategy, organisation and technology. I work across all three, with the people involved, to define what should be built, how decisions get made and what to do next."
+- **Service lines (draft):**
+  - A: "From opportunity or concept to a clearly defined product and a plan to build it."
+  - B: "The structures, roles and decisions that let an organisation develop products well."
+  - C: "Independent senior perspective on complex product and organisational decisions."
+- **Words to avoid:** "transform", "unlock", "accelerate", "cutting-edge", "seamless", "world-class", and outcome guarantees.
+- **Proof first:** every claim on the Home page should point to a case study on the Experience page.
+
+The copy above is my suggested starting point; you should make the final call on it.
+
+## 5. Visual direction
+
+- **Palette:** off-white background, near-black ink (`#111827`), one mid-grey, and LMN3 red as the only accent, used for the logo, thin rules and large headings. Drop the orange gradients and glows.
+- **Type:** keep Manrope for interface text and add a serif for headings to get an editorial feel (e.g. Source Serif or Newsreader, both free on Google Fonts). Use a larger type scale, shorter line length (~65 characters) and more whitespace.
+- **Layout:** a left-aligned editorial grid, numbered sections (01 / 02 / 03), thin dividing lines instead of card shadows.
+- **Systems motif:** one simple line diagram showing three linked areas (Strategy ↔ Operating model ↔ Technology), in SVG, used on Home and reused small on Services.
+- **Photography:** one professional portrait (recommended new shoot, neutral background). No stock images. The classic pages' Unsplash photos of laptops and airports go.
+
+## 6. Delivery against the brief's deliverables
+
+| # | Deliverable | Status |
+|---|---|---|
+| 1 | Review of existing site and content | Done (this document) |
+| 2 | Revised sitemap and IA (information architecture) | Done (section 3), awaiting your approval |
+| 3 | Messaging and copy recommendations | Drafted (section 4), awaiting your edits |
+| 4 | Updated visual direction | Drafted (section 5) |
+| 5 | Implementation of revised pages | First draft at `/` to be reworked into five pages |
+| 6 | Responsive and cross-browser testing | Partly done: Chromium at desktop and mobile widths. To do: Firefox, Safari (WebKit), real iPhone/Android |
+| 7 | SEO and technical checks | To do after implementation: metadata, sitemap, redirects, Lighthouse performance and accessibility |
+| 8 | Final content and functionality review | To do: live form test, privacy page review, analytics consent check |
+
+## 7. Open decisions for you
+
+- [ ] H1: the positioning statement (recommended) or the title.
+- [ ] Engagement formats and how to talk about price (e.g. "fixed scope, quoted after an initial conversation").
+- [ ] Which case studies may name the client, and which must be anonymised.
+- [ ] Content editing: content file only (recommended to start) or a CMS.
+- [ ] A new portrait photo.
+- [ ] Privacy page text: do you have one already, or should I draft it for your legal review?
+
+## 8. Measuring success
+
+Compare 4–6 weeks before and after launch.
+
+| Success criterion (brief §11) | How to check |
+|---|---|
+| Positioning understandable immediately | 5-second test with 5 people from the target roles ("What does she do, and for whom?") |
+| Problems and services identifiable | `section_view` for the services block; clicks through to `/services` |
+| Experience substantiates positioning | Visits to `/work` from Home (the "Explore my work" call to action) |
+| Contact journey straightforward | `form_start` → `form_submit` completion rate; `calendly_click` |
+| Commercial and mission-driven fit without feeling unfocused | Mix of organisation types in incoming enquiries (from the form's organisation field) |
