@@ -106,13 +106,20 @@ const Header = () => {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5E7EB] bg-[#FAFAF7]/95 backdrop-blur-sm">
       <Container className="flex h-[72px] items-center justify-between">
         <Link to="/" className={`flex items-center gap-3 ${focus}`} aria-label={`${site.name}, ${site.practice}: home`}>
-          <img src="/lovable-uploads/logo-mark-128.webp" alt="" width={34} height={34} decoding="async" className="h-[34px] w-[34px]" />
+          <img
+            src="/lovable-uploads/logo-wordmark-448.webp"
+            srcSet="/lovable-uploads/logo-wordmark-448.webp 448w, /lovable-uploads/logo-wordmark-896.webp 896w"
+            sizes="116px"
+            alt=""
+            width={116}
+            height={44}
+            decoding="async"
+            className="h-11 w-auto"
+          />
+          <span className="h-8 w-px bg-[#E5E7EB]" aria-hidden="true" />
           <span className="leading-tight">
             <span className="block font-manrope text-[1.05rem] font-bold text-[#111827]">{site.name}</span>
-            <span className="block font-manrope text-xs text-[#4B5563]">
-              <span className="font-bold text-[#B42318]">{site.practice}</span>
-              <span className="hidden sm:inline"> · {site.title}</span>
-            </span>
+            <span className="hidden font-manrope text-xs text-[#4B5563] sm:block">{site.title}</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

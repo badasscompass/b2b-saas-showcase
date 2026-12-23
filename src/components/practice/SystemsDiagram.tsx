@@ -26,12 +26,13 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => (
     <circle cx="200" cy="50" r="9" fill="#FAFAF7" stroke="#111827" strokeWidth="1.5" />
     <circle cx="60" cy="290" r="9" fill="#FAFAF7" stroke="#111827" strokeWidth="1.5" />
     <circle cx="340" cy="290" r="9" fill="#FAFAF7" stroke="#111827" strokeWidth="1.5" />
-    <circle cx="200" cy="200" r="16" fill="#EA3E3A" />
+    <circle cx="200" cy="200" r="34" fill="#FAFAF7" />
+    <image href="/lovable-uploads/logo-mark-128.webp" x="168" y="168" width="64" height="64" />
     <g fontFamily="Manrope, sans-serif" fontSize="13" fontWeight="600" fill="#111827" textAnchor="middle">
       <text x="200" y="26">Strategy</text>
       <text x="60" y="322">Organisation</text>
       <text x="340" y="322">Technology</text>
-      <text x="200" y="238">Product</text>
+      <text x="200" y="256">Product</text>
     </g>
   </svg>
 );
