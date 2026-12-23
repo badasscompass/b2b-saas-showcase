@@ -74,7 +74,7 @@ export const Container = ({ children, className = "" }: { children: ReactNode; c
   <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-const serviceName = (id: string) => services.find((s) => s.id === id)?.name ?? id;
+const serviceName = (id: string) => services.find((s) => s.id === id)?.workLabel ?? id;
 
 export const ServiceTags = ({ ids }: { ids: string[] }) => (
   <ul className="flex flex-wrap gap-2" aria-label="Service areas">
