@@ -113,8 +113,8 @@ export const CookieConsent = () => {
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-gray-900 mb-2 font-manrope">Cookie Consent</h3>
             <p className="text-gray-600 font-manrope text-sm">
-              We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic.
-              By clicking "Accept All", you consent to our use of cookies.
+              This site uses analytics cookies to understand how it is used. They are set only if you click "Accept All".{' '}
+              <a href="/privacy" className="underline text-gray-900">Privacy notice</a>
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">

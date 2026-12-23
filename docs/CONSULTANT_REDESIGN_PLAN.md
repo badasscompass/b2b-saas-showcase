@@ -83,14 +83,29 @@ The copy above is my suggested starting point; you should make the final call on
 
 | # | Deliverable | Status |
 |---|---|---|
-| 1 | Review of existing site and content | Done (this document) |
-| 2 | Revised sitemap and IA (information architecture) | Done (section 3), awaiting your approval |
-| 3 | Messaging and copy recommendations | Drafted (section 4), awaiting your edits |
-| 4 | Updated visual direction | Drafted (section 5) |
-| 5 | Implementation of revised pages | First draft at `/` to be reworked into five pages |
-| 6 | Responsive and cross-browser testing | Partly done: Chromium at desktop and mobile widths. To do: Firefox, Safari (WebKit), real iPhone/Android |
-| 7 | SEO and technical checks | To do after implementation: metadata, sitemap, redirects, Lighthouse performance and accessibility |
-| 8 | Final content and functionality review | To do: live form test, privacy page review, analytics consent check |
+| 1 | Review of existing site and content | Done (section 2) |
+| 2 | Revised sitemap and IA (information architecture) | Done and built (section 3) |
+| 3 | Messaging and copy recommendations | Done. All copy is in `src/content/site.ts`; drafts are marked `TO CONFIRM` |
+| 4 | Updated visual direction | Done and built: off-white and ink palette, one red accent, Newsreader serif headings, systems line diagram, no stock imagery |
+| 5 | Implementation of revised pages | Done: Home `/`, Services `/services`, Experience `/work`, About `/about`, Contact `/contact`, Privacy `/privacy` |
+| 6 | Responsive and cross-browser testing | Partly done: Chromium at 1366px and 390px, all six pages; no console errors, no horizontal scroll. **Not done:** Firefox and Safari (not installed here), real phones |
+| 7 | SEO and technical checks | Partly done: one H1 per page, unique titles and descriptions, structured data, new `sitemap.xml`, permanent redirects from old URLs (`vercel.json`). **Not done:** Lighthouse scores |
+| 8 | Final content and functionality review | Partly done: form tested with a mocked API (validation, focus on first error, payload, thank-you state). **Not done:** a real send on the Vercel preview, legal review of the privacy notice |
+
+### What was built
+
+- **Content file:** `src/content/site.ts` holds every page's copy, so text can be changed without touching layout code.
+- **Pages:** `src/pages/practice/` (Home, Services, Work, About, ContactPage, Privacy).
+- **Shared parts:** `src/components/practice/` (Layout with header, footer and calls to action; EnquiryForm; SystemsDiagram).
+- **Accessibility:** a skip link, visible focus outlines, form errors tied to their fields, filter buttons with `aria-pressed`, and text colours at or above 4.5:1. Red `#EA3E3A` is used only for the logo, rules and decoration; text in red uses `#B42318` (6.6:1).
+- **Analytics events:** `cta_click`, `section_view`, `form_start`, `form_submit`, `calendly_click`, `email_click`.
+- **Cookie banner:** the text was rewritten and now links to the privacy notice.
+- **Old site:** the old pages and components are still in the repository but no longer routed. Delete them once the new site has been live for a while.
+
+### Found during the build
+
+- **The live Product Marketing & GTM page shows three case studies credited to "Emily Johnson", "David Park" and "Lisa Thompson".** They make claims such as "200% improvement in CAC efficiency" and look like template placeholders. They are not used on the new site, and the page now redirects to `/services`.
+- **Microsoft Clarity starts on page load, in cookieless mode, before a visitor chooses in the cookie banner** (`CookieConsent.tsx`). The privacy draft describes this accurately and flags it for legal review. The alternative is to load Clarity only after consent.
 
 ## 7. Open decisions for you
 
@@ -99,7 +114,9 @@ The copy above is my suggested starting point; you should make the final call on
 - [ ] Which case studies may name the client, and which must be anonymised.
 - [ ] Content editing: content file only (recommended to start) or a CMS.
 - [ ] A new portrait photo.
-- [ ] Privacy page text: do you have one already, or should I draft it for your legal review?
+- [ ] Privacy notice: a draft is at `/privacy`, with square-bracketed gaps (address, retention period, supervisory authority). It needs legal review.
+- [ ] Response time: "usually within one working day".
+- [ ] Clarity before consent: keep cookieless mode, or load only after consent.
 
 ## 8. Measuring success
 
