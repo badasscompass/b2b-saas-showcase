@@ -264,10 +264,20 @@ export const caseStudies: CaseStudy[] = [
 export const about = {
   intro:
     "I'm Iva Rumora, an independent product partner. For more than nine years I've worked in product across startups, agencies and scale-ups, in domains from aviation operations to property technology and developer tools.",
+  // Shown as three tabs on the About page; labels are short summaries of each paragraph.
   paragraphs: [
-    "My work sits where business strategy, product development, organisational structures and technology meet. That's usually where complex initiatives stall: not for lack of ideas or delivery capacity, but because the product, the organisation and the decisions around it aren't yet aligned.",
-    "I approach these situations analytically: understanding the system before proposing changes to it, testing assumptions with the people closest to the problem, and writing recommendations down so they can be examined and acted on.",
-    "I work independently through LMN3, my practice. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+    {
+      label: "Where my work sits",
+      text: "My work sits where business strategy, product development, organisational structures and technology meet. That's usually where complex initiatives stall: not for lack of ideas or delivery capacity, but because the product, the organisation and the decisions around it aren't yet aligned.",
+    },
+    {
+      label: "How I approach it",
+      text: "I approach these situations analytically: understanding the system before proposing changes to it, testing assumptions with the people closest to the problem, and writing recommendations down so they can be examined and acted on.",
+    },
+    {
+      label: "Working with me",
+      text: "I work independently through LMN3, my practice. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+    },
   ],
   expertise: [
     "Product strategy and definition",

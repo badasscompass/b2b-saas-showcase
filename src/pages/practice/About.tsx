@@ -2,6 +2,7 @@ import { site, about, approach } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
+import { NumberedTabs } from "@/components/practice/NumberedTabs";
 import { useSEO } from "@/hooks/useSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 
@@ -36,8 +37,19 @@ const About = () => {
           <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">{site.name}</Heading>
           <p className="mt-3 font-manrope text-lg font-semibold text-[#4B5563]">{site.title} · {site.offering}</p>
           <p className="mt-8 font-editorial text-2xl leading-snug text-[#111827]">{about.intro}</p>
-          <div className="mt-8 space-y-5 font-manrope text-lg leading-relaxed text-[#374151]">
-            {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          <div className="mt-10">
+            <NumberedTabs
+              id="about-me"
+              label="About my work"
+              page={PAGE}
+              event="about_tab_view"
+              panelClassName="lg:min-h-[11rem] pt-6"
+              items={about.paragraphs.map((p, i) => ({
+                key: `part-${i + 1}`,
+                label: p.label,
+                content: <p className="font-manrope text-lg leading-relaxed text-[#374151]">{p.text}</p>,
+              }))}
+            />
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <PrimaryCta location="about_intro" />
