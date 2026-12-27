@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { diagram, type DiagramKey } from "@/content/site";
+import { diagram, site, type DiagramKey } from "@/content/site";
 
 /**
  * Hero diagram: product at the centre of strategy, organisation and technology.
@@ -19,6 +19,13 @@ const EDGE_POINTS = OUTER.flatMap((a, i) => {
   const b = OUTER[(i + 1) % OUTER.length];
   return [0.25, 0.5, 0.75].map((t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }));
 });
+/* The tagline runs clockwise along the outside of the three sides. */
+const SIDE_ANGLE = (Math.atan2(306, 136) * 180) / Math.PI;
+const SIDES = [
+  { x: 104, y: 192.5, rotate: -SIDE_ANGLE },
+  { x: 260, y: 192.5, rotate: SIDE_ANGLE },
+  { x: 182, y: 371, rotate: 0 },
+];
 const HIT = [
   ...OUTER.map((n) => ({ key: n.key, x: n.x, y: (n.y + n.labelY) / 2, w: 104, h: 64 })),
   { key: "product" as DiagramKey, x: CENTRE.x, y: CENTRE.y + 14, w: 96, h: 112 },
@@ -45,6 +52,9 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
           </defs>
           <path d={`M${OUTER.map((n) => `${n.x} ${n.y}`).join(" L")} Z`} stroke="#1A1A1A" strokeOpacity="0.18" strokeWidth="1.25" />
           {EDGE_POINTS.map((p) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="3" fill="#1A1A1A" fillOpacity="0.35" />)}
+          <g fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="600" letterSpacing="0.04em" fill="#D02E2A" textAnchor="middle">
+            {SIDES.map((side, i) => <text key={site.tagline[i]} transform={`translate(${side.x} ${side.y}) rotate(${side.rotate})`}>{site.tagline[i]}</text>)}
+          </g>
           {OUTER.map((n) => (
             <g key={n.key}>
               <path d={`M${n.x} ${n.y} L${CENTRE.x} ${CENTRE.y}`} stroke="#1A1A1A" strokeOpacity="0.45" strokeWidth="1.25" strokeDasharray="3 5" />

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { site, services, caseStudies, audience, approach } from "@/content/site";
@@ -51,14 +50,6 @@ const Home = () => {
           <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
             {site.heroLead}
           </p>
-          <p className="mt-4 flex items-center gap-2.5 font-manrope text-[clamp(1.1rem,6vw,1.5rem)] font-bold leading-none tracking-tight text-brand-action sm:gap-4 sm:text-[2rem]">
-            {site.tagline.map((word, i) => (
-              <Fragment key={word}>
-                {i > 0 && <span className="brand-gradient-bg h-[3px] w-5 flex-shrink-0 sm:w-8" aria-hidden="true" />}
-                <span>{word}</span>
-              </Fragment>
-            ))}
-          </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <PrimaryCta location="home_hero" />
             <SecondaryCta location="home_hero" />
@@ -83,6 +74,7 @@ const Home = () => {
               label="How I work: principles"
               page={PAGE}
               event="home_tab_view"
+              prominent
               panelClassName="sm:min-h-[8rem] pt-6"
               items={approach.principles.map((p) => ({
                 key: p.title.toLowerCase().replace(/[^a-z]+/g, "-"),

@@ -10,7 +10,7 @@ export interface TabItem {
 /* Progressive disclosure: one part at a time, as accessible tabs numbered {prefix}.1, .2, .3.
    Inactive panels stay in the page (hidden), so search engines and in-page search still find the text. */
 export const NumberedTabs = ({
-  id, label, prefix, items, page, event, panelClassName = "pt-6",
+  id, label, prefix, items, page, event, panelClassName = "pt-6", prominent = false,
 }: {
   id: string;
   label: string;
@@ -19,6 +19,8 @@ export const NumberedTabs = ({
   page: string;
   event: string;
   panelClassName?: string;
+  /** Larger, bold labels, for tabs that carry the brand tagline. */
+  prominent?: boolean;
 }) => {
   const [active, setActive] = useState(items[0].key);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -59,7 +61,7 @@ export const NumberedTabs = ({
               className={`relative -mb-px flex flex-col items-start gap-1 px-1 pb-3 pt-1 text-left font-manrope text-sm font-semibold transition-colors sm:flex-row sm:items-baseline sm:gap-2 sm:px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] ${on ? "text-[#1A1A1A]" : "text-[#525252] hover:text-[#1A1A1A]"}`}
             >
               <span className={`font-editorial text-base font-medium ${on ? "text-brand-action" : "text-[#6B6B6B]"}`}>{prefix ? `${prefix}.${i + 1}` : i + 1}</span>
-              <span className="leading-snug">{t.label}</span>
+              <span className={prominent ? `text-xl font-bold leading-tight tracking-tight sm:text-[1.75rem] ${on ? "text-brand-action" : ""}` : "leading-snug"}>{t.label}</span>
               <span className={`absolute inset-x-0 bottom-0 h-[3px] ${on ? "brand-gradient-bg" : "bg-transparent"}`} aria-hidden="true" />
             </button>
           );
