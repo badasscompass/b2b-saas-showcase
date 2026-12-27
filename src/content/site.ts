@@ -10,7 +10,7 @@ export const site = {
   title: "Product Partner",
   offering: "Product management services and consulting",
   positioning:
-    "I help organisations turn complex challenges and ambitions into coherent digital products, clear requirements and actionable development strategies.",
+    "Turning your complex challenges into clearly defined products and actionable strategic direction.",
   email: "iva@lmn3.digital",
   linkedin: "https://www.linkedin.com/in/irumora/",
   writing: "https://irumora.substack.com/",
