@@ -44,6 +44,9 @@ const Home = () => {
           <Heading as="h1" className="text-[2rem] leading-[1.15] sm:text-[2.75rem] lg:text-5xl">
             {site.headline.map((q) => <span key={q} className="block [&+span]:mt-3">{q} </span>)}
           </Heading>
+          <p className="mt-6 max-w-xl font-manrope text-lg leading-relaxed text-[#374151]">
+            {site.heroContext}
+          </p>
           <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#111827]">
             {site.heroLead}
           </p>

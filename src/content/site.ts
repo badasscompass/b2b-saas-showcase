@@ -11,6 +11,8 @@ export const site = {
   offering: "Product management services and consulting",
   // Homepage hero, top to bottom. Each headline question starts on its own line.
   headline: ["Going too fast without moving forward?", "Feeling stuck in the complexity of AI solutions?"],
+  heroContext:
+    "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output? Which part of it is solutioning ‘fiction’, and which is value customers can recognise?",
   heroLead:
     "Here to sort your product challenges through a human-centric lens and three elementary principles that still hold: emerge, engage, evolve.",
   heroText:
