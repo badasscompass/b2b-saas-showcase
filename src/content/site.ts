@@ -186,6 +186,19 @@ export interface CaseStudy {
 /* Anonymised by default. TO CONFIRM: which clients may be named. */
 export const caseStudies: CaseStudy[] = [
   {
+    id: "nren-think-do-tank",
+    title: "Shaping a think-do tank for the digital transformation of education",
+    domain: "National research and education network",
+    year: 2026,
+    duration: "3 months",
+    services: ["operating-models", "strategy"],
+    context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
+    challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
+    approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
+    outcome: "A four-year operational and strategic trajectory, with key services, messaging and digital tools ready for the launch phase.",
+    featured: true,
+  },
+  {
     id: "aviation-operations",
     title: "Preparing an airline disruption-management module for its first airline pilot",
     domain: "Aviation operations software",
@@ -209,19 +222,6 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The product served several roles (owners, residents, managers) without a clear core, and growth options were unclear.",
     approach: "Provided part-time product leadership: stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
     outcome: "A growth path built on a compliance-driven module, connecting the existing community product to a scalable B2B opportunity.",
-    featured: true,
-  },
-  {
-    id: "nren-think-do-tank",
-    title: "Shaping a think-do tank for the digital transformation of education",
-    domain: "National research and education network",
-    year: 2026,
-    duration: "3 months",
-    services: ["operating-models", "strategy"],
-    context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
-    challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
-    approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
-    outcome: "A four-year operational and strategic trajectory, with key services, messaging and digital tools ready for the launch phase.",
     featured: true,
   },
   {
