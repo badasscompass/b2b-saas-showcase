@@ -19,12 +19,13 @@ const EDGE_POINTS = OUTER.flatMap((a, i) => {
   const b = OUTER[(i + 1) % OUTER.length];
   return [0.25, 0.5, 0.75].map((t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }));
 });
-/* The tagline runs clockwise along the outside of the three sides. */
+/* The tagline, in order: Emerge links organisation and technology, Engage links organisation
+   and strategy, Evolve links strategy and technology. It runs clockwise from the base. */
 const SIDE_ANGLE = (Math.atan2(306, 136) * 180) / Math.PI;
 const SIDES = [
+  { x: 182, y: 371, rotate: 0 },
   { x: 104, y: 192.5, rotate: -SIDE_ANGLE },
   { x: 260, y: 192.5, rotate: SIDE_ANGLE },
-  { x: 182, y: 371, rotate: 0 },
 ];
 const HIT = [
   ...OUTER.map((n) => ({ key: n.key, x: n.x, y: (n.y + n.labelY) / 2, w: 104, h: 64 })),
