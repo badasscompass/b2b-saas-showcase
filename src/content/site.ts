@@ -156,7 +156,7 @@ export const audience = {
     "Research and innovation organisations",
     "Public-interest and mission-driven organisations",
   ],
-  roles: ["Founders and CEOs", "Programme and Innovation Directors", "Heads of Product", "Chief Digital Officers", "Transformation Directors"],
+  roles: ["Founders and CEOs", "Programme and Innovation Directors", "Chief Digital Officers", "Transformation Directors"],
 };
 
 export const approach = {
