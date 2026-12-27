@@ -295,7 +295,7 @@ export const faqs = [
   },
   {
     q: "Do you work in a particular industry?",
-    a: "No. What my clients have in common is the kind of challenge: complex, involving several stakeholders, and with real consequences if the product or organisation gets it wrong.",
+    a: "No. I've worked in fields as different as aviation, property technology, and education and research. What these projects share is the kind of question: one with many moving parts, where several people need to find a shared way forward.",
   },
   {
     q: "Remote or on site?",
