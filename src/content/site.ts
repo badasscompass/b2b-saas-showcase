@@ -291,7 +291,7 @@ export const faqs = [
   },
   {
     q: "We already have a product team or a delivery partner. Does this still help?",
-    a: "Yes. That is the most common situation. I work alongside existing teams and suppliers rather than replacing them.",
+    a: "Yes. That is the most common situation. I work alongside existing teams and suppliers rather than replacing them. My proposal usually defines my role and the key interactions over the course of the project, so that responsibilities are clear and overlap with your existing team members is minimal.",
   },
   {
     q: "Do you work in a particular industry?",
