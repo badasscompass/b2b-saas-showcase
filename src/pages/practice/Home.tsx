@@ -51,7 +51,7 @@ const Home = () => {
           <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
             {site.heroLead}
           </p>
-          <p className="mt-4 flex items-center gap-3 font-editorial text-[1.75rem] font-medium leading-none tracking-tight text-brand-action sm:gap-4 sm:text-4xl">
+          <p className="mt-4 flex items-center gap-2.5 font-manrope text-[clamp(1.1rem,6vw,1.5rem)] font-bold leading-none tracking-tight text-brand-action sm:gap-4 sm:text-[2rem]">
             {site.tagline.map((word, i) => (
               <Fragment key={word}>
                 {i > 0 && <span className="brand-gradient-bg h-[3px] w-5 flex-shrink-0 sm:w-8" aria-hidden="true" />}
