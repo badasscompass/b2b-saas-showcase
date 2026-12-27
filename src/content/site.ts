@@ -272,7 +272,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const about = {
   intro:
-    "I'm Iva Rumora, an independent product partner. For more than nine years I've worked in product across startups, agencies and scale-ups, in domains from aviation operations to property technology and developer tools.",
+    "I'm Iva Rumora, an independent product partner. I bring 10 years of experience across diverse product-centred roles, from delivery to go-to-market (GTM).",
   // Shown as three tabs on the About page; labels are short summaries of each paragraph.
   paragraphs: [
     {
