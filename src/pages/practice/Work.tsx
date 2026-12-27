@@ -89,7 +89,7 @@ const Work = () => {
   useSEO({
     title: `Experience & Selected Work | ${site.name}`,
     description:
-      "Selected product strategy, operating model and advisory engagements, from education and research to aviation operations software and PropTech. Context, challenge, approach and outcome for each.",
+      "Selected product strategy, development enablement and advisory engagements, from education and research to aviation operations software and PropTech. Context, challenge, approach and outcome for each.",
     keywords: ["product strategy case study", "product management case study", "Iva Rumora"],
     canonicalUrl: `${site.url}/work`,
     openGraph: { type: "website", url: `${site.url}/work` },

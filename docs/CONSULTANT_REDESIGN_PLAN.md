@@ -10,7 +10,7 @@ Branch: `claude/ecstatic-wright-qyx1it` · Draft PR: badasscompass/b2b-saas-show
 
 - **Scope:** industry-agnostic, focused on complex, multi-stakeholder product and organisational challenges.
 - **Services:** three areas: (A) Product Strategy & Definition, (B) Product Operating Models & Governance, (C) Strategic Product Advisory.
-  - **Title changed at your request (December 2026):** "Product Partner", offering "product management services and consulting". "Consultant" is no longer used as a title, and "strategic" is kept only in the advisory service name. The positioning statement on the site now reads "…complex challenges and ambitions into…" (the brief's wording, quoted above, had "strategic ambitions").
+  - **Title changed at your request (December 2026):** "Product Partner", offering "product management services and consulting". "Consultant" is no longer used as a title, and "strategic" is kept only in the advisory service name. The positioning statement on the site now reads "…complex challenges and ambitions into coherent digital products, clear requirements and actionable development strategies." (the brief's wording, quoted above, had "strategic ambitions").
   - Renamed on the site at your request (December 2026): (1) Product inception and direction, (2) Product Development Enablement (replaced "Product Operations and Governance", with new scope), (3) Strategic product advisory. The site numbers them 1, 2, 3 instead of A, B, C, a nod to the three elements in LMN3.
 - **Pages:** Home, Services, Experience, About, Contact.
 - **Calls to action:** primary **Discuss a project**, secondary **Explore my work**.

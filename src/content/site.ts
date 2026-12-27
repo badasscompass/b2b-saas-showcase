@@ -10,7 +10,7 @@ export const site = {
   title: "Product Partner",
   offering: "Product management services and consulting",
   positioning:
-    "I help organisations turn complex challenges and ambitions into coherent digital products, operating models and actionable development strategies.",
+    "I help organisations turn complex challenges and ambitions into coherent digital products, clear requirements and actionable development strategies.",
   email: "iva@lmn3.digital",
   linkedin: "https://www.linkedin.com/in/irumora/",
   writing: "https://irumora.substack.com/",
@@ -141,7 +141,7 @@ export const engagementFormats = [
   {
     name: "Scoped engagement",
     detail: "Fixed scope, typically several weeks", // TO CONFIRM
-    text: "A defined piece of work, such as a product definition, an operating model or an assessment, with agreed outputs and timeline.",
+    text: "A defined piece of work, such as a product definition, a functional specification or an assessment, with agreed outputs and timeline.",
   },
   {
     name: "Ongoing advisory",
@@ -286,7 +286,7 @@ export const about = {
   expertise: [
     "Product strategy and definition",
     "Discovery and validation",
-    "Operating models and governance",
+    "Requirements and solution definition",
     "Multi-stakeholder alignment",
     "Roadmapping and prioritisation",
     "AI product questions",
