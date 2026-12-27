@@ -15,7 +15,7 @@ const Home = () => {
   useSEO({
     title: `${site.name} | ${site.title}`,
     description: site.positioning,
-    keywords: ["Iva Rumora", "independent product consultant", "product strategy", "product operating model", "product governance", "strategic product advisory", "LMN3"],
+    keywords: ["Iva Rumora", "product partner", "product management services", "product management consulting", "product strategy", "product operating model", "product governance", "LMN3"],
     canonicalUrl: `${site.url}/`,
     openGraph: { type: "website", url: `${site.url}/` },
     structuredData: {
@@ -38,7 +38,7 @@ const Home = () => {
       <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p className="mb-6 font-manrope text-sm font-semibold text-[#4B5563]">
-            {site.name} · <span className="text-[#111827]">{site.title}</span>
+            {site.name} · <span className="text-[#111827]">{site.title}</span> · {site.offering.toLowerCase()}
           </p>
           <Heading as="h1" className="text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
             {site.positioning}

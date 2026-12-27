@@ -11,8 +11,8 @@ const About = () => {
   useScrollDepth(PAGE);
   useSEO({
     title: `About ${site.name} | ${site.title}`,
-    description: `${site.name} is an independent strategic product consultant working across business strategy, product development, organisational structures and technology. LMN3 is her consulting practice.`,
-    keywords: ["Iva Rumora", "independent product consultant", "about", "LMN3"],
+    description: `${site.name} is an independent product partner, offering product management services and consulting across business strategy, product development, organisational structures and technology. LMN3 is her practice.`,
+    keywords: ["Iva Rumora", "product partner", "product management", "about", "LMN3"],
     canonicalUrl: `${site.url}/about`,
     openGraph: { type: "profile", url: `${site.url}/about`, image: `${site.url}${site.portrait}` },
     structuredData: {
@@ -34,7 +34,7 @@ const About = () => {
         <div className="lg:col-span-7">
           <SectionLabel>About</SectionLabel>
           <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">{site.name}</Heading>
-          <p className="mt-3 font-manrope text-lg font-semibold text-[#4B5563]">{site.title}</p>
+          <p className="mt-3 font-manrope text-lg font-semibold text-[#4B5563]">{site.title} · {site.offering}</p>
           <p className="mt-8 font-editorial text-2xl leading-snug text-[#111827]">{about.intro}</p>
           <div className="mt-8 space-y-5 font-manrope text-lg leading-relaxed text-[#374151]">
             {about.paragraphs.map((p) => <p key={p}>{p}</p>)}

@@ -8,8 +8,8 @@ import { analyticsService } from "@/services/analyticsService";
 const ContactPage = () => {
   useSEO({
     title: `Discuss a project | ${site.name}`,
-    description: `Contact ${site.name}, independent strategic product consultant. Tell me about your organisation and the challenge you're working on.`,
-    keywords: ["contact", "product consultant", "Iva Rumora", "LMN3"],
+    description: `Contact ${site.name}, product partner for product management services and consulting. Tell me about your organisation and the challenge you're working on.`,
+    keywords: ["contact", "product partner", "Iva Rumora", "LMN3"],
     canonicalUrl: `${site.url}/contact`,
     openGraph: { type: "website", url: `${site.url}/contact` },
   });

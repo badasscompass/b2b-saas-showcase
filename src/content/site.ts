@@ -1,5 +1,5 @@
 /**
- * All website copy for the consulting site lives in this file.
+ * All website copy lives in this file.
  * Edit text here (on GitHub or in Lovable); the pages read from it.
  * Items marked TO CONFIRM are drafts that need Iva's sign-off.
  */
@@ -7,7 +7,8 @@
 export const site = {
   name: "Iva Rumora",
   practice: "LMN3",
-  title: "Independent Strategic Product Consultant",
+  title: "Product Partner",
+  offering: "Product management services and consulting",
   positioning:
     "I help organisations turn complex challenges and strategic ambitions into coherent digital products, operating models and actionable development strategies.",
   email: "iva@lmn3.digital",
@@ -112,12 +113,12 @@ export const services: Service[] = [
       "Product and programme goals have drifted apart.",
     ],
     activities: [
-      "Strategic product reviews",
+      "Product reviews",
       "Product and roadmap assessments",
       "Leadership advisory",
       "Product and programme alignment",
       "Scope and requirements assessment",
-      "Strategic development guidance",
+      "Guidance on development direction",
     ],
     outcomes: [
       "An independent, written assessment with clear recommendations",
@@ -250,11 +251,11 @@ export const caseStudies: CaseStudy[] = [
 
 export const about = {
   intro:
-    "I'm Iva Rumora, an independent strategic product consultant. For more than nine years I've worked in product across startups, agencies and scale-ups, in domains from aviation operations to property technology and developer tools.",
+    "I'm Iva Rumora, an independent product partner. For more than nine years I've worked in product across startups, agencies and scale-ups, in domains from aviation operations to property technology and developer tools.",
   paragraphs: [
     "My work sits where business strategy, product development, organisational structures and technology meet. That's usually where complex initiatives stall: not for lack of ideas or delivery capacity, but because the product, the organisation and the decisions around it aren't yet aligned.",
     "I approach these situations analytically: understanding the system before proposing changes to it, testing assumptions with the people closest to the problem, and writing recommendations down so they can be examined and acted on.",
-    "I work independently through LMN3, my consulting practice. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+    "I work independently through LMN3, my practice. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
   ],
   expertise: [
     "Product strategy and definition",

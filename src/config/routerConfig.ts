@@ -30,7 +30,7 @@ export const routeConfig: RouteConfig[] = [
   {
     path: '/',
     component: React.lazy(() => import('../pages/practice/Home')),
-    title: 'Iva Rumora | Independent Strategic Product Consultant',
+    title: 'Iva Rumora | Product Partner',
     description: 'I help organisations turn complex challenges and strategic ambitions into coherent digital products, operating models and actionable development strategies.',
     preload: true
   },
@@ -50,7 +50,7 @@ export const routeConfig: RouteConfig[] = [
     path: '/about',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/About')),
     title: 'About | Iva Rumora',
-    description: 'Independent strategic product consultant working across strategy, product, organisation and technology.'
+    description: 'Product partner offering product management services and consulting across strategy, product, organisation and technology.'
   },
   {
     path: '/contact',

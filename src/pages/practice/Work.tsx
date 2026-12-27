@@ -16,7 +16,7 @@ const Work = () => {
     title: `Experience & Selected Work | ${site.name}`,
     description:
       "Selected product strategy, operating model and advisory engagements, from aviation operations software to PropTech and B2B platforms. Context, challenge, approach and outcome for each.",
-    keywords: ["product strategy case study", "product consulting experience", "Iva Rumora"],
+    keywords: ["product strategy case study", "product management case study", "Iva Rumora"],
     canonicalUrl: `${site.url}/work`,
     openGraph: { type: "website", url: `${site.url}/work` },
   });
