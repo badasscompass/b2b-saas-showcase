@@ -288,11 +288,11 @@ export const caseStudies: CaseStudy[] = [
     title: "Advising a founder through an unstable beta",
     domain: "AI developer tools",
     year: 2024,
-    duration: "3 months, in hourly advisory sessions",
+    duration: "3 months",
     services: ["advisory"],
     context: "A solo founder had an unstable beta and unclear direction, while the AI developer-tool market was changing quickly.",
     challenge: "Decide what to fix, what to drop and where the product's edge lay.",
-    approach: "Light-touch advisory sessions on priorities, user experience and value delivery.",
+    approach: "Light-touch advisory through hourly sessions spread over the three months, covering priorities, user experience and value delivery.",
     outcome: "The product moved from beta to a functional state, with a clearer direction for its next phase.",
   },
 ];

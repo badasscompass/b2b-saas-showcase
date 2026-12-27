@@ -26,7 +26,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <header className="lg:col-span-5">
             <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
-              {study.domain} · {study.year}{study.duration ? ` · ${study.duration}` : ""}
+              {study.domain} · {study.year}{study.duration && <> · <span className="whitespace-nowrap">{study.duration}</span></>}
             </p>
             <Heading as="h2" className="text-2xl leading-snug sm:text-[1.75rem]">{study.title}</Heading>
           </header>
