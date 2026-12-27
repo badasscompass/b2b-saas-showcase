@@ -6,8 +6,8 @@ import { analyticsService } from "@/services/analyticsService";
 
 /* Shared building blocks for the site (Home, Services, Experience, About, Contact). */
 
-export const ink = "text-[#111827]";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]";
+export const ink = "text-[#1A1A1A]";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]";
 
 const trackCta = (label: string, location: string) =>
   analyticsService.trackEvent("cta_click", { category: "conversion", label, location });
@@ -34,7 +34,7 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
 
 /** Small numbered label above a section heading, e.g. "01 — Services". */
 export const SectionLabel = ({ number, children }: { number?: string; children: ReactNode }) => (
-  <p className="mb-4 flex items-center gap-3 font-manrope text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">
+  <p className="mb-4 flex items-center gap-3 font-manrope text-xs font-semibold uppercase tracking-[0.14em] text-[#525252]">
     {number && <span className="text-brand-action">{number}</span>}
     <span className="h-[2px] w-8 brand-gradient-bg" aria-hidden="true" />
     {children}
@@ -42,7 +42,7 @@ export const SectionLabel = ({ number, children }: { number?: string; children: 
 );
 
 export const Heading = ({ as: Tag = "h2", children, className = "" }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string }) => (
-  <Tag className={`font-editorial font-medium tracking-tight text-[#111827] text-balance ${className}`}>{children}</Tag>
+  <Tag className={`font-editorial font-medium tracking-tight text-[#1A1A1A] text-balance ${className}`}>{children}</Tag>
 );
 
 /** Fires a GA4 `section_view` event the first time a section scrolls into view. */
@@ -79,7 +79,7 @@ const serviceName = (id: string) => services.find((s) => s.id === id)?.name ?? i
 export const ServiceTags = ({ ids }: { ids: string[] }) => (
   <ul className="flex flex-wrap gap-2" aria-label="Service areas">
     {ids.map((id) => (
-      <li key={id} className="rounded-full border border-[#E5E7EB] px-3 py-1 font-manrope text-xs text-[#4B5563]">
+      <li key={id} className="rounded-full border border-[#E5E5E5] px-3 py-1 font-manrope text-xs text-[#525252]">
         {serviceName(id)}
       </li>
     ))}
@@ -88,11 +88,11 @@ export const ServiceTags = ({ ids }: { ids: string[] }) => (
 
 /** Compact case-study summary used on Home. */
 export const CaseStudySummary = ({ study }: { study: CaseStudy }) => (
-  <article className="flex flex-col border-t border-[#111827] pt-6">
-    <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">{study.domain}</p>
+  <article className="flex flex-col border-t border-[#1A1A1A] pt-6">
+    <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">{study.domain}</p>
     <Heading as="h3" className="mb-4 text-2xl leading-snug">{study.title}</Heading>
-    <p className="mb-6 flex-1 font-manrope leading-relaxed text-[#374151]">{study.outcome}</p>
-    <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action ${focus}`}>
+    <p className="mb-6 flex-1 font-manrope leading-relaxed text-[#404040]">{study.outcome}</p>
+    <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action ${focus}`}>
       Read the case <ArrowRight className="h-4 w-4" aria-hidden="true" />
     </Link>
   </article>
@@ -101,9 +101,9 @@ export const CaseStudySummary = ({ study }: { study: CaseStudy }) => (
 const Header = () => {
   const [open, setOpen] = useState(false);
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-manrope text-[0.95rem] transition-colors hover:text-[#111827] ${focus} ${isActive ? "text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-8" : "text-[#4B5563]"}`;
+    `font-manrope text-[0.95rem] transition-colors hover:text-[#1A1A1A] ${focus} ${isActive ? "text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-8" : "text-[#525252]"}`;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5E7EB] bg-[#FAFAF7]/95 backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5E5E5] bg-[#FAFAF7]/95 backdrop-blur-sm">
       <Container className="flex h-[72px] items-center justify-between">
         <Link to="/" className={`flex items-center gap-3 ${focus}`} aria-label={`${site.name}, ${site.practice}: home`}>
           <img
@@ -116,21 +116,21 @@ const Header = () => {
             decoding="async"
             className="h-11 w-auto"
           />
-          <span className="h-8 w-px bg-[#E5E7EB]" aria-hidden="true" />
+          <span className="h-8 w-px bg-[#E5E5E5]" aria-hidden="true" />
           <span className="leading-tight">
-            <span className="block font-manrope text-[1.05rem] font-bold text-[#111827]">{site.name}</span>
-            <span className="hidden font-manrope text-xs text-[#4B5563] sm:block">{site.title}</span>
+            <span className="block font-manrope text-[1.05rem] font-bold text-[#1A1A1A]">{site.name}</span>
+            <span className="hidden font-manrope text-xs text-[#525252] sm:block">{site.title}</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
           {nav.map((n) => (
             <NavLink key={n.to} to={n.to} className={linkClass}>{n.label}</NavLink>
           ))}
-          <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#4B5563] hover:text-[#111827] ${focus}`}>Writing</a>
+          <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#525252] hover:text-[#1A1A1A] ${focus}`}>Writing</a>
           <PrimaryCta location="header" className="px-4 py-2.5 text-sm" />
         </nav>
         <button
-          className={`rounded p-2 text-[#111827] md:hidden ${focus}`}
+          className={`rounded p-2 text-[#1A1A1A] md:hidden ${focus}`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -140,12 +140,12 @@ const Header = () => {
         </button>
       </Container>
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-[#E5E7EB] bg-[#FAFAF7] md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-[#E5E5E5] bg-[#FAFAF7] md:hidden">
           <Container className="flex flex-col gap-5 py-6">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>{n.label}</NavLink>
             ))}
-            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="font-manrope text-[#4B5563]">Writing</a>
+            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="font-manrope text-[#525252]">Writing</a>
             <PrimaryCta location="mobile_menu" />
           </Container>
         </nav>
@@ -155,33 +155,33 @@ const Header = () => {
 };
 
 const Footer = () => (
-  <footer className="border-t border-[#E5E7EB] bg-[#FAFAF7]">
-    <Container className="grid gap-8 py-12 font-manrope text-sm text-[#4B5563] md:grid-cols-3">
+  <footer className="border-t border-[#E5E5E5] bg-[#FAFAF7]">
+    <Container className="grid gap-8 py-12 font-manrope text-sm text-[#525252] md:grid-cols-3">
       <div>
-        <p className="font-bold text-[#111827]">{site.name}</p>
+        <p className="font-bold text-[#1A1A1A]">{site.name}</p>
         <p>{site.title}</p>
         <p className="mt-2">{site.practice} - {site.offering}</p>
       </div>
       <ul className="space-y-2">
-        <li><a className="hover:text-[#111827]" href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a className="hover:text-[#111827]" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a className="hover:text-[#111827]" href={site.writing} target="_blank" rel="noopener noreferrer">Writing on Substack</a></li>
+        <li><a className="hover:text-[#1A1A1A]" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a className="hover:text-[#1A1A1A]" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a className="hover:text-[#1A1A1A]" href={site.writing} target="_blank" rel="noopener noreferrer">Writing on Substack</a></li>
       </ul>
       <ul className="space-y-2">
         {nav.map((n) => (
-          <li key={n.to}><Link className="hover:text-[#111827]" to={n.to}>{n.label}</Link></li>
+          <li key={n.to}><Link className="hover:text-[#1A1A1A]" to={n.to}>{n.label}</Link></li>
         ))}
-        <li><Link className="hover:text-[#111827]" to={healthCheck.to}>Startup health check</Link></li>
-        <li><Link className="hover:text-[#111827]" to="/contact">Contact</Link></li>
-        <li><Link className="hover:text-[#111827]" to="/privacy">Privacy</Link></li>
+        <li><Link className="hover:text-[#1A1A1A]" to={healthCheck.to}>Startup health check</Link></li>
+        <li><Link className="hover:text-[#1A1A1A]" to="/contact">Contact</Link></li>
+        <li><Link className="hover:text-[#1A1A1A]" to="/privacy">Privacy</Link></li>
       </ul>
     </Container>
-    <Container className="pb-10 font-manrope text-xs text-[#4B5563]">© {new Date().getFullYear()} {site.practice} · {site.name}</Container>
+    <Container className="pb-10 font-manrope text-xs text-[#525252]">© {new Date().getFullYear()} {site.practice} · {site.name}</Container>
   </footer>
 );
 
 export const PracticeLayout = ({ children }: { children: ReactNode }) => (
-  <div className="min-h-screen bg-[#FAFAF7] font-manrope text-[#111827] antialiased">
+  <div className="min-h-screen bg-[#FAFAF7] font-manrope text-[#1A1A1A] antialiased">
     <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:shadow">
       Skip to content
     </a>
@@ -200,7 +200,7 @@ export const ContactInvitation = ({ page }: { page: string }) => (
         <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl text-balance">
           Working on a complex product or organisational challenge?
         </h2>
-        <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#374151]">
+        <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#404040]">
           Tell me a little about it. I reply personally, {site.responseTime}.
         </p>
       </div>
@@ -208,7 +208,7 @@ export const ContactInvitation = ({ page }: { page: string }) => (
         <Link
           to="/contact"
           onClick={() => trackCta(site.cta.primary, `${page}_invitation`)}
-          className="inline-flex items-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+          className="inline-flex items-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
         >
           {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

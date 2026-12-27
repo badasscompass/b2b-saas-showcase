@@ -1,3 +1,4 @@
+import colors from "tailwindcss/colors";
 import type { Config } from "tailwindcss";
 
 export default {
@@ -32,6 +33,8 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        // Neutral greys: Tailwind's default gray has a blue tint.
+        gray: colors.neutral,
         // Brand palette. "action" is the readable red for buttons, links and small text:
         // white on it, and it on white, both pass WCAG AA (brand red #EA3E3A does not at text sizes).
         brand: {
@@ -47,7 +50,7 @@ export default {
         },
         secondary: {
           DEFAULT: "#FFB800",
-          foreground: "#1A1F2C",
+          foreground: "#1A1A1A",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

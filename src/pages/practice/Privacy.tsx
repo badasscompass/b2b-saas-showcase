@@ -70,12 +70,12 @@ const Privacy = () => {
       <Container className="max-w-3xl py-16 sm:py-24">
         <SectionLabel>Privacy</SectionLabel>
         <Heading as="h1" className="text-4xl leading-tight sm:text-5xl">Privacy notice</Heading>
-        <p className="mt-4 font-manrope text-sm text-[#4B5563]">Last updated: [date]</p>
+        <p className="mt-4 font-manrope text-sm text-[#525252]">Last updated: [date]</p>
         <div className="mt-12 space-y-12">
           {sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="mb-4 font-editorial text-2xl text-[#111827]">{s.heading}</h2>
-              <div className="space-y-4 font-manrope leading-relaxed text-[#374151]">
+              <h2 className="mb-4 font-editorial text-2xl text-[#1A1A1A]">{s.heading}</h2>
+              <div className="space-y-4 font-manrope leading-relaxed text-[#404040]">
                 {s.body.map((b, i) =>
                   Array.isArray(b) ? (
                     <ul key={i} className="list-disc space-y-2 pl-5">

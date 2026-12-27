@@ -21,11 +21,11 @@ const hashId = () => (typeof window === "undefined" ? "" : decodeURIComponent(wi
 const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; onToggle: () => void }) => {
   const panelId = `${study.id}-details`;
   return (
-    <Section id={study.id} page={PAGE} className="border-b border-[#E5E7EB]">
+    <Section id={study.id} page={PAGE} className="border-b border-[#E5E5E5]">
       <Container className="py-10 sm:py-12">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <header className="lg:col-span-5">
-            <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">
+            <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
               {study.domain} · {study.year}{study.duration ? ` · ${study.duration}` : ""}
             </p>
             <Heading as="h2" className="text-2xl leading-snug sm:text-[1.75rem]">{study.title}</Heading>
@@ -33,7 +33,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
           <div className="lg:col-span-7">
             <div className="brand-edge-l mb-5 pl-4">
               <p className="mb-1 font-manrope text-xs font-bold uppercase tracking-[0.12em] text-brand-action">Outcome</p>
-              <p className="font-manrope text-lg leading-relaxed text-[#111827]">{study.outcome}</p>
+              <p className="font-manrope text-lg leading-relaxed text-[#1A1A1A]">{study.outcome}</p>
             </div>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <ServiceTags ids={study.services} />
@@ -42,7 +42,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
                 onClick={onToggle}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="inline-flex flex-shrink-0 items-center gap-2 self-start rounded-md font-manrope text-sm font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] sm:self-auto"
+                className="inline-flex flex-shrink-0 items-center gap-2 self-start rounded-md font-manrope text-sm font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] sm:self-auto"
               >
                 {open ? "Hide details" : "Read the full case"}
                 <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -52,14 +52,14 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
         </div>
 
         <div id={panelId} hidden={!open}>
-          <ol className="mt-8 grid gap-6 border-t border-[#E5E7EB] pt-8 md:grid-cols-3">
+          <ol className="mt-8 grid gap-6 border-t border-[#E5E5E5] pt-8 md:grid-cols-3">
             {details.map((d, i) => (
               <li key={d.key} className="rounded-md bg-[#FAFAF7] p-5">
-                <p className="mb-2 flex items-baseline gap-2 font-manrope text-sm font-bold text-[#111827]">
+                <p className="mb-2 flex items-baseline gap-2 font-manrope text-sm font-bold text-[#1A1A1A]">
                   <span className="font-editorial text-base font-medium text-brand-action">{i + 1}</span>
                   {d.label}
                 </p>
-                <p className="font-manrope leading-relaxed text-[#374151]">{study[d.key]}</p>
+                <p className="font-manrope leading-relaxed text-[#404040]">{study[d.key]}</p>
               </li>
             ))}
           </ol>
@@ -113,14 +113,14 @@ const Work = () => {
   const toggleAll = () => setOpenIds(allOpen ? new Set() : new Set(shown.map((c) => c.id)));
 
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 font-manrope text-sm font-semibold transition-colors ${active ? "border-brand-action bg-brand-action text-white" : "border-[#D1D5DB] hover:border-brand-red hover:text-brand-action"}`;
+    `rounded-full border px-4 py-2 font-manrope text-sm font-semibold transition-colors ${active ? "border-brand-action bg-brand-action text-white" : "border-[#D4D4D4] hover:border-brand-red hover:text-brand-action"}`;
 
   return (
     <PracticeLayout>
       <Container className="py-16 sm:py-24">
         <SectionLabel>Experience</SectionLabel>
         <Heading as="h1" className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">Selected work</Heading>
-        <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#374151]">
+        <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
           A selection of recent engagements across different domains. Clients are described rather than named, to respect confidentiality.
         </p>
         <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -135,17 +135,17 @@ const Work = () => {
           <button
             type="button"
             onClick={toggleAll}
-            className="self-start font-manrope text-sm font-semibold text-[#4B5563] underline underline-offset-4 hover:text-[#111827] lg:self-auto"
+            className="self-start font-manrope text-sm font-semibold text-[#525252] underline underline-offset-4 hover:text-[#1A1A1A] lg:self-auto"
           >
             {allOpen ? "Collapse all" : "Expand all"}
           </button>
         </div>
-        <p className="mt-4 font-manrope text-sm text-[#4B5563]" aria-live="polite">
+        <p className="mt-4 font-manrope text-sm text-[#525252]" aria-live="polite">
           Showing {shown.length} of {caseStudies.length} engagements
         </p>
       </Container>
 
-      <div className="border-t border-[#E5E7EB] bg-white">
+      <div className="border-t border-[#E5E5E5] bg-white">
         {shown.map((c) => (
           <CaseRow key={c.id} study={c} open={openIds.has(c.id)} onToggle={() => toggle(c.id)} />
         ))}

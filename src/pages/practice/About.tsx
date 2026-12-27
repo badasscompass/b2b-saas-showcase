@@ -38,8 +38,8 @@ const About = () => {
         <div className="lg:col-span-7">
           <SectionLabel>About</SectionLabel>
           <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">{site.name}</Heading>
-          <p className="mt-3 font-manrope text-lg font-semibold text-[#4B5563]">{site.title} · {site.offering}</p>
-          <p className="mt-8 font-editorial text-2xl leading-snug text-[#111827]">{about.intro}</p>
+          <p className="mt-3 font-manrope text-lg font-semibold text-[#525252]">{site.title} · {site.offering}</p>
+          <p className="mt-8 font-editorial text-2xl leading-snug text-[#1A1A1A]">{about.intro}</p>
           <div className="mt-10">
             <NumberedTabs
               id="about-me"
@@ -50,7 +50,7 @@ const About = () => {
               items={about.paragraphs.map((p, i) => ({
                 key: `part-${i + 1}`,
                 label: p.label,
-                content: <p className="font-manrope text-lg leading-relaxed text-[#374151]">{p.text}</p>,
+                content: <p className="font-manrope text-lg leading-relaxed text-[#404040]">{p.text}</p>,
               }))}
             />
           </div>
@@ -70,7 +70,7 @@ const About = () => {
         </div>
       </Container>
 
-      <Section id="approach" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+      <Section id="approach" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel>How I work</SectionLabel>
@@ -78,27 +78,27 @@ const About = () => {
           </div>
           <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             {approach.qualities.map((p) => (
-              <div key={p.title} className="border-t border-[#111827] pt-4">
+              <div key={p.title} className="border-t border-[#1A1A1A] pt-4">
                 <dt className="mb-2 font-manrope font-bold">{p.title}</dt>
-                <dd className="font-manrope leading-relaxed text-[#4B5563]">{p.text}</dd>
+                <dd className="font-manrope leading-relaxed text-[#525252]">{p.text}</dd>
               </div>
             ))}
           </dl>
         </Container>
       </Section>
 
-      <Section id="startup-health" page={PAGE} className="border-t border-[#E5E7EB]">
+      <Section id="startup-health" page={PAGE} className="border-t border-[#E5E5E5]">
         <Container className="grid gap-8 py-16 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <SectionLabel>{healthCheck.label}</SectionLabel>
             <Heading className="text-3xl leading-tight">{healthCheck.heading}</Heading>
-            <p className="mt-4 max-w-2xl font-manrope text-lg leading-relaxed text-[#374151]">{healthCheck.text}</p>
+            <p className="mt-4 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">{healthCheck.text}</p>
           </div>
           <div className="md:col-span-4 md:text-right">
             <Link
               to={healthCheck.to}
               onClick={() => analyticsService.trackEvent("select_content", { content_type: "lead_magnet_teaser", content_id: "startup_health", location: "about_teaser" })}
-              className="inline-flex items-center gap-2 rounded-md border border-brand-red px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+              className="inline-flex items-center gap-2 rounded-md border border-brand-red px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
             >
               {healthCheck.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -106,18 +106,18 @@ const About = () => {
         </Container>
       </Section>
 
-      <Section id="expertise" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+      <Section id="expertise" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="grid gap-10 py-20 md:grid-cols-2">
           <div>
-            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Areas of expertise</h2>
-            <ul className="space-y-3 font-manrope text-lg text-[#111827]">
+            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Areas of expertise</h2>
+            <ul className="space-y-3 font-manrope text-lg text-[#1A1A1A]">
               {about.expertise.map((e) => <li key={e} className="brand-edge-l pl-4">{e}</li>)}
             </ul>
           </div>
           <div>
-            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Speaking, writing and projects</h2>
-            <ul className="space-y-3 font-manrope text-lg text-[#374151]">
-              {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E7EB] pl-4">{c}</li>)}
+            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Speaking, writing and projects</h2>
+            <ul className="space-y-3 font-manrope text-lg text-[#404040]">
+              {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E5E5] pl-4">{c}</li>)}
             </ul>
             <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
           </div>

@@ -28,7 +28,7 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
         content: (
           <ul className="grid gap-3 sm:grid-cols-2">
             {service.problems.map((p) => (
-              <li key={p} className={`rounded-md border border-[#E5E7EB] brand-edge-l p-4 pl-5 font-manrope leading-relaxed text-[#111827] ${tone}`}>{p}</li>
+              <li key={p} className={`rounded-md border border-[#E5E5E5] brand-edge-l p-4 pl-5 font-manrope leading-relaxed text-[#1A1A1A] ${tone}`}>{p}</li>
             ))}
           </ul>
         ),
@@ -37,9 +37,9 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
         key: "activities",
         label: "Typical activities",
         content: (
-          <ul className="grid gap-x-8 font-manrope text-[#374151] sm:grid-cols-2">
+          <ul className="grid gap-x-8 font-manrope text-[#404040] sm:grid-cols-2">
             {service.activities.map((a) => (
-              <li key={a} className="flex items-start gap-3 border-b border-[#E5E7EB] py-3">
+              <li key={a} className="flex items-start gap-3 border-b border-[#E5E5E5] py-3">
                 <span className="mt-[0.55rem] h-1.5 w-1.5 flex-shrink-0 bg-brand-red" aria-hidden="true" />
                 {a}
               </li>
@@ -51,8 +51,8 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
         key: "outcomes",
         label: "What you have at the end",
         content: (
-          <div className={`rounded-md border border-[#111827]/15 brand-edge-t p-6 pt-7 ${tone}`}>
-            <ul className="space-y-3 font-manrope text-[#111827]">
+          <div className={`rounded-md border border-[#1A1A1A]/15 brand-edge-t p-6 pt-7 ${tone}`}>
+            <ul className="space-y-3 font-manrope text-[#1A1A1A]">
               {service.outcomes.map((o) => (
                 <li key={o} className="flex items-start gap-3">
                   <Check className="mt-1 h-4 w-4 flex-shrink-0 text-brand-action" aria-hidden="true" />
@@ -94,12 +94,12 @@ const Services = () => {
         <Heading as="h1" className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">
           Strategy, structure and independent advice for complex product work
         </Heading>
-        <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#374151]">
+        <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
           Most engagements draw on more than one area. They're described separately here so it's clear what each involves.
         </p>
         <nav aria-label="Service areas" className="mt-10 flex flex-wrap gap-3">
           {services.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-[#D1D5DB] px-4 py-2 font-manrope text-sm font-semibold transition-colors hover:border-brand-red hover:text-brand-action">
+            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-[#D4D4D4] px-4 py-2 font-manrope text-sm font-semibold transition-colors hover:border-brand-red hover:text-brand-action">
               {s.number} · {s.name}
             </a>
           ))}
@@ -107,12 +107,12 @@ const Services = () => {
       </Container>
 
       {services.map((s, i) => (
-        <Section key={s.id} id={s.id} page={PAGE} className={`border-t border-[#E5E7EB] ${i % 2 === 0 ? "bg-white" : ""}`}>
+        <Section key={s.id} id={s.id} page={PAGE} className={`border-t border-[#E5E5E5] ${i % 2 === 0 ? "bg-white" : ""}`}>
           <Container className="grid gap-10 py-14 sm:py-16 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <span className="mb-4 inline-block pr-1 font-editorial text-6xl brand-gradient-text" aria-hidden="true">{s.number}</span>
               <Heading className="mb-4 text-3xl leading-tight">{s.name}</Heading>
-              <p className="font-manrope leading-relaxed text-[#374151]">{s.intro}</p>
+              <p className="font-manrope leading-relaxed text-[#404040]">{s.intro}</p>
             </div>
             <div className="lg:col-span-8">
               <ServiceTabs service={s} tone={card(i)} />
@@ -121,33 +121,33 @@ const Services = () => {
         </Section>
       ))}
 
-      <Section id="formats" page={PAGE} className="border-t border-[#E5E7EB]">
+      <Section id="formats" page={PAGE} className="border-t border-[#E5E5E5]">
         <Container className="py-20">
           <SectionLabel>Engagement formats</SectionLabel>
           <Heading className="mb-12 max-w-2xl text-3xl leading-tight sm:text-4xl">How we would work together</Heading>
           <ol className="grid gap-10 md:grid-cols-3">
             {engagementFormats.map((f, i) => (
-              <li key={f.name} className="border-t border-[#111827] pt-5">
-                <p className="mb-2 font-manrope text-sm text-[#4B5563]">{String(i + 1).padStart(2, "0")}</p>
+              <li key={f.name} className="border-t border-[#1A1A1A] pt-5">
+                <p className="mb-2 font-manrope text-sm text-[#525252]">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-manrope text-xl font-bold">{f.name}</h3>
                 <p className="mb-3 font-manrope text-sm font-semibold text-brand-action">{f.detail}</p>
-                <p className="font-manrope leading-relaxed text-[#374151]">{f.text}</p>
+                <p className="font-manrope leading-relaxed text-[#404040]">{f.text}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-10 font-manrope text-[#374151]">{pricingNote}</p>
+          <p className="mt-10 font-manrope text-[#404040]">{pricingNote}</p>
           <div className="mt-8"><PrimaryCta location="services_formats" /></div>
         </Container>
       </Section>
 
-      <Section id="faq" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+      <Section id="faq" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="max-w-3xl py-20">
           <Heading className="mb-8 text-3xl">Common questions</Heading>
           <Accordion type="single" collapsible>
             {faqs.map((f, i) => (
               <AccordionItem key={f.q} value={`faq-${i}`}>
                 <AccordionTrigger className="text-left font-manrope text-base font-semibold">{f.q}</AccordionTrigger>
-                <AccordionContent className="font-manrope text-base leading-relaxed text-[#374151]">{f.a}</AccordionContent>
+                <AccordionContent className="font-manrope text-base leading-relaxed text-[#404040]">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

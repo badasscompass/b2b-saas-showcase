@@ -14,7 +14,7 @@ const ContactPage = () => {
     openGraph: { type: "website", url: `${site.url}/contact` },
   });
 
-  const direct = "flex items-center gap-3 font-manrope text-[#111827] hover:text-brand-action";
+  const direct = "flex items-center gap-3 font-manrope text-[#1A1A1A] hover:text-brand-action";
 
   return (
     <PracticeLayout>
@@ -22,10 +22,10 @@ const ContactPage = () => {
         <div className="lg:col-span-5">
           <SectionLabel>Contact</SectionLabel>
           <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">Discuss a project</Heading>
-          <p className="mt-6 font-manrope text-lg leading-relaxed text-[#374151]">
+          <p className="mt-6 font-manrope text-lg leading-relaxed text-[#404040]">
             Tell me about your organisation and the challenge you're working on. A few sentences is enough. I reply personally, {site.responseTime}.
           </p>
-          <ul className="mt-10 space-y-5 border-t border-[#E5E7EB] pt-8">
+          <ul className="mt-10 space-y-5 border-t border-[#E5E5E5] pt-8">
             <li>
               <a className={direct} href={`mailto:${site.email}`} onClick={() => analyticsService.trackEvent("email_click", { category: "conversion", location: "contact" })}>
                 <Mail className="h-5 w-5" aria-hidden="true" /> {site.email}

@@ -43,13 +43,13 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
               <stop offset="100%" stopColor="#FCC00C" />
             </linearGradient>
           </defs>
-          <path d={`M${OUTER.map((n) => `${n.x} ${n.y}`).join(" L")} Z`} stroke="#111827" strokeOpacity="0.18" strokeWidth="1.25" />
-          {EDGE_POINTS.map((p) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="3" fill="#111827" fillOpacity="0.35" />)}
+          <path d={`M${OUTER.map((n) => `${n.x} ${n.y}`).join(" L")} Z`} stroke="#1A1A1A" strokeOpacity="0.18" strokeWidth="1.25" />
+          {EDGE_POINTS.map((p) => <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="3" fill="#1A1A1A" fillOpacity="0.35" />)}
           {OUTER.map((n) => (
             <g key={n.key}>
-              <path d={`M${n.x} ${n.y} L${CENTRE.x} ${CENTRE.y}`} stroke="#111827" strokeOpacity="0.45" strokeWidth="1.25" strokeDasharray="3 5" />
+              <path d={`M${n.x} ${n.y} L${CENTRE.x} ${CENTRE.y}`} stroke="#1A1A1A" strokeOpacity="0.45" strokeWidth="1.25" strokeDasharray="3 5" />
               <path d={`M${n.x} ${n.y} L${CENTRE.x} ${CENTRE.y}`} stroke="url(#diagram-brand)" strokeWidth="3" strokeLinecap="round" className={EASE} style={{ opacity: lit(n.key) ? 1 : 0 }} />
-              <circle cx={n.x} cy={n.y} fill={lit(n.key) ? "#D02E2A" : "#FAFAF7"} stroke={lit(n.key) ? "#D02E2A" : "#111827"} strokeWidth="1.5" className={EASE} style={{ r: active === n.key ? 12 : 9 }} r="9" />
+              <circle cx={n.x} cy={n.y} fill={lit(n.key) ? "#D02E2A" : "#FAFAF7"} stroke={lit(n.key) ? "#D02E2A" : "#1A1A1A"} strokeWidth="1.5" className={EASE} style={{ r: active === n.key ? 12 : 9 }} r="9" />
             </g>
           ))}
           <circle cx={CENTRE.x} cy={CENTRE.y} r="42" fill="#FAFAF7" />
@@ -58,7 +58,7 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
             className="transition-transform duration-500 ease-out motion-reduce:transition-none"
             style={{ transformOrigin: `${CENTRE.x}px ${CENTRE.y}px`, transform: active === "product" ? "scale(1.12)" : undefined }}
           />
-          <g fontFamily="Manrope, sans-serif" fontSize="13" fontWeight="700" fill="#111827" textAnchor="middle">
+          <g fontFamily="Manrope, sans-serif" fontSize="13" fontWeight="700" fill="#1A1A1A" textAnchor="middle">
             {OUTER.map((n) => <text key={n.key} x={n.x} y={n.labelY} className={EASE} style={{ opacity: labelOpacity(n.key) }}>{diagram.points[n.key].name}</text>)}
             <text x={CENTRE.x} y={CENTRE.y + 62}>{diagram.points.product.name}</text>
           </g>
@@ -73,15 +73,15 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
             onFocus={() => setSelected(h.key)}
             onBlur={() => setSelected(null)}
             onClick={() => setSelected(h.key)}
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#111827]"
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1A1A1A]"
             style={{ left: `${(h.x / W) * 100}%`, top: `${(h.y / H) * 100}%`, width: `${(h.w / W) * 100}%`, height: `${(h.h / H) * 100}%` }}
           />
         ))}
       </div>
       {/* Fixed height, so the page doesn't move as the text changes. */}
-      <p aria-live="polite" className="mx-auto mt-6 min-h-[4.5rem] max-w-sm text-center font-manrope leading-relaxed text-[#374151]">
+      <p aria-live="polite" className="mx-auto mt-6 min-h-[4.5rem] max-w-sm text-center font-manrope leading-relaxed text-[#404040]">
         {active ? (
-          <><span className="font-bold text-[#111827]">{diagram.points[active].name}.</span> {diagram.points[active].text}</>
+          <><span className="font-bold text-[#1A1A1A]">{diagram.points[active].name}.</span> {diagram.points[active].text}</>
         ) : diagram.intro}
       </p>
     </div>

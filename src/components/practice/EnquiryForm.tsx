@@ -8,8 +8,8 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"name" | "email" | "organisation" | "challenge", string>>;
 
 const field =
-  "w-full rounded-md border border-[#D1D5DB] bg-white px-3.5 py-3 font-manrope text-[#111827] placeholder:text-[#6B7280] focus:border-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]/15";
-const labelClass = "mb-1.5 block font-manrope text-sm font-semibold text-[#111827]";
+  "w-full rounded-md border border-[#D4D4D4] bg-white px-3.5 py-3 font-manrope text-[#1A1A1A] placeholder:text-[#6B6B6B] focus:border-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#1A1A1A]/15";
+const labelClass = "mb-1.5 block font-manrope text-sm font-semibold text-[#1A1A1A]";
 const errorClass = "mt-1.5 font-manrope text-sm text-[#B42318]";
 
 /**
@@ -82,10 +82,10 @@ export const EnquiryForm = () => {
 
   if (status === "sent") {
     return (
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-8" role="status">
+      <div className="rounded-lg border border-[#E5E5E5] bg-white p-8" role="status">
         <CheckCircle className="mb-4 h-8 w-8 text-brand-action" aria-hidden="true" />
-        <p className="mb-2 font-editorial text-2xl text-[#111827]">Thank you. Your message has reached me.</p>
-        <p className="font-manrope text-[#374151]">I'll reply personally, {site.responseTime}.</p>
+        <p className="mb-2 font-editorial text-2xl text-[#1A1A1A]">Thank you. Your message has reached me.</p>
+        <p className="font-manrope text-[#404040]">I'll reply personally, {site.responseTime}.</p>
       </div>
     );
   }
@@ -93,7 +93,7 @@ export const EnquiryForm = () => {
   const describedBy = (k: keyof Errors) => (errors[k] ? `enq-${k}-error` : undefined);
 
   return (
-    <form onSubmit={onSubmit} onInput={onFirstInput} noValidate className="relative space-y-5 rounded-lg border border-[#E5E7EB] bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} onInput={onFirstInput} noValidate className="relative space-y-5 rounded-lg border border-[#E5E5E5] bg-white p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="enq-name" className={labelClass}>Name</label>
@@ -151,11 +151,11 @@ export const EnquiryForm = () => {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
         >
           {status === "sending" ? (<><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending…</>) : "Send enquiry"}
         </button>
-        <p className="font-manrope text-xs leading-relaxed text-[#4B5563] sm:max-w-xs sm:text-right">
+        <p className="font-manrope text-xs leading-relaxed text-[#525252] sm:max-w-xs sm:text-right">
           I use your details only to reply to this enquiry. See the <Link to="/privacy" className="underline">privacy notice</Link>.
         </p>
       </div>
