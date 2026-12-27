@@ -66,6 +66,23 @@ const denyConsent = () => {
   }
 };
 
+/* Browsers that block site data throw on any localStorage access. The banner must not take the page down with it. */
+const CONSENT_KEY = 'cookieConsentAccepted';
+const readConsent = (): string | null => {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null;
+  }
+};
+const saveConsent = (value: 'true' | 'false') => {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    // Not stored: the banner shows again on the next visit.
+  }
+};
+
 export const CookieConsent = () => {
   const [showBanner, setShowBanner] = useState(false);
 
@@ -78,7 +95,7 @@ export const CookieConsent = () => {
     loadClarity();
 
 
-    const hasConsented = localStorage.getItem('cookieConsentAccepted');
+    const hasConsented = readConsent();
 
     if (hasConsented === 'true') {
       grantConsent();
@@ -91,13 +108,13 @@ export const CookieConsent = () => {
   }, []);
 
   const handleAcceptAll = () => {
-    localStorage.setItem('cookieConsentAccepted', 'true');
+    saveConsent('true');
     setShowBanner(false);
     grantConsent();
   };
 
   const handleDecline = () => {
-    localStorage.setItem('cookieConsentAccepted', 'false');
+    saveConsent('false');
     setShowBanner(false);
     denyConsent();
   };
