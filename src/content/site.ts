@@ -118,9 +118,9 @@ export const services: Service[] = [
     number: "3",
     name: "Strategic Product Advisory",
     short: "advisory",
-    summary: "Independent expertise and structured guidance for complex product, service and organisational decisions.",
+    summary: "Independent expertise and structured guidance for complex product and service decisions.",
     intro:
-      "Providing independent expertise and structured guidance to organisations navigating complex product, service and organisational decisions.",
+      "Providing independent expertise and structured guidance to organisations navigating complex product and service decisions.",
     problems: [
       "Leadership needs an independent view before a significant product commitment.",
       "A programme's scope, requirements or roadmap need an objective assessment.",
@@ -131,8 +131,8 @@ export const services: Service[] = [
       "Product and service strategy reviews",
       "Independent assessment of product direction",
       "Strategic prioritisation and decision support",
-      "Product and organisational fit assessment",
-      "Governance and decision-making advice",
+      "Product and service fit assessment",
+      "Product decision-making advice",
       "Identification of structural risks and dependencies",
     ],
     outcomes: [
@@ -189,7 +189,7 @@ export const diagram: { label: string; intro: string; points: Record<DiagramKey,
 
 export const approach = {
   heading: "Most product problems aren't only product problems.",
-  text: "I work across business strategy, product development, organisational structures and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it, keeping the people affected at the centre.",
+  text: "I work across business strategy, product development and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it, keeping the people affected at the centre.",
   // Home page tabs. TO CONFIRM: descriptions are drafts.
   principles: [
     { title: "Emerge", text: "Start with people and the problem. I look past symptoms and ready-made solutions to what is really needed, so that a clear product direction can emerge." },
@@ -318,7 +318,7 @@ export const about = {
     "Product strategy and definition",
     "Product discovery and validation",
     "Requirements and solution definition",
-    "Stakeholder insight and organisational synthesis",
+    "Stakeholder insight and synthesis",
     "Product roadmapping and prioritisation",
     "AI product development and evaluation",
   ],

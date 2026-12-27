@@ -130,7 +130,7 @@ const Home = () => {
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel number="04">Who I work with</SectionLabel>
-            <Heading className="text-3xl leading-tight sm:text-4xl">Organisations with substantive product and organisational challenges</Heading>
+            <Heading className="text-3xl leading-tight sm:text-4xl">Organisations with substantive product and service challenges</Heading>
           </div>
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
             <div>
