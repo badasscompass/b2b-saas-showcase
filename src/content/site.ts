@@ -256,7 +256,6 @@ export const caseStudies: CaseStudy[] = [
     context: "A solo founder had built a music streaming platform with a strong focus on technical execution and less on its value proposition.",
     challenge: "The platform was generic. It needed a differentiator that would give people a reason to choose it.",
     approach: "Retrofitted the existing platform to a popular contest format, expanding the user interface (UI) design and adding AI capabilities and a social platform layer.",
-    // TO CONFIRM: wording drafted from the project description
     outcome: "A differentiated proposition built around the contest format, supported by an expanded UI, AI capabilities and a social layer.",
   },
   {
