@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { PracticeLayout, Container, Heading, SectionLabel } from "@/components/practice/Layout";
+import { HealthBody } from "@/components/practice/HealthBody";
 import { site } from "@/content/site";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +20,6 @@ interface HealthMetric {
   color: string;
   description: string;
   insight: string;
-  pulsePosition: { cx: number; cy: number };
   calculationMethod: string;
 }
 
@@ -32,7 +32,6 @@ const healthMetrics: HealthMetric[] = [
     color: "#FFF33B",
     description: "Lifetime Value reflects endurance capacity. The longer customers stay and the more value they generate, the stronger and more resilient the system becomes.",
     insight: "Short LTV businesses lack endurance — they exhaust customer value faster than they can build sustained performance.",
-    pulsePosition: { cx: 200, cy: 58 },
     calculationMethod: "LTV = (Monthly ARPU × margin%) ÷ monthly churn%",
   },
   {
@@ -43,7 +42,6 @@ const healthMetrics: HealthMetric[] = [
     color: "#E8453F",
     description: "Net Revenue Retention is your cardiovascular resilience. If NRR is 115%, your existing organs are strengthening without external stimulus.",
     insight: "If it's 85%, you're constantly losing internal capacity and must compensate by acquiring more customers.",
-    pulsePosition: { cx: 195, cy: 178 },
     calculationMethod: "NRR = (Beginning revenue + expansions − contractions − churn) ÷ Beginning revenue × 100%",
   },
   {
@@ -54,7 +52,6 @@ const healthMetrics: HealthMetric[] = [
     color: "#E87B50",
     description: "Margin reflects how effectively your lungs supply oxygen to your muscles during training — and how much strength (profit) remains after the effort (delivery costs). High margin means you can run a marathon; low margin means you're gasping for air.",
     insight: "You can have high MRR and still suffocate if margin is thin. Strong margins give you room to invest in growth.",
-    pulsePosition: { cx: 182, cy: 208 },
     calculationMethod: "Gross Margin (%) = (Revenue − service delivery costs) ÷ Revenue × 100%",
   },
   {
@@ -65,7 +62,6 @@ const healthMetrics: HealthMetric[] = [
     color: "#EA3E3A",
     description: "Monthly Recurring Revenue is like body mass. You can be heavy and unhealthy. You can be lean and powerful.",
     insight: "Big MRR doesn't tell you if the organism is viable — just that it's large.",
-    pulsePosition: { cx: 212, cy: 230 },
     calculationMethod: "MRR = Sum of all recurring revenue in the month",
   },
   {
@@ -76,7 +72,6 @@ const healthMetrics: HealthMetric[] = [
     color: "#F4A42C",
     description: "Customer Acquisition Cost is metabolic cost. If it takes 3,000 calories to build 500 calories of muscle, your body collapses.",
     insight: "If LTV doesn't significantly exceed CAC, you're overtraining and under-recovering.",
-    pulsePosition: { cx: 200, cy: 275 },
     calculationMethod: "CAC = Total sales & marketing spend ÷ New customers acquired",
   },
   {
@@ -87,7 +82,6 @@ const healthMetrics: HealthMetric[] = [
     color: "#EA3E3A",
     description: "Churn is muscle loss. Every customer who leaves is strength you're not rebuilding — you shrink instead of grow.",
     insight: "High MRR + high churn = obesity. High NRR + controlled CAC = endurance athlete.",
-    pulsePosition: { cx: 112, cy: 198 },
     calculationMethod: "Churn = (Customers lost in period ÷ Customers at start) × 100%",
   },
   {
@@ -98,119 +92,9 @@ const healthMetrics: HealthMetric[] = [
     color: "#F07A35",
     description: "If you sprint (acquire customers) but need 24 months to recover your energy, you better have serious reserves.",
     insight: "If recovery is 6–9 months, you can train repeatedly without cardiac arrest.",
-    pulsePosition: { cx: 218, cy: 420 },
     calculationMethod: "Payback (months) = CAC ÷ (Monthly ARPU × margin%)",
   },
 ];
-
-const HumanBodyVisual = ({
-  activeMetric,
-  onHover,
-}: {
-  activeMetric: string | null;
-  onHover: (id: string | null) => void;
-}) => {
-  return (
-    <svg
-      viewBox="0 0 400 560"
-      className="w-full h-full select-none object-contain"
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <defs>
-        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFF33B" stopOpacity="0.12" />
-          <stop offset="40%" stopColor="#EA3E3A" stopOpacity="0.10" />
-          <stop offset="100%" stopColor="#F4A42C" stopOpacity="0.08" />
-        </linearGradient>
-        <linearGradient id="strokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EA3E3A" />
-          <stop offset="100%" stopColor="#FFF33B" />
-        </linearGradient>
-        <filter id="healthGlow">
-          <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-          <feMerge>
-            <feMergeNode in="coloredBlur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* Human silhouette — proportional outline */}
-      <g fill="url(#bodyGrad)" stroke="url(#strokeGrad)" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round">
-        <ellipse cx="200" cy="52" rx="28" ry="34" />
-        <path d="M 188 86 Q 185 100 188 108 L 212 108 Q 215 100 212 86 Z" />
-        <path d="M 152 108 Q 138 108 132 118 Q 128 128 132 138 L 155 142 L 155 118 Q 165 110 200 110 Q 235 110 245 118 L 245 142 L 268 138 Q 272 128 268 118 Q 262 108 248 108 Z" />
-        <path d="M 155 142 L 152 175 Q 150 195 153 208 L 156 222 L 244 222 L 247 208 Q 250 195 248 175 L 245 142 Z" />
-        <path d="M 156 222 L 158 258 Q 160 278 166 292 L 172 308 Q 178 318 188 320 L 212 320 Q 222 318 228 308 L 234 292 Q 240 278 242 258 L 244 222 Z" />
-        <path d="M 132 138 Q 118 142 108 158 Q 98 175 95 198 L 92 235 Q 90 258 92 272 Q 94 282 100 288 Q 106 292 108 286 L 112 262 L 118 228 L 125 188 L 132 155 Z" />
-        <path d="M 268 138 Q 282 142 292 158 Q 302 175 305 198 L 308 235 Q 310 258 308 272 Q 306 282 300 288 Q 294 292 292 286 L 288 262 L 282 228 L 275 188 L 268 155 Z" />
-        <path d="M 188 320 L 182 352 Q 178 378 176 402 L 174 438 Q 172 468 172 492 L 172 518 Q 172 532 176 538 L 168 544 Q 162 548 166 552 L 182 552 Q 188 552 188 546 L 188 518 L 190 478 L 192 438 L 196 388 L 198 338 L 200 320 Z" />
-        <path d="M 212 320 L 218 352 Q 222 378 224 402 L 226 438 Q 228 468 228 492 L 228 518 Q 228 532 224 538 L 232 544 Q 238 548 234 552 L 218 552 Q 212 552 212 546 L 212 518 L 210 478 L 208 438 L 204 388 L 202 338 L 200 320 Z" />
-      </g>
-
-      {healthMetrics.map((metric) => {
-        const isActive = activeMetric === metric.id;
-        const cx = metric.pulsePosition.cx;
-        const cy = metric.pulsePosition.cy;
-        const labelLeft = cx <= 200;
-        return (
-          <g
-            key={metric.id}
-            onMouseEnter={() => onHover(metric.id)}
-            onMouseLeave={() => onHover(null)}
-            onClick={() => onHover(isActive ? null : metric.id)}
-            className="cursor-pointer"
-          >
-            <title>{metric.calculationMethod}</title>
-            {isActive && (
-              <>
-                <circle cx={cx} cy={cy} r="20" fill="none" stroke={metric.color} strokeWidth="2" opacity="0.5">
-                  <animate attributeName="r" from="10" to="26" dur="1.4s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" from="0.5" to="0" dur="1.4s" repeatCount="indefinite" />
-                </circle>
-                <circle cx={cx} cy={cy} r="14" fill="none" stroke={metric.color} strokeWidth="1.5" opacity="0.3">
-                  <animate attributeName="r" from="10" to="22" dur="1.4s" begin="0.3s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" from="0.3" to="0" dur="1.4s" begin="0.3s" repeatCount="indefinite" />
-                </circle>
-              </>
-            )}
-            <circle
-              cx={cx}
-              cy={cy}
-              r={isActive ? 9 : 6}
-              fill={metric.color}
-              filter={isActive ? "url(#healthGlow)" : undefined}
-              opacity={isActive ? 1 : 0.65}
-              className="transition-all duration-300"
-            />
-            <line
-              x1={cx}
-              y1={cy}
-              x2={labelLeft ? cx - 30 : cx + 30}
-              y2={cy}
-              stroke={isActive ? metric.color : "#d1d5db"}
-              strokeWidth="1"
-              opacity={isActive ? 0.6 : 0.3}
-            />
-            <text
-              x={labelLeft ? cx - 34 : cx + 34}
-              y={cy + 4}
-              textAnchor={labelLeft ? "end" : "start"}
-              fill={isActive ? "#111827" : "#4B5563"}
-              fontSize="11"
-              fontFamily="Manrope"
-              fontWeight={isActive ? "700" : "500"}
-              className="transition-all duration-300 select-none pointer-events-none"
-            >
-              {metric.kpi}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-};
 
 const MetricCard = ({ metric, isActive, onClick }: { metric: HealthMetric; isActive: boolean; onClick: () => void }) => (
   <button
@@ -806,20 +690,9 @@ export default function StartupHealth() {
         <section className="pb-16 md:pb-24 container-padding">
           <div className="container mx-auto max-w-6xl">
             <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-              {/* Body graphic — anchored with radial gradient halo */}
-              <div className="relative lg:col-span-2 flex justify-center lg:sticky lg:top-28 min-h-[480px] md:min-h-[600px] items-center">
-                {/* Radial anchor halo */}
-                <div
-                  className="absolute inset-0 -z-10 pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 60% 55% at 50% 45%, rgba(234,62,58,0.14), rgba(244,164,44,0.08) 45%, transparent 70%)",
-                  }}
-                />
-                <div className="relative w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[460px] aspect-[400/560]">
-                  <HumanBodyVisual activeMetric={activeMetric} onHover={handleMetricClick} />
-                  <div className="absolute inset-0 -z-10 blur-3xl opacity-30 bg-gradient-to-b from-[#EA3E3A] via-[#F4A42C] to-[#FFF33B] rounded-full scale-90" />
-                </div>
+              {/* Body graphic: pointing at a part previews it, clicking or tapping selects it */}
+              <div className="mx-auto w-full max-w-[30rem] lg:sticky lg:top-24 lg:col-span-2">
+                <HealthBody metrics={healthMetrics} active={activeMetric} onPreview={setActiveMetric} onSelect={handleMetricClick} />
               </div>
 
               {/* Metric cards */}
