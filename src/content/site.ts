@@ -177,8 +177,15 @@ export const audience = {
 
 export const approach = {
   heading: "Most product problems aren't only product problems.",
-  text: "They sit between strategy, organisation and technology. I work across all three, with the people involved, to define what should be built, how decisions get made and what to do next.",
+  text: "They sit between strategy, organisation and technology. Three principles guide how I work through them, keeping the people affected at the centre.",
+  // Home page tabs. TO CONFIRM: descriptions are drafts.
   principles: [
+    { title: "Emerge", text: "Start with people and the problem. I look past symptoms and ready-made solutions to what is really needed, so that a clear product direction can emerge." },
+    { title: "Engage", text: "Put the idea in contact with reality. I test it against user needs, business goals and technical limits, then define what is worth building first." },
+    { title: "Evolve", text: "Leave room for the product to change. You get requirements, priorities and a roadmap that your team can act on now and adjust as it learns." },
+  ],
+  // About page, "How I work".
+  qualities: [
     { title: "Independent", text: "No software to sell and no agency capacity to fill. My recommendation is the one I'd make if it were my organisation." },
     { title: "Systems-minded", text: "I look at the product, the organisation around it and the technology underneath together, because that is where problems usually connect." },
     { title: "Practical", text: "Strategy that remains a document can't be executed. Every engagement ends with something a team can act on: a roadmap, delivery framework or development plan." },

@@ -74,7 +74,7 @@ const About = () => {
             <Heading className="text-3xl leading-tight">{approach.heading}</Heading>
           </div>
           <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
-            {approach.principles.map((p) => (
+            {approach.qualities.map((p) => (
               <div key={p.title} className="border-t border-[#111827] pt-4">
                 <dt className="mb-2 font-manrope font-bold">{p.title}</dt>
                 <dd className="font-manrope leading-relaxed text-[#4B5563]">{p.text}</dd>
