@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { analyticsService } from "@/services/analyticsService";
 import { site, about, approach, healthCheck } from "@/content/site";
 import {
-  PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
+  PracticeLayout, Container, Section, SectionLabel, Heading, ApproachHeading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
 import { useSEO } from "@/hooks/useSEO";
@@ -74,7 +74,7 @@ const About = () => {
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel>How I work</SectionLabel>
-            <Heading className="text-3xl leading-tight">{approach.heading}</Heading>
+            <Heading className="text-3xl leading-tight"><ApproachHeading /></Heading>
           </div>
           <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             {approach.qualities.map((p) => (

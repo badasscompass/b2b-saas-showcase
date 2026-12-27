@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { site, nav, healthCheck, type CaseStudy, services } from "@/content/site";
+import { site, nav, healthCheck, approach, type CaseStudy, services } from "@/content/site";
 import { analyticsService } from "@/services/analyticsService";
 
 /* Shared building blocks for the site (Home, Services, Experience, About, Contact). */
@@ -44,6 +44,12 @@ export const SectionLabel = ({ number, children }: { number?: string; children: 
 export const Heading = ({ as: Tag = "h2", children, className = "" }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string }) => (
   <Tag className={`font-editorial font-medium tracking-tight text-[#1A1A1A] text-balance ${className}`}>{children}</Tag>
 );
+
+/** Shared by Home and About: the approach heading with its middle word emphasised. */
+export const ApproachHeading = () => {
+  const [before, emphasis, after] = approach.heading;
+  return <>{before} <em>{emphasis}</em> {after}</>;
+};
 
 /** Fires a GA4 `section_view` event the first time a section scrolls into view. */
 export const Section = ({ id, page, className = "", children }: { id: string; page: string; className?: string; children: ReactNode }) => {

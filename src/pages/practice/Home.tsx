@@ -1,8 +1,9 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { site, services, caseStudies, audience, approach } from "@/content/site";
 import {
-  PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, SecondaryCta, CaseStudySummary, ContactInvitation,
+  PracticeLayout, Container, Section, SectionLabel, Heading, ApproachHeading, PrimaryCta, SecondaryCta, CaseStudySummary, ContactInvitation,
 } from "@/components/practice/Layout";
 import { SystemsDiagram } from "@/components/practice/SystemsDiagram";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
@@ -50,6 +51,14 @@ const Home = () => {
           <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
             {site.heroLead}
           </p>
+          <p className="mt-4 flex items-center gap-3 font-editorial text-[1.75rem] font-medium leading-none tracking-tight text-brand-action sm:gap-4 sm:text-4xl">
+            {site.tagline.map((word, i) => (
+              <Fragment key={word}>
+                {i > 0 && <span className="brand-gradient-bg h-[3px] w-5 flex-shrink-0 sm:w-8" aria-hidden="true" />}
+                <span>{word}</span>
+              </Fragment>
+            ))}
+          </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <PrimaryCta location="home_hero" />
             <SecondaryCta location="home_hero" />
@@ -65,7 +74,7 @@ const Home = () => {
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel number="01">Approach</SectionLabel>
-            <Heading className="text-3xl leading-tight sm:text-4xl">{approach.heading}</Heading>
+            <Heading className="text-3xl leading-tight sm:text-4xl"><ApproachHeading /></Heading>
           </div>
           <div className="lg:col-span-7">
             <p className="mb-10 font-manrope text-lg leading-relaxed text-[#404040]">{approach.text}</p>

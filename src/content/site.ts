@@ -14,7 +14,9 @@ export const site = {
   heroContext:
     "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output? Which part of it is solutioning ‘fiction’, and which is value customers can recognise?",
   heroLead:
-    "Here to sort your product challenges through a human-centric lens and three elementary principles that still hold: emerge, engage, evolve.",
+    "Here to sort your product challenges through a human-centric lens and three elementary principles that still hold:",
+  /* The logo tagline, shown as its own line under heroLead. */
+  tagline: ["Emerge", "Engage", "Evolve"],
   // Used as the description in search results and social sharing.
   positioning:
     "Turning your complex challenges into clearly defined products and actionable strategic direction.",
@@ -188,7 +190,8 @@ export const diagram: { label: string; intro: string; points: Record<DiagramKey,
 };
 
 export const approach = {
-  heading: "Most product problems aren't only product problems.",
+  /* The middle word is set in italics. */
+  heading: ["Most product problems aren't", "only", "product problems."],
   text: "I work across business strategy, product development and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it in the rapidly changing era of AI.",
   // Home page tabs. TO CONFIRM: descriptions are drafts.
   principles: [
