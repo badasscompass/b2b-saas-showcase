@@ -211,7 +211,7 @@ export const ContactInvitation = ({ page, inviteCollaborators = false }: { page:
         </p>
         {inviteCollaborators && <p className="mt-4 max-w-2xl font-manrope text-sm leading-relaxed text-[#404040]">
           Are you a contractor in product, marketing, design or a related field? I'm always open to{" "}
-          <Link to="/contact" onClick={() => trackCta("Collaborate", `${page}_invitation`)} className={`font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 ${focus}`}>collaborating on projects</Link>.
+          <Link to="/contact?area=collaboration" onClick={() => trackCta("Collaborate", `${page}_invitation`)} className={`font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 ${focus}`}>collaborating on projects</Link>.
         </p>}
       </div>
       <div className="md:col-span-4 md:text-right">

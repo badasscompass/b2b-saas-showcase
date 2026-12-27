@@ -387,5 +387,6 @@ export const enquiryAreas = [
   { value: "inception-design", label: "Product Inception & Design" },
   { value: "development-enablement", label: "Product Development Enablement" },
   { value: "advisory", label: "Strategic Product Advisory" },
+  { value: "collaboration", label: "Collaboration" },
   { value: "not-sure", label: "Not sure yet" },
 ];

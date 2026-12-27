@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { enquiryAreas, site } from "@/content/site";
 import { analyticsService } from "@/services/analyticsService";
@@ -15,12 +15,16 @@ const errorClass = "mt-1.5 font-manrope text-sm text-[#B42318]";
 /**
  * Enquiry form: organisation, challenge and area of interest.
  * Posts to the existing /api/contact route (API unchanged).
+ * Choosing "Collaboration" (or arriving with ?area=collaboration) adapts the question for contractors.
  * Spam protection: a hidden honeypot field instead of a visible puzzle.
  */
 export const EnquiryForm = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const started = useRef(false);
+  const [params] = useSearchParams();
+  const [area, setArea] = useState(() => enquiryAreas.find((a) => a.value === params.get("area"))?.value ?? "not-sure");
+  const collaboration = area === "collaboration";
 
   const onFirstInput = () => {
     if (started.current) return;
@@ -35,7 +39,6 @@ export const EnquiryForm = () => {
     const name = get("name");
     const email = get("email");
     const organisation = get("organisation");
-    const area = get("area");
     const challenge = get("challenge");
 
     if (form.get("website")) {
@@ -46,8 +49,8 @@ export const EnquiryForm = () => {
     const next: Errors = {};
     if (name.length < 2) next.name = "Please enter your name.";
     if (!/^\S+@\S+\.\S+$/.test(email)) next.email = "Please enter a valid email address.";
-    if (organisation.length < 2) next.organisation = "Please enter your organisation.";
-    if (challenge.length < 20) next.challenge = "Please describe the challenge in a sentence or two.";
+    if (!collaboration && organisation.length < 2) next.organisation = "Please enter your organisation.";
+    if (challenge.length < 20) next.challenge = collaboration ? "Please tell me about your work in a sentence or two." : "Please describe the challenge in a sentence or two.";
     setErrors(next);
     if (Object.keys(next).length) {
       const first = Object.keys(next)[0];
@@ -64,10 +67,10 @@ export const EnquiryForm = () => {
         body: JSON.stringify({
           name,
           email,
-          title: `Project enquiry – ${organisation}`,
-          body: `Organisation: ${organisation}\nArea of interest: ${areaLabel}\n\nChallenge:\n${challenge}`,
+          title: collaboration ? `Collaboration – ${name}` : `Project enquiry – ${organisation}`,
+          body: `Organisation: ${organisation || "Not given"}\nArea of interest: ${areaLabel}\n\n${collaboration ? "About" : "Challenge"}:\n${challenge}`,
           anti_robot_answer: "honeypot-passed",
-          interest: area || "not-sure",
+          interest: area,
           package: areaLabel,
         }),
       });
@@ -108,13 +111,13 @@ export const EnquiryForm = () => {
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="enq-organisation" className={labelClass}>Organisation</label>
+          <label htmlFor="enq-organisation" className={labelClass}>Organisation{collaboration && " (optional)"}</label>
           <input id="enq-organisation" name="organisation" autoComplete="organization" className={field} aria-invalid={!!errors.organisation} aria-describedby={describedBy("organisation")} />
           {errors.organisation && <p id="enq-organisation-error" className={errorClass}>{errors.organisation}</p>}
         </div>
         <div>
           <label htmlFor="enq-area" className={labelClass}>Area of interest</label>
-          <select id="enq-area" name="area" defaultValue="not-sure" className={field}>
+          <select id="enq-area" name="area" value={area} onChange={(e) => setArea(e.target.value)} className={field}>
             {enquiryAreas.map((a) => (
               <option key={a.value} value={a.value}>{a.label}</option>
             ))}
@@ -122,13 +125,13 @@ export const EnquiryForm = () => {
         </div>
       </div>
       <div>
-        <label htmlFor="enq-challenge" className={labelClass}>What challenge are you working on?</label>
+        <label htmlFor="enq-challenge" className={labelClass}>{collaboration ? "What do you do, and how would you like to collaborate?" : "What challenge are you working on?"}</label>
         <textarea
           id="enq-challenge"
           name="challenge"
           rows={5}
           className={field}
-          placeholder="A few sentences on the context, what you're trying to achieve and any timing."
+          placeholder={collaboration ? "A few sentences on your field, experience and availability. Links are welcome." : "A few sentences on the context, what you're trying to achieve and any timing."}
           aria-invalid={!!errors.challenge}
           aria-describedby={describedBy("challenge")}
         />
