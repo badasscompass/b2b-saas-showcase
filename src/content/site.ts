@@ -32,7 +32,7 @@ export const site = {
 
 export const nav = [
   { to: "/services", label: "Services" },
-  { to: "/work", label: "Experience" },
+  { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
 ];
 

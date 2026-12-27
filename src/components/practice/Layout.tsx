@@ -4,7 +4,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { site, nav, healthCheck, approach, type CaseStudy, services } from "@/content/site";
 import { analyticsService } from "@/services/analyticsService";
 
-/* Shared building blocks for the site (Home, Services, Experience, About, Contact). */
+/* Shared building blocks for the site (Home, Services, Work, About, Contact). */
 
 export const ink = "text-[#1A1A1A]";
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]";
@@ -132,7 +132,7 @@ const Header = () => {
           {nav.map((n) => (
             <NavLink key={n.to} to={n.to} className={linkClass}>{n.label}</NavLink>
           ))}
-          <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#525252] hover:text-[#1A1A1A] ${focus}`}>Writing</a>
+          <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#525252] hover:text-[#1A1A1A] ${focus}`}>Substack</a>
           <PrimaryCta location="header" className="px-4 py-2.5 text-sm" />
         </nav>
         <button
@@ -151,7 +151,7 @@ const Header = () => {
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>{n.label}</NavLink>
             ))}
-            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="font-manrope text-[#525252]">Writing</a>
+            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="font-manrope text-[#525252]">Substack</a>
             <PrimaryCta location="mobile_menu" />
           </Container>
         </nav>

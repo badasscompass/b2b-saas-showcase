@@ -87,7 +87,7 @@ const Work = () => {
 
   useScrollDepth(PAGE);
   useSEO({
-    title: `Experience & Selected Work | ${site.name}`,
+    title: `Selected Work | ${site.name}`,
     description:
       "Selected product strategy, development enablement and advisory engagements, from education and research to aviation operations software and PropTech. Context, challenge, approach and outcome for each.",
     keywords: ["product strategy case study", "product management case study", "Iva Rumora"],
@@ -118,7 +118,7 @@ const Work = () => {
   return (
     <PracticeLayout>
       <Container className="py-16 sm:py-24">
-        <SectionLabel>Experience</SectionLabel>
+        <SectionLabel>Work</SectionLabel>
         <Heading as="h1" className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">Selected work</Heading>
         <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
           A selection of recent engagements across different domains. Clients are described rather than named, to respect confidentiality.

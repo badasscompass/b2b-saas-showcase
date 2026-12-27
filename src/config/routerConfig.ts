@@ -43,7 +43,7 @@ export const routeConfig: RouteConfig[] = [
   {
     path: '/work',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Work')),
-    title: 'Experience & Selected Work | Iva Rumora',
+    title: 'Selected Work | Iva Rumora',
     description: 'Selected product strategy, development enablement and advisory engagements across different domains.'
   },
   {
