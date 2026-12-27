@@ -1,4 +1,4 @@
-import { site, services, engagementFormats, pricingNote, faqs } from "@/content/site";
+import { site, services, engagementFormats, faqs } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
@@ -135,8 +135,7 @@ const Services = () => {
               </li>
             ))}
           </ol>
-          <p className="mt-10 font-manrope text-[#404040]">{pricingNote}</p>
-          <div className="mt-8"><PrimaryCta location="services_formats" /></div>
+          <div className="mt-12"><PrimaryCta location="services_formats" /></div>
         </Container>
       </Section>
 

@@ -157,12 +157,10 @@ export const engagementFormats = [
   },
   {
     name: "Ongoing advisory",
-    detail: "Part-time, monthly",
-    text: "Regular senior input alongside your leadership and teams, adjusted as needs change.",
+    detail: "Retainer or interim leadership role",
+    text: "Regular senior input on a monthly retainer, or an interim leadership role within your organisation. The scope is adjusted as needs change.",
   },
 ];
-
-export const pricingNote = "Engagements typically range from €2,500 to €8,000, depending on scope and complexity. Each is quoted after an initial conversation.";
 
 export const audience = {
   organisations: [
