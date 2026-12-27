@@ -290,11 +290,11 @@ export const about = {
   ],
   expertise: [
     "Product strategy and definition",
-    "Discovery and validation",
+    "Product discovery and validation",
     "Requirements and solution definition",
     "Multi-stakeholder alignment",
-    "Roadmapping and prioritisation",
-    "AI product questions",
+    "Product roadmapping and prioritisation",
+    "AI product development and evaluation",
   ],
   credentials: [
     "Speaker at Product World Europe and Ladies of New Business: Product edition",
