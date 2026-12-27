@@ -34,12 +34,15 @@ const About = () => {
 
   return (
     <PracticeLayout>
-      <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-start">
+      <Container className="grid gap-x-12 gap-y-8 py-16 sm:py-24 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
           <SectionLabel>About</SectionLabel>
           <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">{site.name}</Heading>
           <p className="mt-3 font-manrope text-lg font-semibold text-[#525252]">{site.title} · {site.offering}</p>
-          <p className="mt-8 font-editorial text-2xl leading-snug text-[#1A1A1A]">{about.intro}</p>
+        </div>
+        {/* Second row, so the portrait starts level with the intro */}
+        <div className="lg:col-span-7 lg:col-start-1">
+          <p className="font-editorial text-2xl leading-snug text-[#1A1A1A]">{about.intro}</p>
           <div className="mt-10">
             <NumberedTabs
               id="about-me"
@@ -63,7 +66,7 @@ const About = () => {
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">LinkedIn profile</a>
           </div>
         </div>
-        <div className="lg:col-span-5">
+        <div className="mt-4 lg:col-span-5 lg:mt-2">
           <img
             src={site.portrait}
             alt={`Portrait of ${site.name}`}
