@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { site, services, engagementFormats, faqs } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
@@ -13,6 +14,20 @@ import { NumberedTabs } from "@/components/practice/NumberedTabs";
 const card = (i: number) => (i % 2 === 0 ? "bg-[#FAFAF7]" : "bg-white");
 
 const PAGE = "services";
+
+/* Activities and deliverables share this layout; only the marker differs. */
+const ListCard = ({ items, tone, marker }: { items: string[]; tone: string; marker: ReactNode }) => (
+  <div className={`rounded-md border border-[#1A1A1A]/15 p-6 ${tone}`}>
+    <ul className="space-y-3 font-manrope text-[#1A1A1A]">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <span className="mt-1 flex h-4 w-4 flex-shrink-0 items-center justify-center" aria-hidden="true">{marker}</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
   <NumberedTabs
@@ -35,32 +50,20 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
       },
       {
         key: "activities",
-        label: "Typical activities",
+        label: "Examples of activities",
         content: (
-          <ul className="grid gap-x-8 font-manrope text-[#404040] sm:grid-cols-2">
-            {service.activities.map((a) => (
-              <li key={a} className="flex items-start gap-3 border-b border-[#E5E5E5] py-3">
-                <span className="mt-[0.55rem] h-1.5 w-1.5 flex-shrink-0 bg-brand-red" aria-hidden="true" />
-                {a}
-              </li>
-            ))}
-          </ul>
+          <ListCard
+            items={service.activities}
+            tone={tone}
+            marker={<span className="h-1.5 w-1.5 bg-brand-red" />}
+          />
         ),
       },
       {
         key: "outcomes",
         label: "Typical deliverables",
         content: (
-          <div className={`rounded-md border border-[#1A1A1A]/15 p-6 ${tone}`}>
-            <ul className="space-y-3 font-manrope text-[#1A1A1A]">
-              {service.outcomes.map((o) => (
-                <li key={o} className="flex items-start gap-3">
-                  <Check className="mt-1 h-4 w-4 flex-shrink-0 text-brand-action" aria-hidden="true" />
-                  {o}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ListCard items={service.outcomes} tone={tone} marker={<Check className="h-4 w-4 text-brand-action" />} />
         ),
       },
     ]}
@@ -72,7 +75,7 @@ const Services = () => {
   useSEO({
     title: `Services: Product Inception & Design, Development Enablement, Advisory | ${site.name}`,
     description:
-      "Three service areas: Product Inception & Design, Product Development Enablement, and Strategic Product Advisory. Problems addressed, typical activities and engagement formats.",
+      "Three service areas: Product Inception & Design, Product Development Enablement, and Strategic Product Advisory. Problems addressed, examples of activities and engagement formats.",
     keywords: ["product management services", "product management consulting", "product development enablement", "product development", "product advisory", "Iva Rumora"],
     canonicalUrl: `${site.url}/services`,
     openGraph: { type: "website", url: `${site.url}/services` },
