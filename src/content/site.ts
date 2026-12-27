@@ -212,6 +212,18 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
   },
   {
+    id: "nren-think-do-tank",
+    title: "Shaping a think-do tank for the digital transformation of education",
+    domain: "National research and education network",
+    year: 2026, // TO CONFIRM
+    services: ["operating-models", "strategy"],
+    context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
+    challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
+    approach: "Developed the service around a framework for community activation within the organisation's education and research pillars, and defined its key services, messaging and the practical digital tools needed for an early kick-off.",
+    outcome: "A four-year operational and strategic trajectory, with key services, messaging and digital tools ready for the launch phase.",
+    featured: true,
+  },
+  {
     id: "delivery-model",
     title: "Restoring delivery flow in a remote engineering team",
     domain: "B2B travel technology",
@@ -222,7 +234,6 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Restore a working delivery rhythm without pausing development.",
     approach: "Restructured the backlog, focused the first sprint on stabilising fixes, and in the second sprint resolved a contributor bottleneck that was causing conflicts. Agreed clearer working guidelines with the team.",
     outcome: "A functional delivery flow re-established within two sprints, with the main bottleneck cleared.",
-    featured: true,
   },
   {
     id: "platform-positioning",
