@@ -160,7 +160,7 @@ const Footer = () => (
       <div>
         <p className="font-bold text-[#111827]">{site.name}</p>
         <p>{site.title}</p>
-        <p className="mt-2">{site.offering}, through {site.practice}.</p>
+        <p className="mt-2">{site.practice} - {site.offering}</p>
       </div>
       <ul className="space-y-2">
         <li><a className="hover:text-[#111827]" href={`mailto:${site.email}`}>{site.email}</a></li>
