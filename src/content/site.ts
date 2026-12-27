@@ -264,7 +264,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Restoring delivery flow in a remote engineering team",
     domain: "B2B travel technology",
     year: 2025,
-    duration: "3 weeks",
+    duration: "1 month",
     services: ["development-enablement"],
     context: "A remote development team was absorbed in legacy refactoring, with no agreed processes and asynchronous bottlenecks slowing every release.",
     challenge: "Restore a working delivery rhythm without pausing development.",
