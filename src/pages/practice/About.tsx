@@ -78,7 +78,7 @@ const About = () => {
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel>How I work</SectionLabel>
-            <Heading className="text-3xl leading-tight sm:text-4xl">Building a product is easy. Building the right product is still hard.</Heading>
+            <Heading className="text-3xl leading-tight sm:text-4xl">Building a product has never been easier. Building the <em>right</em> product is still hard.</Heading>
           </div>
           <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             {approach.qualities.map((p) => (
