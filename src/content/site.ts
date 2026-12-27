@@ -247,6 +247,19 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
   },
   {
+    id: "music-streaming-contest",
+    title: "Retrofitting a music streaming platform to a contest format",
+    domain: "Music streaming",
+    year: 2026,
+    duration: "1 month",
+    services: ["inception-design"],
+    context: "A solo founder had built a music streaming platform with a strong focus on technical execution and less on its value proposition.",
+    challenge: "The platform was generic. It needed a differentiator that would give people a reason to choose it.",
+    approach: "Retrofitted the existing platform to a popular contest format, expanding the user interface (UI) design and adding AI capabilities and a social platform layer.",
+    // TO CONFIRM: wording drafted from the project description
+    outcome: "A differentiated proposition built around the contest format, supported by an expanded UI, AI capabilities and a social layer.",
+  },
+  {
     id: "proptech-regulation",
     title: "Re-framing a community platform around upcoming EU regulation",
     domain: "PropTech, residential community and facility management",
