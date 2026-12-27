@@ -9,8 +9,13 @@ export const site = {
   practice: "LMN3",
   title: "Product Partner",
   offering: "Product management services and consulting",
-  // Homepage headline; each question starts on its own line. `positioning` follows it and is also the search description.
-  headline: ["Too fast to move forward?", "Drowning in the complexity of AI solutions?"],
+  // Homepage hero, top to bottom. Each headline question starts on its own line.
+  headline: ["Going too fast without moving forward?", "Feeling stuck in the complexity of AI solutions?"],
+  heroLead:
+    "Here to sort your product challenges through a human-centric lens and three elementary principles that still hold: emerge, engage, evolve.",
+  heroText:
+    "I work across business strategy, product development, organisational structures and technology to help you get unstuck and bring your vision to market in a short time.",
+  // Used as the description in search results and social sharing.
   positioning:
     "Turning your complex challenges into clearly defined products and actionable strategic direction.",
   email: "iva@lmn3.digital",

@@ -41,14 +41,14 @@ const Home = () => {
           <p className="mb-6 font-manrope text-sm font-semibold text-[#4B5563]">
             {site.offering}
           </p>
-          <Heading as="h1" className="text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
-            {site.headline.map((q) => <span key={q} className="block">{q} </span>)}
+          <Heading as="h1" className="text-[2rem] leading-[1.15] sm:text-[2.75rem] lg:text-5xl">
+            {site.headline.map((q) => <span key={q} className="block [&+span]:mt-3">{q} </span>)}
           </Heading>
           <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#111827]">
-            {site.positioning}
+            {site.heroLead}
           </p>
           <p className="mt-4 max-w-xl font-manrope text-lg leading-relaxed text-[#374151]">
-            Working across business strategy, product development, organisational structures and technology, particularly where several stakeholders are involved.
+            {site.heroText}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <PrimaryCta location="home_hero" />
