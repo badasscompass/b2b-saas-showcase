@@ -87,25 +87,7 @@ const About = () => {
         </Container>
       </Section>
 
-      <Section id="expertise" page={PAGE} className="border-t border-[#E5E7EB]">
-        <Container className="grid gap-10 py-20 md:grid-cols-2">
-          <div>
-            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Areas of expertise</h2>
-            <ul className="space-y-3 font-manrope text-lg text-[#111827]">
-              {about.expertise.map((e) => <li key={e} className="brand-edge-l pl-4">{e}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Speaking, writing and projects</h2>
-            <ul className="space-y-3 font-manrope text-lg text-[#374151]">
-              {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E7EB] pl-4">{c}</li>)}
-            </ul>
-            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
-          </div>
-        </Container>
-      </Section>
-
-      <Section id="startup-health" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+      <Section id="startup-health" page={PAGE} className="border-t border-[#E5E7EB]">
         <Container className="grid gap-8 py-16 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <SectionLabel>{healthCheck.label}</SectionLabel>
@@ -120,6 +102,24 @@ const About = () => {
             >
               {healthCheck.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="expertise" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+        <Container className="grid gap-10 py-20 md:grid-cols-2">
+          <div>
+            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Areas of expertise</h2>
+            <ul className="space-y-3 font-manrope text-lg text-[#111827]">
+              {about.expertise.map((e) => <li key={e} className="brand-edge-l pl-4">{e}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Speaking, writing and projects</h2>
+            <ul className="space-y-3 font-manrope text-lg text-[#374151]">
+              {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E7EB] pl-4">{c}</li>)}
+            </ul>
+            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
           </div>
         </Container>
       </Section>
