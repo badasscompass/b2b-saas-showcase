@@ -93,7 +93,7 @@ const About = () => {
             </ul>
           </div>
           <div>
-            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Speaking and writing</h2>
+            <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Speaking, writing and projects</h2>
             <ul className="space-y-3 font-manrope text-lg text-[#374151]">
               {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E7EB] pl-4">{c}</li>)}
             </ul>

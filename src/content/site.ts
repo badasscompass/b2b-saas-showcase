@@ -298,7 +298,7 @@ export const about = {
   ],
   credentials: [
     "Speaker at Product World Europe and Ladies of New Business: Product edition",
-    "Behind the ProductBoat product conference", // TO CONFIRM wording
+    "Passion project: Kindline, an urban animal rescue app",
     "Writes on product practice on Substack",
   ],
 };
