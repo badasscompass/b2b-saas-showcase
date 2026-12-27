@@ -189,7 +189,7 @@ export const diagram: { label: string; intro: string; points: Record<DiagramKey,
 
 export const approach = {
   heading: "Most product problems aren't only product problems.",
-  text: "I work across business strategy, product development and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it, keeping the people affected at the centre.",
+  text: "I work across business strategy, product development and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it in the rapidly changing era of AI.",
   // Home page tabs. TO CONFIRM: descriptions are drafts.
   principles: [
     { title: "Emerge", text: "Start with people and the problem. I look past symptoms and ready-made solutions to what is really needed, so that a clear product direction can emerge." },
