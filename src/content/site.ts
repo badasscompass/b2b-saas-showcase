@@ -81,7 +81,7 @@ export const services: Service[] = [
     short: "development enablement",
     summary: "From defined product concepts and requirements to a clear, feasible development approach.",
     intro:
-      "Helping organisations translate defined product concepts and requirements into actionable development approaches, ensuring clarity, feasibility and alignment between business needs and technical implementation.",
+      "Helping organisations translate defined product concepts and requirements into actionable development approaches, ensuring clarity, feasibility and a sound fit between business needs and technical implementation.",
     // TO CONFIRM: problems drafted to match the new service description
     problems: [
       "The product concept is agreed, but the requirements aren't detailed enough to build from.",
@@ -92,7 +92,7 @@ export const services: Service[] = [
     activities: [
       "Functional decomposition and requirements elaboration",
       "Solution and feature definition",
-      "Technical and business stakeholder alignment",
+      "Integration of business and technical requirements",
       "Development scope and dependency assessment",
       "Product feasibility and implementation assessment",
       "Validation criteria and acceptance frameworks",
@@ -124,7 +124,7 @@ export const services: Service[] = [
       "Product and service strategy reviews",
       "Independent assessment of product direction",
       "Strategic prioritisation and decision support",
-      "Product and organisational alignment",
+      "Product and organisational fit assessment",
       "Governance and decision-making advice",
       "Identification of structural risks and dependencies",
     ],
@@ -254,8 +254,8 @@ export const caseStudies: CaseStudy[] = [
     services: ["inception-design"],
     context: "An agency's in-house team was building a backend-as-a-service product for content-management use cases.",
     challenge: "The team lacked a shared definition of the product, its users and its scope.",
-    approach: "Co-created the product vision, mission and value proposition, researched the competitive landscape and refined scope against the chosen positioning.",
-    outcome: "A shared product definition and pitch used for both internal alignment and external conversations.",
+    approach: "Developed the product vision, mission and value proposition with the team, researched the competitive landscape and refined scope against the chosen positioning.",
+    outcome: "A shared product definition and pitch used both internally and in external conversations.",
   },
   {
     id: "founder-advisory",
@@ -277,7 +277,7 @@ export const about = {
   paragraphs: [
     {
       label: "Where my work sits",
-      text: "My work sits at the intersection of business strategy, product development, organisational structures and technology. This is often where complex initiatives become ‘stuck’, struggling to move forward: product direction, organisational structures and decision-making need to develop in alignment for progress to happen. ‘Alignment’ can show up differently: from developed organisational consensus on direction to frameworks tying decoupled elements together.",
+      text: "My work sits at the intersection of business strategy, product development, organisational structures and technology. This is often where complex initiatives become ‘stuck’, struggling to move forward: product direction, organisational structures and decision-making need to develop together for progress to happen. What connects them can differ: from a clearly defined direction to frameworks tying decoupled elements together.",
     },
     {
       label: "How I approach it",
@@ -318,7 +318,7 @@ export const faqs = [
   },
   {
     q: "Remote or on site?",
-    a: "Remote, with on-site visits for meetings and workshops. For long-term engagements (6+ months), we can move to a hybrid set-up.",
+    a: "Remote, with on-site visits when the work calls for it. For long-term engagements (6+ months), we can move to a hybrid set-up.",
   },
 ];
 
