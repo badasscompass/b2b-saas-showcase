@@ -9,6 +9,8 @@ export const site = {
   practice: "LMN3",
   title: "Product Partner",
   offering: "Product management services and consulting",
+  // Homepage headline; each question starts on its own line. `positioning` follows it and is also the search description.
+  headline: ["Too fast to move forward?", "Drowning in complexity of AI solutioning?"],
   positioning:
     "Turning your complex challenges into clearly defined products and actionable strategic direction.",
   email: "iva@lmn3.digital",
