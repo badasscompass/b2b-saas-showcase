@@ -12,14 +12,13 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 const trackCta = (label: string, location: string) =>
   analyticsService.trackEvent("cta_click", { category: "conversion", label, location });
 
-const FILLED = "bg-brand-action text-white hover:bg-brand-action-hover";
 const OUTLINED = "border border-brand-red text-brand-action hover:border-brand-action hover:bg-brand-action hover:text-white";
 
-export const PrimaryCta = ({ location, outlined = false, compact = false, className = "" }: { location: string; outlined?: boolean; compact?: boolean; className?: string }) => (
+export const PrimaryCta = ({ location, className = "" }: { location: string; className?: string }) => (
   <Link
     to="/contact"
     onClick={() => trackCta(site.cta.primary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md ${compact ? "px-4 py-2 text-sm" : "px-6 py-3.5"} font-manrope font-semibold transition-colors ${outlined ? OUTLINED : FILLED} ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover ${focus} ${className}`}
   >
     {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
   </Link>
@@ -35,14 +34,14 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
   </Link>
 );
 
-/** Opens the Calendly booking page. White fill keeps the red text readable on the tinted closing section. */
-export const BookCallCta = ({ location }: { location: string }) => (
+/** Opens the Calendly booking page. On the tinted closing section it needs a white fill to keep the red text readable. */
+export const BookCallCta = ({ location, compact = false, onTint = false }: { location: string; compact?: boolean; onTint?: boolean }) => (
   <a
     href={site.calendly}
     target="_blank"
     rel="noopener noreferrer"
     onClick={() => analyticsService.trackEvent("calendly_click", { category: "conversion", label: site.cta.call, location })}
-    className={`inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 font-manrope font-semibold transition-colors ${OUTLINED} ${focus}`}
+    className={`inline-flex items-center justify-center rounded-md ${onTint ? "bg-white" : ""} ${compact ? "px-4 py-2 text-sm" : "px-6 py-3.5"} font-manrope font-semibold transition-colors ${OUTLINED} ${focus}`}
   >
     {site.cta.call}
   </a>
@@ -150,7 +149,7 @@ const Header = () => {
             <NavLink key={n.to} to={n.to} className={linkClass}>{n.label}</NavLink>
           ))}
           <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#525252] hover:text-[#1A1A1A] ${focus}`}>Substack</a>
-          <PrimaryCta location="header" outlined compact />
+          <BookCallCta location="header" compact />
         </nav>
         <button
           className={`rounded p-2 text-[#1A1A1A] md:hidden ${focus}`}
@@ -169,7 +168,7 @@ const Header = () => {
               <NavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>{n.label}</NavLink>
             ))}
             <a href={site.writing} target="_blank" rel="noopener noreferrer" className="font-manrope text-[#525252]">Substack</a>
-            <PrimaryCta location="mobile_menu" outlined />
+            <BookCallCta location="mobile_menu" />
           </Container>
         </nav>
       )}
@@ -233,7 +232,7 @@ export const ContactInvitation = ({ page, inviteCollaborators = false }: { page:
       </div>
       <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
         <PrimaryCta location={`${page}_invitation`} />
-        <BookCallCta location={`${page}_invitation`} />
+        <BookCallCta location={`${page}_invitation`} onTint />
       </div>
     </Container>
   </Section>
