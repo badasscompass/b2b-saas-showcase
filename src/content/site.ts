@@ -31,7 +31,7 @@ export type ServiceId = "strategy" | "operating-models" | "advisory";
 
 export interface Service {
   id: ServiceId;
-  letter: string;
+  number: string;
   name: string;
   short: string;
   summary: string;
@@ -44,7 +44,7 @@ export interface Service {
 export const services: Service[] = [
   {
     id: "strategy",
-    letter: "A",
+    number: "1",
     name: "Product inception and direction",
     short: "inception and direction",
     summary: "From an opportunity, challenge or early concept to a clearly defined product and a plan to build it.",
@@ -72,7 +72,7 @@ export const services: Service[] = [
   },
   {
     id: "operating-models",
-    letter: "B",
+    number: "2",
     name: "Product Operations and Governance",
     short: "operations and governance",
     summary: "The structures, roles and decision-making that let an organisation develop and manage products well.",
@@ -100,7 +100,7 @@ export const services: Service[] = [
   },
   {
     id: "advisory",
-    letter: "C",
+    number: "3",
     name: "Strategic product advisory",
     short: "advisory",
     summary: "Ongoing, independent senior perspective on complex product and organisational decisions.",

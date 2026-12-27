@@ -11,9 +11,9 @@ import type { ReactNode } from "react";
 /* Sections alternate white / off-white; cards take the opposite tone so they stand out. */
 const card = (i: number) => (i % 2 === 0 ? "bg-[#FAFAF7]" : "bg-white");
 
-const SubHeading = ({ letter, n, children }: { letter: string; n: number; children: ReactNode }) => (
+const SubHeading = ({ num, n, children }: { num: string; n: number; children: ReactNode }) => (
   <h3 className="mb-4 flex items-baseline gap-3 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#111827]">
-    <span className="font-editorial text-base font-medium normal-case tracking-normal text-[#B42318]">{letter}.{n}</span>
+    <span className="font-editorial text-base font-medium normal-case tracking-normal text-[#B42318]">{num}.{n}</span>
     {children}
   </h3>
 );
@@ -53,7 +53,7 @@ const Services = () => {
         <nav aria-label="Service areas" className="mt-10 flex flex-wrap gap-3">
           {services.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="rounded-full border border-[#111827]/20 px-4 py-2 font-manrope text-sm font-semibold hover:border-[#111827]">
-              {s.letter} · {s.name}
+              {s.number} · {s.name}
             </a>
           ))}
         </nav>
@@ -63,13 +63,13 @@ const Services = () => {
         <Section key={s.id} id={s.id} page={PAGE} className={`border-t border-[#E5E7EB] ${i % 2 === 0 ? "bg-white" : ""}`}>
           <Container className="grid gap-10 py-20 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <span className="mb-4 block font-editorial text-5xl text-[#B42318]" aria-hidden="true">{s.letter}</span>
+              <span className="mb-4 block font-editorial text-5xl text-[#B42318]" aria-hidden="true">{s.number}</span>
               <Heading className="mb-4 text-3xl leading-tight">{s.name}</Heading>
               <p className="font-manrope leading-relaxed text-[#374151]">{s.intro}</p>
             </div>
             <div className="space-y-10 lg:col-span-8">
               <div>
-                <SubHeading letter={s.letter} n={1}>Problems it addresses</SubHeading>
+                <SubHeading num={s.number} n={1}>Problems it addresses</SubHeading>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {s.problems.map((p) => (
                     <li key={p} className={`rounded-md border border-[#E5E7EB] border-l-[3px] border-l-[#EA3E3A] p-4 font-manrope leading-relaxed text-[#111827] ${card(i)}`}>{p}</li>
@@ -78,7 +78,7 @@ const Services = () => {
               </div>
               <div className="grid gap-8 border-t border-[#E5E7EB] pt-10 sm:grid-cols-2">
                 <div>
-                  <SubHeading letter={s.letter} n={2}>Typical activities</SubHeading>
+                  <SubHeading num={s.number} n={2}>Typical activities</SubHeading>
                   <ul className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB] font-manrope text-[#374151]">
                     {s.activities.map((a) => (
                       <li key={a} className="flex items-start gap-3 py-2.5">
@@ -89,7 +89,7 @@ const Services = () => {
                   </ul>
                 </div>
                 <div className={`rounded-md border border-[#111827]/15 border-t-[3px] border-t-[#111827] p-6 ${card(i)}`}>
-                  <SubHeading letter={s.letter} n={3}>What you typically have at the end</SubHeading>
+                  <SubHeading num={s.number} n={3}>What you typically have at the end</SubHeading>
                   <ul className="space-y-3 font-manrope text-[#111827]">
                     {s.outcomes.map((o) => (
                       <li key={o} className="flex items-start gap-3">

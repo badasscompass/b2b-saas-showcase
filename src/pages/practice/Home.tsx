@@ -85,11 +85,15 @@ const Home = () => {
           <ol className="grid gap-px overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#E5E7EB] md:grid-cols-3">
             {services.map((s) => (
               <li key={s.id} className="flex flex-col bg-[#FAFAF7] p-8">
-                <span className="mb-6 font-editorial text-4xl text-[#B42318]" aria-hidden="true">{s.letter}</span>
+                <span className="mb-6 font-editorial text-4xl text-[#B42318]" aria-hidden="true">{s.number}</span>
                 <Heading as="h3" className="mb-3 text-2xl leading-snug">{s.name}</Heading>
                 <p className="mb-8 flex-1 font-manrope leading-relaxed text-[#374151]">{s.summary}</p>
-                <Link to={`/services#${s.id}`} className="inline-flex items-center gap-2 font-manrope font-semibold underline decoration-[#EA3E3A] decoration-2 underline-offset-4 hover:text-[#B42318]">
-                  More on {s.short} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Link to={`/services#${s.id}`} className="self-start font-manrope font-semibold underline decoration-[#EA3E3A] decoration-2 underline-offset-4 hover:text-[#B42318]">
+                  More on {s.short.split(" ").slice(0, -1).join(" ")}{" "}
+                  <span className="whitespace-nowrap">
+                    {s.short.split(" ").slice(-1)[0]}
+                    <ArrowRight className="ml-2 inline h-4 w-4 align-[-0.125em]" aria-hidden="true" />
+                  </span>
                 </Link>
               </li>
             ))}
