@@ -299,7 +299,7 @@ export const faqs = [
   },
   {
     q: "Remote or on site?",
-    a: "Mostly remote, with on-site workshops where they make a difference.",
+    a: "Remote, with on-site visits for meetings and workshops. For long-term engagements (6+ months), we can move to a hybrid set-up.",
   },
 ];
 
