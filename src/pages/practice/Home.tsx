@@ -36,7 +36,7 @@ const Home = () => {
   return (
     <PracticeLayout>
       {/* 1. Positioning */}
-      <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:items-center">
+      <Container className="grid gap-12 pb-16 pt-10 sm:py-24 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p className="mb-6 font-manrope text-sm font-semibold text-[#4B5563]">
             {site.offering}
@@ -49,9 +49,6 @@ const Home = () => {
           </p>
           <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#111827]">
             {site.heroLead}
-          </p>
-          <p className="mt-4 max-w-xl font-manrope text-lg leading-relaxed text-[#374151]">
-            {site.heroText}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <PrimaryCta location="home_hero" />

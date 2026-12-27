@@ -15,8 +15,6 @@ export const site = {
     "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output? Which part of it is solutioning ‘fiction’, and which is value customers can recognise?",
   heroLead:
     "Here to sort your product challenges through a human-centric lens and three elementary principles that still hold: emerge, engage, evolve.",
-  heroText:
-    "I work across business strategy, product development, organisational structures and technology to help you get unstuck and bring your vision to market in a short time.",
   // Used as the description in search results and social sharing.
   positioning:
     "Turning your complex challenges into clearly defined products and actionable strategic direction.",
@@ -179,7 +177,7 @@ export const audience = {
 
 export const approach = {
   heading: "Most product problems aren't only product problems.",
-  text: "They sit between strategy, organisation and technology. Three principles guide how I work through them, keeping the people affected at the centre.",
+  text: "I work across business strategy, product development, organisational structures and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it, keeping the people affected at the centre.",
   // Home page tabs. TO CONFIRM: descriptions are drafts.
   principles: [
     { title: "Emerge", text: "Start with people and the problem. I look past symptoms and ready-made solutions to what is really needed, so that a clear product direction can emerge." },
