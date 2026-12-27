@@ -167,7 +167,7 @@ export const engagementFormats = [
 export const audience = {
   organisations: [
     "Established companies developing new digital products or transforming existing services",
-    "Innovation programmes – digital hubs and accelerators needing product advisors",
+    "Digital hubs and accelerators needing product advisors",
     "Technology startups and scale-ups that need senior product expertise",
     "Research and innovation organisations",
     "Public-interest and mission-driven organisations",
