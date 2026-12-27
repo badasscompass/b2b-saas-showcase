@@ -78,7 +78,7 @@ const Home = () => {
               panelClassName="sm:min-h-[8rem] pt-6"
               items={approach.principles.map((p) => ({
                 key: p.title.toLowerCase().replace(/[^a-z]+/g, "-"),
-                label: p.title,
+                label: p.title.toLowerCase(),
                 content: <p className="brand-edge-l pl-4 font-manrope text-lg leading-relaxed text-[#1A1A1A]">{p.text}</p>,
               }))}
             />
