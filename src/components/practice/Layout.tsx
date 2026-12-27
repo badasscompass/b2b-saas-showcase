@@ -12,11 +12,14 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 const trackCta = (label: string, location: string) =>
   analyticsService.trackEvent("cta_click", { category: "conversion", label, location });
 
-export const PrimaryCta = ({ location, className = "" }: { location: string; className?: string }) => (
+const FILLED = "bg-brand-action text-white hover:bg-brand-action-hover";
+const OUTLINED = "border border-brand-red text-brand-action hover:border-brand-action hover:bg-brand-action hover:text-white";
+
+export const PrimaryCta = ({ location, outlined = false, className = "" }: { location: string; outlined?: boolean; className?: string }) => (
   <Link
     to="/contact"
     onClick={() => trackCta(site.cta.primary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-manrope font-semibold transition-colors ${outlined ? OUTLINED : FILLED} ${focus} ${className}`}
   >
     {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
   </Link>
@@ -26,7 +29,7 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
   <Link
     to="/work"
     onClick={() => trackCta(site.cta.secondary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md border border-brand-red px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-manrope font-semibold transition-colors ${OUTLINED} ${focus} ${className}`}
   >
     {site.cta.secondary}
   </Link>
@@ -133,7 +136,7 @@ const Header = () => {
             <NavLink key={n.to} to={n.to} className={linkClass}>{n.label}</NavLink>
           ))}
           <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#525252] hover:text-[#1A1A1A] ${focus}`}>Substack</a>
-          <PrimaryCta location="header" className="px-4 py-2.5 text-sm" />
+          <PrimaryCta location="header" outlined className="px-4 py-2.5 text-sm" />
         </nav>
         <button
           className={`rounded p-2 text-[#1A1A1A] md:hidden ${focus}`}
@@ -152,7 +155,7 @@ const Header = () => {
               <NavLink key={n.to} to={n.to} className={linkClass} onClick={() => setOpen(false)}>{n.label}</NavLink>
             ))}
             <a href={site.writing} target="_blank" rel="noopener noreferrer" className="font-manrope text-[#525252]">Substack</a>
-            <PrimaryCta location="mobile_menu" />
+            <PrimaryCta location="mobile_menu" outlined />
           </Container>
         </nav>
       )}
