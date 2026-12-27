@@ -203,7 +203,7 @@ export const approach = {
   qualities: [
     { title: "Independent", text: "No software to sell and no agency capacity to fill. My recommendation is the one I'd make if it were my organisation." },
     { title: "Systems-minded", text: "I look at the product, the organisation around it and the technology underneath together, because that is where problems usually connect." },
-    { title: "Practical", text: "Strategy that remains a document can't be executed. Every engagement ends with something a team can act on: a roadmap, delivery framework or development plan." },
+    { title: "Hands-on", text: "Strategy that remains a document can't be executed. Every engagement ends with something a team can act on: a roadmap, delivery framework or development plan." },
   ],
 };
 
