@@ -43,7 +43,7 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
         content: (
           <ul className="grid gap-3 sm:grid-cols-2">
             {service.problems.map((p) => (
-              <li key={p} className={`rounded-md border border-[#E5E5E5] brand-edge-l p-4 pl-5 font-manrope leading-relaxed text-[#1A1A1A] ${tone}`}>{p}</li>
+              <li key={p} className={`rounded-md border border-l-[3px] border-[#E5E5E5] border-l-brand-red p-4 font-manrope leading-relaxed text-[#1A1A1A] ${tone}`}>{p}</li>
             ))}
           </ul>
         ),
