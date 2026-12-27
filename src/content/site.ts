@@ -54,7 +54,7 @@ export const services: Service[] = [
       "An initiative has executive backing, but no shared view of what the product actually is.",
       "Several stakeholders, partners or user groups pull the scope in different directions.",
       "A technically strong capability hasn't yet become a product people would use or buy.",
-      "A team is ready to build, but the riskiest assumptions haven't been tested.",
+      "A team is ready to build, but the riskiest assumptions haven't been addressed.",
     ],
     activities: [
       "Product vision and strategy",
