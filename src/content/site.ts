@@ -146,7 +146,7 @@ export const engagementFormats = [
   },
 ];
 
-export const pricingNote = "Engagements are scoped and quoted after an initial conversation."; // TO CONFIRM
+export const pricingNote = "Engagements typically range from €2,500 to €8,000, depending on scope and complexity. Each is quoted after an initial conversation.";
 
 export const audience = {
   organisations: [
@@ -287,7 +287,7 @@ export const about = {
 export const faqs = [
   {
     q: "How are engagements priced?",
-    a: "Each engagement is scoped and quoted after an initial conversation, as a fixed fee for defined work or a monthly fee for ongoing advisory.", // TO CONFIRM
+    a: "Engagements typically range from €2,500 to €8,000, depending on scope and complexity. After an initial conversation I send a quote: a fixed fee for defined work, or a monthly fee for ongoing advisory.",
   },
   {
     q: "We already have a product team or a delivery partner. Does this still help?",
