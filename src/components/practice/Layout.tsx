@@ -198,7 +198,7 @@ export const ContactInvitation = ({ page }: { page: string }) => (
     <Container className="grid gap-8 py-20 md:grid-cols-12 md:items-end">
       <div className="md:col-span-8">
         <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl text-balance">
-          Working on a complex product or organisational challenge?
+          Working on a complex product or service challenge?
         </h2>
         <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#404040]">
           Tell me a little about it. I reply personally, {site.responseTime}.
