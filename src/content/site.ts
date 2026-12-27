@@ -16,7 +16,7 @@ export const site = {
   heroLead:
     "Here to sort your product challenges through a human-centric lens, with elementary principles that still hold.",
   /* The logo tagline, set lightly along the sides of the hero diagram. */
-  tagline: ["Emerge", "Engage", "Evolve"],
+  tagline: ["emerge", "engage", "evolve"],
   // Used as the description in search results and social sharing.
   positioning:
     "Turning your complex challenges into clearly defined products and actionable strategic direction.",
