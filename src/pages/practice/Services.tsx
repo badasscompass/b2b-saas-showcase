@@ -5,6 +5,18 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useSEO } from "@/hooks/useSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
+import { Check } from "lucide-react";
+import type { ReactNode } from "react";
+
+/* Sections alternate white / off-white; cards take the opposite tone so they stand out. */
+const card = (i: number) => (i % 2 === 0 ? "bg-[#FAFAF7]" : "bg-white");
+
+const SubHeading = ({ letter, n, children }: { letter: string; n: number; children: ReactNode }) => (
+  <h3 className="mb-4 flex items-baseline gap-3 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#111827]">
+    <span className="font-editorial text-base font-medium normal-case tracking-normal text-[#B42318]">{letter}.{n}</span>
+    {children}
+  </h3>
+);
 
 const PAGE = "services";
 
@@ -55,26 +67,38 @@ const Services = () => {
               <Heading className="mb-4 text-3xl leading-tight">{s.name}</Heading>
               <p className="font-manrope leading-relaxed text-[#374151]">{s.intro}</p>
             </div>
-            <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
-              <div className="sm:col-span-2">
-                <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Problems it addresses</h3>
+            <div className="space-y-10 lg:col-span-8">
+              <div>
+                <SubHeading letter={s.letter} n={1}>Problems it addresses</SubHeading>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {s.problems.map((p) => (
-                    <li key={p} className="border-l-2 border-[#EA3E3A] pl-4 font-manrope leading-relaxed text-[#374151]">{p}</li>
+                    <li key={p} className={`rounded-md border border-[#E5E7EB] border-l-[3px] border-l-[#EA3E3A] p-4 font-manrope leading-relaxed text-[#111827] ${card(i)}`}>{p}</li>
                   ))}
                 </ul>
               </div>
-              <div>
-                <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Typical activities</h3>
-                <ul className="space-y-2 font-manrope text-[#374151]">
-                  {s.activities.map((a) => <li key={a}>{a}</li>)}
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">What you typically have at the end</h3>
-                <ul className="space-y-2 font-manrope text-[#374151]">
-                  {s.outcomes.map((o) => <li key={o}>{o}</li>)}
-                </ul>
+              <div className="grid gap-8 border-t border-[#E5E7EB] pt-10 sm:grid-cols-2">
+                <div>
+                  <SubHeading letter={s.letter} n={2}>Typical activities</SubHeading>
+                  <ul className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB] font-manrope text-[#374151]">
+                    {s.activities.map((a) => (
+                      <li key={a} className="flex items-start gap-3 py-2.5">
+                        <span className="mt-[0.55rem] h-1.5 w-1.5 flex-shrink-0 bg-[#111827]" aria-hidden="true" />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className={`rounded-md border border-[#111827]/15 border-t-[3px] border-t-[#111827] p-6 ${card(i)}`}>
+                  <SubHeading letter={s.letter} n={3}>What you typically have at the end</SubHeading>
+                  <ul className="space-y-3 font-manrope text-[#111827]">
+                    {s.outcomes.map((o) => (
+                      <li key={o} className="flex items-start gap-3">
+                        <Check className="mt-1 h-4 w-4 flex-shrink-0 text-[#B42318]" aria-hidden="true" />
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </Container>
