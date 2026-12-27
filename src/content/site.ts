@@ -109,7 +109,7 @@ export const services: Service[] = [
   {
     id: "advisory",
     number: "3",
-    name: "Strategic product advisory",
+    name: "Strategic Product Advisory",
     short: "advisory",
     summary: "Ongoing, independent senior perspective on complex product and organisational decisions.",
     intro:
@@ -324,6 +324,6 @@ export const faqs = [
 export const enquiryAreas = [
   { value: "inception-design", label: "Product Inception & Design" },
   { value: "development-enablement", label: "Product Development Enablement" },
-  { value: "advisory", label: "Strategic product advisory" },
+  { value: "advisory", label: "Strategic Product Advisory" },
   { value: "not-sure", label: "Not sure yet" },
 ];

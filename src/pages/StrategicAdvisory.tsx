@@ -76,7 +76,7 @@ const StrategicAdvisory = () => {
             {
               "@type": "Question",
               "name": "What is strategic product advisory?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Strategic product advisory helps founders and product leaders define their value proposition, market positioning, and go-to-market strategy — turning ambiguous product bets into a clear, defensible direction." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Strategic Product Advisory helps founders and product leaders define their value proposition, market positioning, and go-to-market strategy — turning ambiguous product bets into a clear, defensible direction." }
             },
             {
               "@type": "Question",

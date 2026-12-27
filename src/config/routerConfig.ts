@@ -38,7 +38,7 @@ export const routeConfig: RouteConfig[] = [
     path: '/services',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Services')),
     title: 'Services | Iva Rumora',
-    description: 'Product Inception & Design, Product Development Enablement, and Strategic product advisory.'
+    description: 'Product Inception & Design, Product Development Enablement, and Strategic Product Advisory.'
   },
   {
     path: '/work',
