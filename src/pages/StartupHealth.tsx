@@ -570,6 +570,7 @@ const KPICalculator = () => {
 
 export default function StartupHealth() {
   const [activeMetric, setActiveMetric] = useState<string | null>("nrr");
+  const selected = healthMetrics.find((m) => m.id === activeMetric);
 
   useSEO({
     title: "Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics — LMN3",
@@ -693,6 +694,19 @@ export default function StartupHealth() {
               {/* Body graphic: pointing at a part previews it, clicking or tapping selects it */}
               <div className="mx-auto w-full max-w-[30rem] lg:sticky lg:top-24 lg:col-span-2">
                 <HealthBody metrics={healthMetrics} active={activeMetric} onPreview={setActiveMetric} onSelect={handleMetricClick} />
+                {/* Where the list sits below the figure, show the selected explanation right here.
+                    It repeats the open card, so screen readers skip it. */}
+                <div aria-hidden="true" className="mt-6 rounded-md border border-[#E5E7EB] bg-white p-5 pl-6 font-manrope brand-edge-l lg:hidden">
+                  {selected ? (
+                    <>
+                      <p className="font-bold text-[#111827]">{selected.kpi} <span className="font-semibold text-[#B4470E]">= {selected.analogy}</span></p>
+                      <p className="mt-2 leading-relaxed text-[#374151]">{selected.description}</p>
+                      <p className="mt-2 text-sm italic leading-relaxed text-[#4B5563]">{selected.insight}</p>
+                    </>
+                  ) : (
+                    <p className="text-[#4B5563]">Tap a body part to see what it tells you.</p>
+                  )}
+                </div>
               </div>
 
               {/* Metric cards */}
