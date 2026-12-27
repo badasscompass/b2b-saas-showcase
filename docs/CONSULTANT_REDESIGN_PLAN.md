@@ -54,7 +54,8 @@ Branch: `claude/ecstatic-wright-qyx1it` · Draft PR: badasscompass/b2b-saas-show
 **Retired, with permanent redirects:**
 - `/product-development`, `/strategic-advisory` and `/product-marketing-gtm` → `/services`
 - `/about-us` → `/about`
-- `/startup-health`, `/v2` and `/classic` → `/`
+- `/startup-health` → `/about/startup-health` (page kept, under About)
+- `/v2` and `/classic` → `/`
 
 These redirects are set up in `vercel.json` once the new pages go live.
 

@@ -53,6 +53,12 @@ export const routeConfig: RouteConfig[] = [
     description: 'Product partner offering product management services and consulting across strategy, product, organisation and technology.'
   },
   {
+    path: '/about/startup-health',
+    component: createLazyComponentWithErrorHandler(() => import('../pages/StartupHealth')),
+    title: 'Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics',
+    description: 'An interactive check of seven SaaS metrics, with a calculator for your own numbers.'
+  },
+  {
     path: '/contact',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/ContactPage')),
     title: 'Discuss a project | Iva Rumora',
@@ -72,7 +78,7 @@ export const legacyRedirects: Record<string, string> = {
   '/strategic-advisory': '/services#advisory',
   '/product-marketing-gtm': '/services',
   '/about-us': '/about',
-  '/startup-health': '/',
+  '/startup-health': '/about/startup-health',
   '/v2': '/',
   '/classic': '/',
 };

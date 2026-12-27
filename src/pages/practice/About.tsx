@@ -1,4 +1,7 @@
-import { site, about, approach } from "@/content/site";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { analyticsService } from "@/services/analyticsService";
+import { site, about, approach, healthCheck } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
@@ -98,6 +101,25 @@ const About = () => {
               {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E7EB] pl-4">{c}</li>)}
             </ul>
             <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="startup-health" page={PAGE} className="border-t border-[#E5E7EB] bg-white">
+        <Container className="grid gap-8 py-16 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <SectionLabel>{healthCheck.label}</SectionLabel>
+            <Heading className="text-3xl leading-tight">{healthCheck.heading}</Heading>
+            <p className="mt-4 max-w-2xl font-manrope text-lg leading-relaxed text-[#374151]">{healthCheck.text}</p>
+          </div>
+          <div className="md:col-span-4 md:text-right">
+            <Link
+              to={healthCheck.to}
+              onClick={() => analyticsService.trackEvent("select_content", { content_type: "lead_magnet_teaser", content_id: "startup_health", location: "about_teaser" })}
+              className="inline-flex items-center gap-2 rounded-md border border-[#111827]/20 px-6 py-3.5 font-manrope font-semibold text-[#111827] transition-colors hover:border-[#111827] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+            >
+              {healthCheck.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </Container>
       </Section>

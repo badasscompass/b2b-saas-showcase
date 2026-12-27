@@ -22,7 +22,7 @@
     },
     {
       "source": "/startup-health",
-      "destination": "/",
+      "destination": "/about/startup-health",
       "permanent": true
     },
     {
@@ -47,6 +47,10 @@
     },
     {
       "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about/startup-health",
       "destination": "/index.html"
     },
     {

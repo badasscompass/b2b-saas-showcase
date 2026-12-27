@@ -147,7 +147,7 @@ These are pushed via `trackConversion()` with `conversion_type: "micro"`:
 
 | `conversion_name` | When fired |
 |---|---|
-| `startup_health_guide_view` | User lands on /startup-health |
+| `startup_health_guide_view` | User lands on /about/startup-health |
 | `startup_health_calculator_complete` | User completes all 6 KPI fields |
 
 They flow through the same `conversion` Custom Event trigger above. Use `conversion_type` = `micro` to filter in GA4 explorations.

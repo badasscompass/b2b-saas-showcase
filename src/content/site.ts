@@ -331,6 +331,15 @@ export const about = {
   ],
 };
 
+/* Links the About page to the startup health check. Text comes from the previous homepage. */
+export const healthCheck = {
+  to: "/about/startup-health",
+  label: "Free Diagnostic",
+  heading: "Is your startup an athlete — or running on vanity metrics?",
+  text: "You know your MRR. But do you know your NRR, CAC, and LTV and how they impact your growth? Check your vital signs with an interactive fitness readout.",
+  cta: "Take the Test",
+};
+
 export const faqs = [
   {
     q: "How are engagements priced?",

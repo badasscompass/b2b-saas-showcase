@@ -1,8 +1,8 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Navigation } from "@/components/Navigation";
-import { PageFooter } from "@/components/PageFooter";
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { PracticeLayout, Container, Heading, SectionLabel } from "@/components/practice/Layout";
+import { site } from "@/content/site";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useSEO } from "@/hooks/useSEO";
@@ -197,7 +197,7 @@ const HumanBodyVisual = ({
               x={labelLeft ? cx - 34 : cx + 34}
               y={cy + 4}
               textAnchor={labelLeft ? "end" : "start"}
-              fill={isActive ? metric.color : "#9ca3af"}
+              fill={isActive ? "#111827" : "#4B5563"}
               fontSize="11"
               fontFamily="Manrope"
               fontWeight={isActive ? "700" : "500"}
@@ -246,7 +246,7 @@ const MetricCard = ({ metric, isActive, onClick }: { metric: HealthMetric; isAct
           <span className="text-xs font-medium text-muted-foreground">=</span>
           <span
             className="text-sm font-semibold transition-colors duration-300"
-            style={{ color: isActive ? metric.color : "hsl(var(--muted-foreground))" }}
+            style={{ color: isActive ? "#B4470E" : "#4B5563" }}
           >
             {metric.analogy}
           </span>
@@ -488,16 +488,14 @@ const KPICalculator = () => {
   const hasOutput = ltv != null || payback != null;
 
   return (
-    <section className="section-padding container-padding">
+    <section className="border-t border-[#E5E7EB] bg-white section-padding container-padding">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-primary/10 text-primary mb-4 font-manrope">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#E5E7EB] text-[#B4470E] mb-4 font-manrope">
             <Calculator className="w-3.5 h-3.5" />
             Fitness Readout
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground font-manrope mb-3 tracking-tight">
-            Check Your <span className="gradient-text">Vital Signs</span>
-          </h2>
+          <Heading className="mb-3 text-3xl sm:text-4xl">Check Your Vital Signs</Heading>
           <p className="text-muted-foreground font-manrope text-sm max-w-xl mx-auto leading-relaxed">
             Enter your numbers once — see resilience (LTV), recovery speed, and fitness level.
           </p>
@@ -524,7 +522,7 @@ const KPICalculator = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <div className="flex items-center gap-1.5 mb-1.5">
-                  <Label className="text-xs font-semibold text-muted-foreground font-manrope block">Monthly ARPU ($)</Label>
+                  <Label htmlFor="health-arpu" className="text-xs font-semibold text-muted-foreground font-manrope block">Monthly ARPU ($)</Label>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <span className="inline-flex cursor-help text-muted-foreground hover:text-foreground focus:outline-none" aria-label="What is ARPU?">
@@ -537,19 +535,19 @@ const KPICalculator = () => {
                     </TooltipContent>
                   </Tooltip>
                 </div>
-                <Input type="number" placeholder="5000" value={inputs.arpu} onChange={handleChange("arpu")} className="font-manrope" />
+                <Input id="health-arpu" type="number" placeholder="5000" value={inputs.arpu} onChange={handleChange("arpu")} className="font-manrope" />
               </div>
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">Margin (%)</Label>
-                <Input type="number" placeholder="70" value={inputs.margin} onChange={handleChange("margin")} className="font-manrope" />
+                <Label htmlFor="health-margin" className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">Margin (%)</Label>
+                <Input id="health-margin" type="number" placeholder="70" value={inputs.margin} onChange={handleChange("margin")} className="font-manrope" />
               </div>
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">Monthly Churn (%)</Label>
-                <Input type="number" placeholder="2" value={inputs.churn} onChange={handleChange("churn")} className="font-manrope" />
+                <Label htmlFor="health-churn" className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">Monthly Churn (%)</Label>
+                <Input id="health-churn" type="number" placeholder="2" value={inputs.churn} onChange={handleChange("churn")} className="font-manrope" />
               </div>
               <div>
-                <Label className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">CAC ($)</Label>
-                <Input type="number" placeholder="800" value={inputs.cac} onChange={handleChange("cac")} className="font-manrope" />
+                <Label htmlFor="health-cac" className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">CAC ($)</Label>
+                <Input id="health-cac" type="number" placeholder="800" value={inputs.cac} onChange={handleChange("cac")} className="font-manrope" />
               </div>
             </div>
           </div>
@@ -693,11 +691,11 @@ export default function StartupHealth() {
     title: "Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics — LMN3",
     description: "MRR is weight. NRR is cardiovascular health. CAC is metabolic cost. LTV is lifespan. Discover whether your startup is an endurance athlete or headed for cardiac arrest.",
     keywords: ["startup health", "SaaS metrics", "unit economics", "MRR", "NRR", "CAC", "LTV", "churn", "startup KPIs", "product metrics", "LMN3"],
-    canonicalUrl: "https://lmn3.digital/startup-health",
+    canonicalUrl: "https://lmn3.digital/about/startup-health",
     openGraph: {
       type: "article",
       image: "https://lmn3.digital/lovable-uploads/lmn3_logo_white.jpg",
-      url: "https://lmn3.digital/startup-health",
+      url: "https://lmn3.digital/about/startup-health",
     },
     twitter: {
       card: "summary_large_image",
@@ -711,7 +709,8 @@ export default function StartupHealth() {
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lmn3.digital/" },
-            { "@type": "ListItem", "position": 2, "name": "Startup Health", "item": "https://lmn3.digital/startup-health" }
+            { "@type": "ListItem", "position": 2, "name": "About", "item": "https://lmn3.digital/about" },
+            { "@type": "ListItem", "position": 3, "name": "Startup Health", "item": "https://lmn3.digital/about/startup-health" }
           ]
         },
         {
@@ -788,28 +787,20 @@ export default function StartupHealth() {
   };
 
   return (
-    <>
-      <Navigation logoOnly />
-      <main className="min-h-screen pt-20 bg-background">
-        {/* Hero */}
-        <section className="section-padding container-padding relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#EA3E3A]/5 via-transparent to-[#FFF33B]/5 pointer-events-none" />
-          <div className="container mx-auto max-w-5xl text-center relative z-10">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-primary/10 text-primary mb-6 font-manrope">
-              Free Diagnostic Framework
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-6 font-manrope leading-tight tracking-tight">
-              Is Your Startup{" "}
-              <span className="gradient-text">Healthy?</span>
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-4 font-manrope leading-relaxed">
-              The real signal isn't one KPI — it's whether the organism recovers faster than it exhausts itself.
-            </p>
-            <p className="text-sm text-muted-foreground max-w-xl mx-auto font-manrope leading-relaxed">
-              Seven metrics. One body. Tap each organ to diagnose your startup.
-            </p>
-          </div>
-        </section>
+    <PracticeLayout>
+      <Container className="pb-12 pt-16 sm:pt-24">
+        <nav aria-label="Breadcrumb" className="mb-8 font-manrope text-sm text-[#4B5563]">
+          <Link to="/about" className="underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#111827]">About</Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">Startup health</span>
+        </nav>
+        <SectionLabel>Free Diagnostic Framework</SectionLabel>
+        <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">Is Your Startup Healthy?</Heading>
+        <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#374151]">
+          The real signal isn't one KPI — it's whether the organism recovers faster than it exhausts itself.
+        </p>
+        <p className="mt-3 font-manrope text-[#4B5563]">Seven metrics. One body. Tap each organ to diagnose your startup.</p>
+      </Container>
 
         {/* Interactive Body Section */}
         <section className="pb-16 md:pb-24 container-padding">
@@ -833,9 +824,7 @@ export default function StartupHealth() {
 
               {/* Metric cards */}
               <div className="space-y-3 lg:col-span-3">
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 font-manrope tracking-tight">
-                  The Diagnostic
-                </h2>
+                <Heading className="mb-6 text-3xl">The Diagnostic</Heading>
                 {healthMetrics.map((metric) => (
                   <MetricCard
                     key={metric.id}
@@ -850,11 +839,11 @@ export default function StartupHealth() {
         </section>
 
         {/* Synthesis / Key Insight (quote) */}
-        <section className="section-padding container-padding bg-foreground/[0.02]">
+        <section className="border-t border-[#E5E7EB] section-padding container-padding">
           <div className="container mx-auto max-w-3xl text-center">
-            <blockquote className="text-xl md:text-2xl font-bold text-foreground font-manrope leading-relaxed mb-8 tracking-tight">
+            <blockquote className="font-editorial text-2xl sm:text-3xl font-medium leading-snug mb-8 text-[#111827]">
               "A startup can look big (high MRR) and still be{" "}
-              <span className="gradient-text">metabolically unhealthy</span>."
+              metabolically unhealthy."
             </blockquote>
             <div className="grid sm:grid-cols-2 gap-4 mb-10">
               <div className="p-5 rounded-xl border border-destructive/20 bg-destructive/5 text-left">
@@ -873,59 +862,39 @@ export default function StartupHealth() {
         <KPICalculator />
 
         {/* CTA */}
-        <section className="section-padding container-padding">
-          <div className="container mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 font-manrope tracking-tight">
-              Ready to get back in shape?
-            </h2>
-            <p className="text-muted-foreground mb-8 font-manrope leading-relaxed max-w-xl mx-auto">
+        <section className="relative bg-[#111827] text-white">
+          <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
+          <Container className="py-20">
+            <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl">Ready to get back in shape?</h2>
+            <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#D1D5DB]">
               Helping founders and product teams build the habits and systems that keep the business fit — so you can grow without burning out your runway.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-[#EA3E3A] to-[#F4A42C] hover:from-[#d63531] hover:to-[#e09425] text-white font-manrope font-semibold group"
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={site.calendly}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => {
-                  analyticsService.trackEvent("calendly_click", {
-                    location: "startup_health_cta",
-                    label: "Book a Free Strategy Call",
-                    category: "conversion",
-                  });
-                  analyticsService.trackConversion("startup_health_book_strategy_call", {
-                    conversion_type: "primary",
-                    location: "startup_health_cta",
-                  });
-                  window.open("https://calendly.com/iva-lmn3/30min", "_blank");
+                  analyticsService.trackEvent("calendly_click", { location: "startup_health_cta", label: "Book a Free Strategy Call", category: "conversion" });
+                  analyticsService.trackConversion("startup_health_book_strategy_call", { conversion_type: "primary", location: "startup_health_cta" });
                 }}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3.5 font-manrope font-semibold text-[#111827] transition-colors hover:bg-[#F3F4F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Get a Free Fit-Check Call
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="font-manrope font-semibold"
+                Get a Free Fit-Check Call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <Link
+                to="/contact"
                 onClick={() => {
-                  analyticsService.trackEvent("contact_click", {
-                    location: "startup_health_cta",
-                    label: "Get in Touch",
-                    category: "conversion",
-                  });
-                  analyticsService.trackConversion("startup_health_get_in_touch", {
-                    conversion_type: "secondary",
-                    location: "startup_health_cta",
-                  });
-                  window.location.href = "/contact";
+                  analyticsService.trackEvent("contact_click", { location: "startup_health_cta", label: "Get in Touch", category: "conversion" });
+                  analyticsService.trackConversion("startup_health_get_in_touch", { conversion_type: "secondary", location: "startup_health_cta" });
                 }}
+                className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Send Your Fitness Notes
-              </Button>
+              </Link>
             </div>
-          </div>
+          </Container>
         </section>
-
-        <PageFooter tagline="Building products that scale." />
-      </main>
-    </>
+    </PracticeLayout>
   );
 }

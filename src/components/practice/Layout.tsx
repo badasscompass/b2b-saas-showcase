@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { site, nav, type CaseStudy, services } from "@/content/site";
+import { site, nav, healthCheck, type CaseStudy, services } from "@/content/site";
 import { analyticsService } from "@/services/analyticsService";
 
 /* Shared building blocks for the site (Home, Services, Experience, About, Contact). */
@@ -171,6 +171,7 @@ const Footer = () => (
         {nav.map((n) => (
           <li key={n.to}><Link className="hover:text-[#111827]" to={n.to}>{n.label}</Link></li>
         ))}
+        <li><Link className="hover:text-[#111827]" to={healthCheck.to}>Startup health check</Link></li>
         <li><Link className="hover:text-[#111827]" to="/contact">Contact</Link></li>
         <li><Link className="hover:text-[#111827]" to="/privacy">Privacy</Link></li>
       </ul>
