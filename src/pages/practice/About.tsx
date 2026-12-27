@@ -124,7 +124,7 @@ const About = () => {
         </Container>
       </Section>
 
-      <ContactInvitation page={PAGE} />
+      <ContactInvitation page={PAGE} note={about.collaborators} />
     </PracticeLayout>
   );
 };

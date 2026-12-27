@@ -313,6 +313,9 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const about = {
+  // Shown only in the closing section of the About page.
+  collaborators:
+    "Are you a contractor working in product, such as marketing or design? I'm always glad to hear from potential collaborators.",
   intro:
     "I'm Iva Rumora, an independent product partner. I bring 10 years of experience across diverse product-centred roles, from delivery to go-to-market (GTM).",
   // Shown as three tabs on the About page; labels are short summaries of each paragraph.
