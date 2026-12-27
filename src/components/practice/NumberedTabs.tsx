@@ -58,7 +58,7 @@ export const NumberedTabs = ({
               onKeyDown={(e) => onKey(e, i)}
               className={`relative -mb-px flex flex-col items-start gap-1 px-1 pb-3 pt-1 text-left font-manrope text-sm font-semibold transition-colors sm:flex-row sm:items-baseline sm:gap-2 sm:px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] ${on ? "text-[#111827]" : "text-[#4B5563] hover:text-[#111827]"}`}
             >
-              <span className={`font-editorial text-base font-medium ${on ? "text-[#B4470E]" : "text-[#6B7280]"}`}>{prefix ? `${prefix}.${i + 1}` : i + 1}</span>
+              <span className={`font-editorial text-base font-medium ${on ? "text-brand-action" : "text-[#6B7280]"}`}>{prefix ? `${prefix}.${i + 1}` : i + 1}</span>
               <span className="leading-snug">{t.label}</span>
               <span className={`absolute inset-x-0 bottom-0 h-[3px] ${on ? "brand-gradient-bg" : "bg-transparent"}`} aria-hidden="true" />
             </button>

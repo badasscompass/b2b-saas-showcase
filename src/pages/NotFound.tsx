@@ -27,7 +27,7 @@ const NotFound = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               asChild
-              className="bg-gradient-to-r from-[#EA3E3A] to-[#F4A42C] text-white font-manrope font-semibold hover:opacity-90 transition-opacity"
+              className="bg-brand-action hover:bg-brand-action-hover text-white font-manrope font-semibold"
             >
               <Link to="/">Go Home</Link>
             </Button>

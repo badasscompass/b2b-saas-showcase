@@ -16,7 +16,7 @@ export const PrimaryCta = ({ location, className = "" }: { location: string; cla
   <Link
     to="/contact"
     onClick={() => trackCta(site.cta.primary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md bg-[#111827] px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-[#B4470E] ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover ${focus} ${className}`}
   >
     {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
   </Link>
@@ -26,7 +26,7 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
   <Link
     to="/work"
     onClick={() => trackCta(site.cta.secondary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md border border-[#111827]/20 px-6 py-3.5 font-manrope font-semibold text-[#111827] transition-colors hover:border-[#111827] ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md border border-brand-red px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white ${focus} ${className}`}
   >
     {site.cta.secondary}
   </Link>
@@ -35,7 +35,7 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
 /** Small numbered label above a section heading, e.g. "01 — Services". */
 export const SectionLabel = ({ number, children }: { number?: string; children: ReactNode }) => (
   <p className="mb-4 flex items-center gap-3 font-manrope text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">
-    {number && <span className="text-[#B4470E]">{number}</span>}
+    {number && <span className="text-brand-action">{number}</span>}
     <span className="h-[2px] w-8 brand-gradient-bg" aria-hidden="true" />
     {children}
   </p>
@@ -92,7 +92,7 @@ export const CaseStudySummary = ({ study }: { study: CaseStudy }) => (
     <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">{study.domain}</p>
     <Heading as="h3" className="mb-4 text-2xl leading-snug">{study.title}</Heading>
     <p className="mb-6 flex-1 font-manrope leading-relaxed text-[#374151]">{study.outcome}</p>
-    <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#B4470E] ${focus}`}>
+    <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action ${focus}`}>
       Read the case <ArrowRight className="h-4 w-4" aria-hidden="true" />
     </Link>
   </article>
@@ -193,14 +193,14 @@ export const PracticeLayout = ({ children }: { children: ReactNode }) => (
 
 /** Closing invitation used at the end of most pages. */
 export const ContactInvitation = ({ page }: { page: string }) => (
-  <Section id="contact-invitation" page={page} className="relative bg-[#111827] text-white">
+  <Section id="contact-invitation" page={page} className="relative bg-gradient-to-r from-brand-red/10 to-brand-orange/15">
     <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
     <Container className="grid gap-8 py-20 md:grid-cols-12 md:items-end">
       <div className="md:col-span-8">
         <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl text-balance">
           Working on a complex product or organisational challenge?
         </h2>
-        <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#D1D5DB]">
+        <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#374151]">
           Tell me a little about it. I reply personally, {site.responseTime}.
         </p>
       </div>
@@ -208,7 +208,7 @@ export const ContactInvitation = ({ page }: { page: string }) => (
         <Link
           to="/contact"
           onClick={() => trackCta(site.cta.primary, `${page}_invitation`)}
-          className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 font-manrope font-semibold text-[#111827] transition-colors hover:bg-[#F3F4F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="inline-flex items-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
         >
           {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

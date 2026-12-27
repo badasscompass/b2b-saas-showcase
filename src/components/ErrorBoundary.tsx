@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="space-y-3">
               <Button
                 onClick={() => window.location.reload()}
-                className="w-full bg-[#EA3E3A] hover:bg-[#EA3E3A]/90 text-white"
+                className="w-full bg-brand-action hover:bg-brand-action-hover text-white"
               >
                 Refresh Page
               </Button>

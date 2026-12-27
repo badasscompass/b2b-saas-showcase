@@ -49,7 +49,7 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
             <g key={n.key}>
               <path d={`M${n.x} ${n.y} L${CENTRE.x} ${CENTRE.y}`} stroke="#111827" strokeOpacity="0.45" strokeWidth="1.25" strokeDasharray="3 5" />
               <path d={`M${n.x} ${n.y} L${CENTRE.x} ${CENTRE.y}`} stroke="url(#diagram-brand)" strokeWidth="3" strokeLinecap="round" className={EASE} style={{ opacity: lit(n.key) ? 1 : 0 }} />
-              <circle cx={n.x} cy={n.y} fill={lit(n.key) ? "#111827" : "#FAFAF7"} stroke="#111827" strokeWidth="1.5" className={EASE} style={{ r: active === n.key ? 12 : 9 }} r="9" />
+              <circle cx={n.x} cy={n.y} fill={lit(n.key) ? "#D02E2A" : "#FAFAF7"} stroke={lit(n.key) ? "#D02E2A" : "#111827"} strokeWidth="1.5" className={EASE} style={{ r: active === n.key ? 12 : 9 }} r="9" />
             </g>
           ))}
           <circle cx={CENTRE.x} cy={CENTRE.y} r="42" fill="#FAFAF7" />

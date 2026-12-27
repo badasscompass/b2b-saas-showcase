@@ -32,6 +32,15 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        // Brand palette. "action" is the readable red for buttons, links and small text:
+        // white on it, and it on white, both pass WCAG AA (brand red #EA3E3A does not at text sizes).
+        brand: {
+          red: "#EA3E3A",
+          orange: "#F4A42C",
+          yellow: "#FCC00C",
+          action: "#D02E2A",
+          "action-hover": "#B32521",
+        },
         primary: {
           DEFAULT: "#FF7A00",
           foreground: "#FFFFFF",

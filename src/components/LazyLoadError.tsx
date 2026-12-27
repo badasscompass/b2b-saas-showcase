@@ -25,7 +25,7 @@ export const LazyLoadError: React.FC<LazyLoadErrorProps> = ({ error, retry }) =>
         <div className="space-y-3">
           <button
             onClick={() => window.location.reload()}
-            className="w-full bg-[#EA3E3A] hover:bg-[#EA3E3A]/90 text-white px-4 py-2 rounded font-manrope transition-colors"
+            className="w-full bg-brand-action hover:bg-brand-action-hover text-white px-4 py-2 rounded font-manrope transition-colors"
           >
             Refresh Page
           </button>

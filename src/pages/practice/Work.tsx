@@ -32,7 +32,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
           </header>
           <div className="lg:col-span-7">
             <div className="brand-edge-l mb-5 pl-4">
-              <p className="mb-1 font-manrope text-xs font-bold uppercase tracking-[0.12em] text-[#B4470E]">Outcome</p>
+              <p className="mb-1 font-manrope text-xs font-bold uppercase tracking-[0.12em] text-brand-action">Outcome</p>
               <p className="font-manrope text-lg leading-relaxed text-[#111827]">{study.outcome}</p>
             </div>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -42,7 +42,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
                 onClick={onToggle}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="inline-flex flex-shrink-0 items-center gap-2 self-start rounded-md font-manrope text-sm font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#B4470E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] sm:self-auto"
+                className="inline-flex flex-shrink-0 items-center gap-2 self-start rounded-md font-manrope text-sm font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] sm:self-auto"
               >
                 {open ? "Hide details" : "Read the full case"}
                 <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -56,7 +56,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
             {details.map((d, i) => (
               <li key={d.key} className="rounded-md bg-[#FAFAF7] p-5">
                 <p className="mb-2 flex items-baseline gap-2 font-manrope text-sm font-bold text-[#111827]">
-                  <span className="font-editorial text-base font-medium text-[#B4470E]">{i + 1}</span>
+                  <span className="font-editorial text-base font-medium text-brand-action">{i + 1}</span>
                   {d.label}
                 </p>
                 <p className="font-manrope leading-relaxed text-[#374151]">{study[d.key]}</p>
@@ -113,7 +113,7 @@ const Work = () => {
   const toggleAll = () => setOpenIds(allOpen ? new Set() : new Set(shown.map((c) => c.id)));
 
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 font-manrope text-sm font-semibold transition-colors ${active ? "border-[#111827] bg-[#111827] text-white" : "border-[#111827]/20 hover:border-[#111827]"}`;
+    `rounded-full border px-4 py-2 font-manrope text-sm font-semibold transition-colors ${active ? "border-brand-action bg-brand-action text-white" : "border-[#D1D5DB] hover:border-brand-red hover:text-brand-action"}`;
 
   return (
     <PracticeLayout>

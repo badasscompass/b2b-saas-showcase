@@ -40,7 +40,7 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
           <ul className="grid gap-x-8 font-manrope text-[#374151] sm:grid-cols-2">
             {service.activities.map((a) => (
               <li key={a} className="flex items-start gap-3 border-b border-[#E5E7EB] py-3">
-                <span className="mt-[0.55rem] h-1.5 w-1.5 flex-shrink-0 bg-[#111827]" aria-hidden="true" />
+                <span className="mt-[0.55rem] h-1.5 w-1.5 flex-shrink-0 bg-brand-red" aria-hidden="true" />
                 {a}
               </li>
             ))}
@@ -55,7 +55,7 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
             <ul className="space-y-3 font-manrope text-[#111827]">
               {service.outcomes.map((o) => (
                 <li key={o} className="flex items-start gap-3">
-                  <Check className="mt-1 h-4 w-4 flex-shrink-0 text-[#B4470E]" aria-hidden="true" />
+                  <Check className="mt-1 h-4 w-4 flex-shrink-0 text-brand-action" aria-hidden="true" />
                   {o}
                 </li>
               ))}
@@ -99,7 +99,7 @@ const Services = () => {
         </p>
         <nav aria-label="Service areas" className="mt-10 flex flex-wrap gap-3">
           {services.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-[#111827]/20 px-4 py-2 font-manrope text-sm font-semibold hover:border-[#111827]">
+            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-[#D1D5DB] px-4 py-2 font-manrope text-sm font-semibold transition-colors hover:border-brand-red hover:text-brand-action">
               {s.number} · {s.name}
             </a>
           ))}
@@ -130,7 +130,7 @@ const Services = () => {
               <li key={f.name} className="border-t border-[#111827] pt-5">
                 <p className="mb-2 font-manrope text-sm text-[#4B5563]">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-manrope text-xl font-bold">{f.name}</h3>
-                <p className="mb-3 font-manrope text-sm font-semibold text-[#B4470E]">{f.detail}</p>
+                <p className="mb-3 font-manrope text-sm font-semibold text-brand-action">{f.detail}</p>
                 <p className="font-manrope leading-relaxed text-[#374151]">{f.text}</p>
               </li>
             ))}

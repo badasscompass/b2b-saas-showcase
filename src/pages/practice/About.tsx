@@ -98,7 +98,7 @@ const About = () => {
             <Link
               to={healthCheck.to}
               onClick={() => analyticsService.trackEvent("select_content", { content_type: "lead_magnet_teaser", content_id: "startup_health", location: "about_teaser" })}
-              className="inline-flex items-center gap-2 rounded-md border border-[#111827]/20 px-6 py-3.5 font-manrope font-semibold text-[#111827] transition-colors hover:border-[#111827] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+              className="inline-flex items-center gap-2 rounded-md border border-brand-red px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
             >
               {healthCheck.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

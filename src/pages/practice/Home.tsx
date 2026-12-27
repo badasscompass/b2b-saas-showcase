@@ -96,7 +96,7 @@ const Home = () => {
                 <span className="mb-6 self-start pr-1 font-editorial text-5xl brand-gradient-text" aria-hidden="true">{s.number}</span>
                 <Heading as="h3" className="mb-3 text-2xl leading-snug">{s.name}</Heading>
                 <p className="mb-8 flex-1 font-manrope leading-relaxed text-[#374151]">{s.summary}</p>
-                <Link to={`/services#${s.id}`} className="self-start font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#B4470E]">
+                <Link to={`/services#${s.id}`} className="self-start font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action">
                   More on {s.short.split(" ").slice(0, -1).join(" ")}{" "}
                   <span className="whitespace-nowrap">
                     {s.short.split(" ").slice(-1)[0]}

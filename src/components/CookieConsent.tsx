@@ -144,7 +144,7 @@ export const CookieConsent = () => {
             </Button>
             <Button
               onClick={handleAcceptAll}
-              className="bg-[#111827] hover:bg-[#B4470E] text-white font-manrope"
+              className="bg-brand-action hover:bg-brand-action-hover text-white font-manrope"
             >
               Accept All
             </Button>
