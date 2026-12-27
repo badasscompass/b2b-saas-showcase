@@ -90,7 +90,7 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
         ))}
       </div>
       {/* Fixed height, so the page doesn't move as the text changes. */}
-      <p aria-live="polite" className="mx-auto mt-6 min-h-[4.5rem] max-w-sm text-center font-manrope leading-relaxed text-[#404040]">
+      <p aria-live="polite" className="mx-auto mt-6 min-h-[4.5rem] max-w-sm text-center font-manrope text-sm leading-relaxed text-[#404040]">
         {active ? (
           <><span className="font-bold text-[#1A1A1A]">{diagram.points[active].name}.</span> {diagram.points[active].text}</>
         ) : diagram.intro}
