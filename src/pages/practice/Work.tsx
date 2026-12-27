@@ -56,7 +56,7 @@ const Work = () => {
               </header>
               <dl className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
                 {steps.map((k) => (
-                  <div key={k} className={k === "outcome" ? "border-l-2 border-[#EA3E3A] pl-4" : ""}>
+                  <div key={k} className={k === "outcome" ? "brand-edge-l pl-4" : ""}>
                     <dt className="mb-2 font-manrope text-sm font-bold capitalize text-[#111827]">{k}</dt>
                     <dd className="font-manrope leading-relaxed text-[#374151]">{c[k]}</dd>
                   </div>

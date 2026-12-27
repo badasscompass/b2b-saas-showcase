@@ -16,7 +16,7 @@ export const PrimaryCta = ({ location, className = "" }: { location: string; cla
   <Link
     to="/contact"
     onClick={() => trackCta(site.cta.primary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md bg-[#111827] px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-[#B42318] ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md bg-[#111827] px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-[#B4470E] ${focus} ${className}`}
   >
     {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
   </Link>
@@ -35,8 +35,8 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
 /** Small numbered label above a section heading, e.g. "01 — Services". */
 export const SectionLabel = ({ number, children }: { number?: string; children: ReactNode }) => (
   <p className="mb-4 flex items-center gap-3 font-manrope text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">
-    {number && <span className="text-[#B42318]">{number}</span>}
-    <span className="h-px w-8 bg-[#EA3E3A]" aria-hidden="true" />
+    {number && <span className="text-[#B4470E]">{number}</span>}
+    <span className="h-[2px] w-8 brand-gradient-bg" aria-hidden="true" />
     {children}
   </p>
 );
@@ -92,7 +92,7 @@ export const CaseStudySummary = ({ study }: { study: CaseStudy }) => (
     <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">{study.domain}</p>
     <Heading as="h3" className="mb-4 text-2xl leading-snug">{study.title}</Heading>
     <p className="mb-6 flex-1 font-manrope leading-relaxed text-[#374151]">{study.outcome}</p>
-    <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#111827] underline decoration-[#EA3E3A] decoration-2 underline-offset-4 hover:text-[#B42318] ${focus}`}>
+    <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#B4470E] ${focus}`}>
       Read the case <ArrowRight className="h-4 w-4" aria-hidden="true" />
     </Link>
   </article>
@@ -101,7 +101,7 @@ export const CaseStudySummary = ({ study }: { study: CaseStudy }) => (
 const Header = () => {
   const [open, setOpen] = useState(false);
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-manrope text-[0.95rem] transition-colors hover:text-[#111827] ${focus} ${isActive ? "text-[#111827] underline decoration-[#EA3E3A] decoration-2 underline-offset-8" : "text-[#4B5563]"}`;
+    `font-manrope text-[0.95rem] transition-colors hover:text-[#111827] ${focus} ${isActive ? "text-[#111827] underline decoration-[#F4A42C] decoration-2 underline-offset-8" : "text-[#4B5563]"}`;
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5E7EB] bg-[#FAFAF7]/95 backdrop-blur-sm">
       <Container className="flex h-[72px] items-center justify-between">
@@ -192,7 +192,8 @@ export const PracticeLayout = ({ children }: { children: ReactNode }) => (
 
 /** Closing invitation used at the end of most pages. */
 export const ContactInvitation = ({ page }: { page: string }) => (
-  <Section id="contact-invitation" page={page} className="border-t border-[#E5E7EB] bg-[#111827] text-white">
+  <Section id="contact-invitation" page={page} className="relative bg-[#111827] text-white">
+    <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
     <Container className="grid gap-8 py-20 md:grid-cols-12 md:items-end">
       <div className="md:col-span-8">
         <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl text-balance">

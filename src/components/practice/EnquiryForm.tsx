@@ -83,7 +83,7 @@ export const EnquiryForm = () => {
   if (status === "sent") {
     return (
       <div className="rounded-lg border border-[#E5E7EB] bg-white p-8" role="status">
-        <CheckCircle className="mb-4 h-8 w-8 text-[#B42318]" aria-hidden="true" />
+        <CheckCircle className="mb-4 h-8 w-8 text-[#B4470E]" aria-hidden="true" />
         <p className="mb-2 font-editorial text-2xl text-[#111827]">Thank you. Your message has reached me.</p>
         <p className="font-manrope text-[#374151]">I'll reply personally, {site.responseTime}.</p>
       </div>
@@ -151,7 +151,7 @@ export const EnquiryForm = () => {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#111827] px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-[#B42318] disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#111827] px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-[#B4470E] disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
         >
           {status === "sending" ? (<><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Sending…</>) : "Send enquiry"}
         </button>

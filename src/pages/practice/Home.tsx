@@ -85,10 +85,10 @@ const Home = () => {
           <ol className="grid gap-px overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#E5E7EB] md:grid-cols-3">
             {services.map((s) => (
               <li key={s.id} className="flex flex-col bg-[#FAFAF7] p-8">
-                <span className="mb-6 font-editorial text-4xl text-[#B42318]" aria-hidden="true">{s.number}</span>
+                <span className="mb-6 self-start pr-1 font-editorial text-5xl brand-gradient-text" aria-hidden="true">{s.number}</span>
                 <Heading as="h3" className="mb-3 text-2xl leading-snug">{s.name}</Heading>
                 <p className="mb-8 flex-1 font-manrope leading-relaxed text-[#374151]">{s.summary}</p>
-                <Link to={`/services#${s.id}`} className="self-start font-manrope font-semibold underline decoration-[#EA3E3A] decoration-2 underline-offset-4 hover:text-[#B42318]">
+                <Link to={`/services#${s.id}`} className="self-start font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#B4470E]">
                   More on {s.short.split(" ").slice(0, -1).join(" ")}{" "}
                   <span className="whitespace-nowrap">
                     {s.short.split(" ").slice(-1)[0]}
@@ -128,7 +128,7 @@ const Home = () => {
             <div>
               <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Organisations</h3>
               <ul className="space-y-3 font-manrope leading-relaxed text-[#374151]">
-                {audience.organisations.map((o) => <li key={o} className="border-l-2 border-[#EA3E3A] pl-4">{o}</li>)}
+                {audience.organisations.map((o) => <li key={o} className="brand-edge-l pl-4">{o}</li>)}
               </ul>
             </div>
             <div>

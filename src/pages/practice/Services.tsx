@@ -13,7 +13,7 @@ const card = (i: number) => (i % 2 === 0 ? "bg-[#FAFAF7]" : "bg-white");
 
 const SubHeading = ({ num, n, children }: { num: string; n: number; children: ReactNode }) => (
   <h3 className="mb-4 flex items-baseline gap-3 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#111827]">
-    <span className="font-editorial text-base font-medium normal-case tracking-normal text-[#B42318]">{num}.{n}</span>
+    <span className="font-editorial text-base font-medium normal-case tracking-normal text-[#B4470E]">{num}.{n}</span>
     {children}
   </h3>
 );
@@ -63,7 +63,7 @@ const Services = () => {
         <Section key={s.id} id={s.id} page={PAGE} className={`border-t border-[#E5E7EB] ${i % 2 === 0 ? "bg-white" : ""}`}>
           <Container className="grid gap-10 py-20 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <span className="mb-4 block font-editorial text-5xl text-[#B42318]" aria-hidden="true">{s.number}</span>
+              <span className="mb-4 inline-block pr-1 font-editorial text-6xl brand-gradient-text" aria-hidden="true">{s.number}</span>
               <Heading className="mb-4 text-3xl leading-tight">{s.name}</Heading>
               <p className="font-manrope leading-relaxed text-[#374151]">{s.intro}</p>
             </div>
@@ -72,7 +72,7 @@ const Services = () => {
                 <SubHeading num={s.number} n={1}>Problems it addresses</SubHeading>
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {s.problems.map((p) => (
-                    <li key={p} className={`rounded-md border border-[#E5E7EB] border-l-[3px] border-l-[#EA3E3A] p-4 font-manrope leading-relaxed text-[#111827] ${card(i)}`}>{p}</li>
+                    <li key={p} className={`rounded-md border border-[#E5E7EB] brand-edge-l p-4 pl-5 font-manrope leading-relaxed text-[#111827] ${card(i)}`}>{p}</li>
                   ))}
                 </ul>
               </div>
@@ -88,12 +88,12 @@ const Services = () => {
                     ))}
                   </ul>
                 </div>
-                <div className={`rounded-md border border-[#111827]/15 border-t-[3px] border-t-[#111827] p-6 ${card(i)}`}>
+                <div className={`rounded-md border border-[#111827]/15 brand-edge-t p-6 pt-7 ${card(i)}`}>
                   <SubHeading num={s.number} n={3}>What you typically have at the end</SubHeading>
                   <ul className="space-y-3 font-manrope text-[#111827]">
                     {s.outcomes.map((o) => (
                       <li key={o} className="flex items-start gap-3">
-                        <Check className="mt-1 h-4 w-4 flex-shrink-0 text-[#B42318]" aria-hidden="true" />
+                        <Check className="mt-1 h-4 w-4 flex-shrink-0 text-[#B4470E]" aria-hidden="true" />
                         {o}
                       </li>
                     ))}
@@ -114,7 +114,7 @@ const Services = () => {
               <li key={f.name} className="border-t border-[#111827] pt-5">
                 <p className="mb-2 font-manrope text-sm text-[#4B5563]">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-manrope text-xl font-bold">{f.name}</h3>
-                <p className="mb-3 font-manrope text-sm font-semibold text-[#B42318]">{f.detail}</p>
+                <p className="mb-3 font-manrope text-sm font-semibold text-[#B4470E]">{f.detail}</p>
                 <p className="font-manrope leading-relaxed text-[#374151]">{f.text}</p>
               </li>
             ))}

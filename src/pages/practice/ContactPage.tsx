@@ -14,7 +14,7 @@ const ContactPage = () => {
     openGraph: { type: "website", url: `${site.url}/contact` },
   });
 
-  const direct = "flex items-center gap-3 font-manrope text-[#111827] hover:text-[#B42318]";
+  const direct = "flex items-center gap-3 font-manrope text-[#111827] hover:text-[#B4470E]";
 
   return (
     <PracticeLayout>

@@ -84,3 +84,21 @@
     @apply px-4 md:px-6 lg:px-8;
   }
 }
+
+/* LMN3 brand colours, sampled from the logo: red #EA3E3A → orange #F4A42C → yellow #FCC00C.
+   Decorative use only (rules, edges, large aria-hidden numbers). Small accent text uses #B4470E (≥5:1 contrast). */
+@layer utilities {
+  .brand-gradient-bg { background-image: linear-gradient(90deg, #EA3E3A 0%, #F4A42C 55%, #FCC00C 100%); }
+  .brand-gradient-text {
+    background-image: linear-gradient(120deg, #EA3E3A 0%, #F4A42C 55%, #FCC00C 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .brand-edge-l {
+    background-image: linear-gradient(180deg, #EA3E3A 0%, #F4A42C 55%, #FCC00C 100%);
+    background-size: 3px 100%; background-position: left top; background-repeat: no-repeat;
+  }
+  .brand-edge-t {
+    background-image: linear-gradient(90deg, #EA3E3A 0%, #F4A42C 55%, #FCC00C 100%);
+    background-size: 100% 3px; background-position: left top; background-repeat: no-repeat;
+  }
+}

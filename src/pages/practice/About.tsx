@@ -41,7 +41,7 @@ const About = () => {
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <PrimaryCta location="about_intro" />
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="font-manrope font-semibold underline decoration-[#EA3E3A] decoration-2 underline-offset-4">LinkedIn profile</a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">LinkedIn profile</a>
           </div>
         </div>
         <div className="lg:col-span-5">
@@ -77,7 +77,7 @@ const About = () => {
           <div>
             <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#4B5563]">Areas of expertise</h2>
             <ul className="space-y-3 font-manrope text-lg text-[#111827]">
-              {about.expertise.map((e) => <li key={e} className="border-l-2 border-[#EA3E3A] pl-4">{e}</li>)}
+              {about.expertise.map((e) => <li key={e} className="brand-edge-l pl-4">{e}</li>)}
             </ul>
           </div>
           <div>
@@ -85,7 +85,7 @@ const About = () => {
             <ul className="space-y-3 font-manrope text-lg text-[#374151]">
               {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E7EB] pl-4">{c}</li>)}
             </ul>
-            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#EA3E3A] decoration-2 underline-offset-4">Read my writing on Substack</a>
+            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
           </div>
         </Container>
       </Section>
