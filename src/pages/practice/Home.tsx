@@ -116,7 +116,7 @@ const Home = () => {
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <SectionLabel number="03">Selected work</SectionLabel>
-              <Heading className="max-w-2xl text-3xl leading-tight sm:text-4xl">Recent work across different domains</Heading>
+              <Heading className="max-w-2xl text-3xl leading-tight sm:text-4xl">Recent projects across different domains</Heading>
             </div>
             <SecondaryCta location="home_experience" />
           </div>
