@@ -175,6 +175,20 @@ export const audience = {
   roles: ["Founders and CEOs", "Programme and Innovation Directors", "Chief Digital Officers", "Transformation Directors"],
 };
 
+export type DiagramKey = "strategy" | "organisation" | "technology" | "product";
+
+/* Homepage hero diagram: the text under it changes with the selected point. TO CONFIRM: descriptions are drafts. */
+export const diagram: { label: string; intro: string; points: Record<DiagramKey, { name: string; text: string }> } = {
+  label: "How product connects strategy, organisation and technology",
+  intro: "Product sits where strategy, organisation and technology connect. Select a point to explore.",
+  points: {
+    strategy: { name: "Strategy", text: "What you want to achieve, for whom, and why it matters now." },
+    organisation: { name: "Organisation", text: "How teams, roles and decisions support the work, or slow it down." },
+    technology: { name: "Technology", text: "What is feasible, and where AI adds something customers value." },
+    product: { name: "Product", text: "Where all three meet, and where customers recognise the value." },
+  },
+};
+
 export const approach = {
   heading: "Most product problems aren't only product problems.",
   text: "I work across business strategy, product development, organisational structures and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it, keeping the people affected at the centre.",

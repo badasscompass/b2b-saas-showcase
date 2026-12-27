@@ -56,7 +56,7 @@ const Home = () => {
           </div>
         </div>
         <div className="hidden lg:col-span-5 lg:block">
-          <SystemsDiagram className="mx-auto w-full max-w-sm" />
+          <SystemsDiagram className="ml-auto w-full max-w-[27.5rem]" />
         </div>
       </Container>
 
