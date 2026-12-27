@@ -201,7 +201,7 @@ export const approach = {
   ],
   // About page, "How I work".
   qualities: [
-    { title: "Independent", text: "No software to sell and no agency capacity to fill. My recommendation is the one I'd make if it were my organisation." },
+    { title: "Independent", text: "No course or software to sell, or agency capacity to fill. My commitment and recommendations are the ones I'd be making if it were my organisation." },
     { title: "Systems-minded", text: "I look at the product, the organisation around it and the technology underneath together, because that is where problems usually connect." },
     { title: "Hands-on", text: "Strategy that remains a document can't be executed. I work alongside the team, from requirements to prototypes, and leave them with something they can act on." },
   ],
