@@ -285,7 +285,7 @@ export const about = {
     },
     {
       label: "Working with me",
-      text: "I've worked independently through LMN3, my practice, since 2024, in short-term and mid-term contracts spanning from advisory to embedded positions. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+      text: "I've worked independently through LMN3, my practice, since 2024, in short-term and mid-term contracts spanning from advisory to embedded positions. I see the relationship as a professional partnership: working alongside your team as an independent counterpart, contributing expertise and perspective, and sharing responsibility for moving the work forward. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
     },
   ],
   expertise: [
