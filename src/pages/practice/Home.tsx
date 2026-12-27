@@ -47,7 +47,7 @@ const Home = () => {
           <p className="mt-6 max-w-xl font-manrope text-lg leading-relaxed text-[#404040]">
             {site.heroContext}
           </p>
-          <p className="mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
+          <p className="text-balance mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
             {site.heroLead}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">

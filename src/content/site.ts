@@ -14,7 +14,7 @@ export const site = {
   heroContext:
     "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output? Which part of it is solutioning ‘fiction’, and which is value customers can recognise?",
   heroLead:
-    "Here to sort your product challenges through a human-centric lens, with elementary principles that still hold.",
+    "Let's start by sorting your product challenges through a human-centric lens, with elementary principles that still hold.",
   /* The logo tagline, set lightly along the sides of the hero diagram. */
   tagline: ["emerge", "engage", "evolve"],
   // Used as the description in search results and social sharing.
