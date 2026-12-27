@@ -46,11 +46,15 @@ const About = () => {
               label="About my work"
               page={PAGE}
               event="about_tab_view"
-              panelClassName="lg:min-h-[11rem] pt-6"
+              panelClassName="lg:min-h-[11rem] pt-8"
               items={about.paragraphs.map((p, i) => ({
                 key: `part-${i + 1}`,
                 label: p.label,
-                content: <p className="font-manrope text-lg leading-relaxed text-[#404040]">{p.text}</p>,
+                content: (
+                  <div className="space-y-5 font-manrope text-lg leading-relaxed text-[#404040]">
+                    {p.text.map((t) => <p key={t}>{t}</p>)}
+                  </div>
+                ),
               }))}
             />
           </div>

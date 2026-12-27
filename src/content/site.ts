@@ -322,15 +322,25 @@ export const about = {
   paragraphs: [
     {
       label: "Where my work sits",
-      text: "My work sits at the intersection of business strategy, product development, organisational structures and technology. This is often where complex initiatives become ‘stuck’, struggling to move forward: product direction, organisational structures and decision-making need to develop together for progress to happen. What connects them can differ: from a clearly defined direction to frameworks tying decoupled elements together.",
+      text: [
+        "My work sits at the intersection of business strategy, product development, organisational structures and technology.",
+        "This is often where complex initiatives become ‘stuck’, struggling to move forward: product direction, organisational structures and decision-making need to develop together for progress to happen.",
+        "What connects them can differ: from a clearly defined direction to frameworks tying decoupled elements together.",
+      ],
     },
     {
       label: "How I approach it",
-      text: "I approach these situations analytically: understanding the system before proposing changes to it, testing assumptions with the people closest to the problem, and writing recommendations down so they can be examined and acted on.",
+      text: [
+        "I approach these situations analytically: understanding the system before proposing changes to it, testing assumptions with the people closest to the problem, and writing recommendations down so they can be examined and acted on.",
+      ],
     },
     {
       label: "Working with me",
-      text: "I've worked independently through LMN3, my practice, since 2024, in short-term and mid-term contracts spanning from advisory to embedded positions. I see the relationship as a professional partnership: working alongside your team as an independent counterpart, contributing expertise and perspective, and sharing responsibility for moving the work forward. When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+      text: [
+        "I've worked independently through LMN3, my practice, since 2024, in short-term and mid-term contracts spanning from advisory to embedded positions.",
+        "I see the relationship as a professional partnership: working alongside your team as an independent counterpart, contributing expertise and perspective, and sharing responsibility for moving the work forward.",
+        "When a project needs additional specialist skills, I bring in people I trust, but you always work directly with me.",
+      ],
     },
   ],
   expertise: [
