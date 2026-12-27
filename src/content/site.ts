@@ -211,7 +211,8 @@ export interface CaseStudy {
   id: string;
   title: string;
   domain: string;
-  year: number;
+  /** A year, or several for a repeat collaboration, e.g. "2024, 2025". */
+  year: number | string;
   duration?: string;
   services: ServiceId[];
   context: string;
@@ -302,7 +303,7 @@ export const caseStudies: CaseStudy[] = [
     id: "founder-advisory",
     title: "Advising a founder through an unstable beta",
     domain: "AI developer tools",
-    year: 2024,
+    year: "2024, 2025",
     duration: "3 months",
     services: ["advisory"],
     context: "A solo founder had an unstable beta and unclear direction, while the AI developer-tool market was changing quickly.",
