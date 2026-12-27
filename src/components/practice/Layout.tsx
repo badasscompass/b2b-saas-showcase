@@ -198,7 +198,7 @@ export const PracticeLayout = ({ children }: { children: ReactNode }) => (
 );
 
 /** Closing invitation used at the end of most pages. */
-export const ContactInvitation = ({ page, note }: { page: string; note?: string }) => (
+export const ContactInvitation = ({ page, inviteCollaborators = false }: { page: string; inviteCollaborators?: boolean }) => (
   <Section id="contact-invitation" page={page} className="relative bg-gradient-to-r from-brand-red/10 to-brand-orange/15">
     <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
     <Container className="grid gap-8 py-20 md:grid-cols-12 md:items-end">
@@ -209,7 +209,10 @@ export const ContactInvitation = ({ page, note }: { page: string; note?: string 
         <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#404040]">
           Tell me a little about it. I reply personally, {site.responseTime}.
         </p>
-        {note && <p className="mt-3 max-w-2xl font-manrope leading-relaxed text-[#404040]">{note}</p>}
+        {inviteCollaborators && <p className="mt-4 max-w-2xl font-manrope text-sm leading-relaxed text-[#404040]">
+          Are you a contractor in product, marketing, design or a related field? I'm always open to{" "}
+          <Link to="/contact" onClick={() => trackCta("Collaborate", `${page}_invitation`)} className={`font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 ${focus}`}>collaborating on projects</Link>.
+        </p>}
       </div>
       <div className="md:col-span-4 md:text-right">
         <Link
