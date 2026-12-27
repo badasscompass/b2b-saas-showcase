@@ -277,7 +277,7 @@ export const about = {
   paragraphs: [
     {
       label: "Where my work sits",
-      text: "My work sits where business strategy, product development, organisational structures and technology meet. That's usually where complex initiatives stall: not for lack of ideas or delivery capacity, but because the product, the organisation and the decisions around it aren't yet aligned.",
+      text: "My work sits at the intersection of business strategy, product development, organisational structures and technology. This is often where complex initiatives become ‘stuck’, struggling to move forward: product direction, organisational structures and decision-making need to develop in alignment for progress to happen. ‘Alignment’ can show up differently: from developed organisational consensus on direction to frameworks tying decoupled elements together.",
     },
     {
       label: "How I approach it",
