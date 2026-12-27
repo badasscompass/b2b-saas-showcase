@@ -220,7 +220,7 @@ export const caseStudies: CaseStudy[] = [
     services: ["operating-models", "strategy"],
     context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
-    approach: "Developed the service around a framework for community activation within the organisation's education and research pillars, and defined its key services, messaging and the practical digital tools needed for an early kick-off.",
+    approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
     outcome: "A four-year operational and strategic trajectory, with key services, messaging and digital tools ready for the launch phase.",
     featured: true,
   },
