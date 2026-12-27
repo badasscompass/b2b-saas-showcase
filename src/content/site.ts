@@ -276,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Defining what a content platform is, and who it is for",
     domain: "B2B content-management infrastructure",
     year: 2024,
-    duration: "12 weeks, about 45 hours",
+    duration: "2 months",
     services: ["inception-design"],
     context: "An agency's in-house team was building a backend-as-a-service product for content-management use cases.",
     challenge: "The team lacked a shared definition of the product, its users and its scope.",
