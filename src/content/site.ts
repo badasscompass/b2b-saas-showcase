@@ -215,7 +215,8 @@ export const caseStudies: CaseStudy[] = [
     id: "nren-think-do-tank",
     title: "Shaping a think-do tank for the digital transformation of education",
     domain: "National research and education network",
-    year: 2026, // TO CONFIRM
+    year: 2026,
+    duration: "3 months",
     services: ["operating-models", "strategy"],
     context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
