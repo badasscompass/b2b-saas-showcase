@@ -49,9 +49,9 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
       },
       {
         key: "outcomes",
-        label: "What you have at the end",
+        label: "Typical deliverables",
         content: (
-          <div className={`rounded-md border border-[#1A1A1A]/15 brand-edge-t p-6 pt-7 ${tone}`}>
+          <div className={`rounded-md border border-[#1A1A1A]/15 p-6 ${tone}`}>
             <ul className="space-y-3 font-manrope text-[#1A1A1A]">
               {service.outcomes.map((o) => (
                 <li key={o} className="flex items-start gap-3">
