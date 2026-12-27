@@ -36,25 +36,26 @@ const AppContent = () => {
     const route = routeConfig.find(r => r.path === location.pathname);
     analyticsService.trackPageView(location.pathname, route?.title);
 
-    // Handle smooth scroll for anchor links
+    // Scroll to an anchor. Pages load lazily, so on a direct visit (a shared /services#id link)
+    // the target may not exist yet: retry briefly until it renders.
     if (location.hash) {
-      const hash = location.hash.substring(1);
-      const element = document.getElementById(hash);
-      if (element) {
-        // Small delay to ensure DOM is ready
-        setTimeout(() => {
+      const hash = decodeURIComponent(location.hash.substring(1));
+      let tries = 0;
+      let timer: ReturnType<typeof setTimeout>;
+      const attempt = () => {
+        const element = document.getElementById(hash);
+        if (element) {
           const offset = 80; // Account for fixed navigation
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - offset;
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+          const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        } else if (tries++ < 20) {
+          timer = setTimeout(attempt, 100);
+        }
+      };
+      timer = setTimeout(attempt, 100);
+      return () => clearTimeout(timer);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location]);
 
   // Preload routes on app start
