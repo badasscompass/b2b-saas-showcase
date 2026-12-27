@@ -16,7 +16,7 @@ const Home = () => {
   useSEO({
     title: `${site.name} | ${site.title}`,
     description: site.positioning,
-    keywords: ["Iva Rumora", "product partner", "product management services", "product management consulting", "product strategy", "product operating model", "product governance", "LMN3"],
+    keywords: ["Iva Rumora", "product partner", "product management services", "product management consulting", "product strategy", "product operating model", "product development", "LMN3"],
     canonicalUrl: `${site.url}/`,
     openGraph: { type: "website", url: `${site.url}/` },
     structuredData: {

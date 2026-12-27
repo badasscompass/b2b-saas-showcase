@@ -27,7 +27,7 @@ export const nav = [
   { to: "/about", label: "About" },
 ];
 
-export type ServiceId = "strategy" | "operating-models" | "advisory";
+export type ServiceId = "strategy" | "development-enablement" | "advisory";
 
 export interface Service {
   id: ServiceId;
@@ -71,31 +71,35 @@ export const services: Service[] = [
     ],
   },
   {
-    id: "operating-models",
+    id: "development-enablement",
     number: "2",
-    name: "Product Operations and Governance",
-    short: "operations and governance",
-    summary: "The structures, roles and decision-making that let an organisation develop and manage products well.",
+    name: "Product Development Enablement",
+    short: "development enablement",
+    summary: "From defined product concepts and requirements to a clear, feasible development approach.",
     intro:
-      "Helping organisations establish the structures, processes and decision-making mechanisms required to develop and manage products effectively.",
+      "Helping organisations translate defined product concepts and requirements into actionable development approaches, ensuring clarity, feasibility and alignment between business needs and technical implementation.",
+    // TO CONFIRM: problems drafted to match the new service description
     problems: [
-      "Product decisions are made in too many places, or in none.",
-      "Roles between business, product, delivery and suppliers overlap or leave gaps.",
-      "Priorities change with whoever spoke last, and delivery stalls as a result.",
-      "An organisation is moving from projects to products and needs a way of working to match.",
+      "The product concept is agreed, but the requirements aren't detailed enough to build from.",
+      "Business and technical stakeholders read the same requirements differently.",
+      "Development scope and dependencies aren't clear enough to plan or commit to.",
+      "There is no shared definition of when a feature is complete and acceptable.",
     ],
     activities: [
-      "Product operating model design",
-      "Governance and decision-making frameworks",
-      "Roles and responsibilities",
-      "Product lifecycle definition",
-      "Cross-functional alignment",
-      "Delivery and prioritisation mechanisms",
+      "Functional decomposition and requirements elaboration",
+      "Solution and feature definition",
+      "Technical and business stakeholder alignment",
+      "Development scope and dependency assessment",
+      "Product feasibility and implementation assessment",
+      "Validation criteria and acceptance frameworks",
+      "Product development approach and recommendations",
     ],
     outcomes: [
-      "Clear ownership of product decisions, documented and agreed",
-      "Lightweight governance that fits the organisation's size and context",
-      "A working rhythm for prioritisation and delivery",
+      "Functional specifications",
+      "Solution outlines",
+      "Prioritised development scope",
+      "Acceptance frameworks",
+      "Implementation recommendations",
     ],
   },
   {
@@ -191,7 +195,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "National research and education network",
     year: 2026,
     duration: "3 months",
-    services: ["operating-models", "strategy"],
+    services: ["development-enablement", "strategy"],
     context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
     approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
@@ -230,7 +234,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "B2B travel technology",
     year: 2025,
     duration: "3 weeks",
-    services: ["operating-models"],
+    services: ["development-enablement"],
     context: "A remote development team was absorbed in legacy refactoring, with no agreed processes and asynchronous bottlenecks slowing every release.",
     challenge: "Restore a working delivery rhythm without pausing development.",
     approach: "Restructured the backlog, focused the first sprint on stabilising fixes, and in the second sprint resolved a contributor bottleneck that was causing conflicts. Agreed clearer working guidelines with the team.",
@@ -315,7 +319,7 @@ export const faqs = [
 
 export const enquiryAreas = [
   { value: "strategy", label: "Product inception and direction" },
-  { value: "operating-models", label: "Product Operations and Governance" },
+  { value: "development-enablement", label: "Product Development Enablement" },
   { value: "advisory", label: "Strategic product advisory" },
   { value: "not-sure", label: "Not sure yet" },
 ];
