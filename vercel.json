@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/product-development",
-      "destination": "/services#strategy",
+      "destination": "/services#inception-design",
       "permanent": true
     },
     {

@@ -38,7 +38,7 @@ export const routeConfig: RouteConfig[] = [
     path: '/services',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Services')),
     title: 'Services | Iva Rumora',
-    description: 'Product inception and direction, Product Development Enablement, and Strategic product advisory.'
+    description: 'Product Inception & Design, Product Development Enablement, and Strategic product advisory.'
   },
   {
     path: '/work',
@@ -68,7 +68,7 @@ export const routeConfig: RouteConfig[] = [
 
 /** Old URLs from the previous site. Vercel redirects them permanently (vercel.json); this map covers in-app navigation and local dev. */
 export const legacyRedirects: Record<string, string> = {
-  '/product-development': '/services#strategy',
+  '/product-development': '/services#inception-design',
   '/strategic-advisory': '/services#advisory',
   '/product-marketing-gtm': '/services',
   '/about-us': '/about',

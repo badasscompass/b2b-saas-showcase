@@ -27,7 +27,7 @@ export const nav = [
   { to: "/about", label: "About" },
 ];
 
-export type ServiceId = "strategy" | "development-enablement" | "advisory";
+export type ServiceId = "inception-design" | "development-enablement" | "advisory";
 
 export interface Service {
   id: ServiceId;
@@ -43,13 +43,13 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: "strategy",
+    id: "inception-design",
     number: "1",
-    name: "Product inception and direction",
-    short: "inception and direction",
-    summary: "From an opportunity, challenge or early concept to a clearly defined product and a plan to build it.",
+    name: "Product Inception & Design",
+    short: "inception and design",
+    summary: "From an opportunity, challenge or stakeholder need to a meaningful product or service concept and a direction for developing it.",
     intro:
-      "Helping organisations translate business opportunities, complex challenges and initial concepts into clearly defined product propositions and development strategies.",
+      "Helping organisations translate business opportunities, complex challenges and stakeholder needs into meaningful product and service concepts, clearly defined propositions and development directions.",
     problems: [
       "An initiative has executive backing, but no shared view of what the product actually is.",
       "Several stakeholders, partners or user groups pull the scope in different directions.",
@@ -57,17 +57,21 @@ export const services: Service[] = [
       "A team is ready to build, but the riskiest assumptions haven't been addressed.",
     ],
     activities: [
-      "Product vision and strategy",
-      "Problem and opportunity assessment",
-      "Stakeholder and user analysis",
-      "Product requirements and capability definition",
-      "Roadmap and prioritisation",
-      "Validation and implementation strategy",
+      "Product discovery and problem framing",
+      "Product and service conceptualisation",
+      "Stakeholder and user needs analysis",
+      "Service journeys and experience mapping",
+      "Product vision and value proposition",
+      "Functional and capability definition",
+      "Requirements and development roadmaps",
     ],
     outcomes: [
-      "A product definition that leadership, delivery teams and partners can agree on",
-      "A prioritised roadmap tied to the problems it addresses",
-      "A plan for validating what is still uncertain",
+      "Product concepts",
+      "Service blueprints",
+      "Journey maps",
+      "Requirements specifications",
+      "Capability maps",
+      "Development roadmaps",
     ],
   },
   {
@@ -195,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "National research and education network",
     year: 2026,
     duration: "3 months",
-    services: ["development-enablement", "strategy"],
+    services: ["development-enablement", "inception-design"],
     context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
     approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
@@ -208,7 +212,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "Aviation operations software",
     year: 2026,
     duration: "3 months",
-    services: ["strategy", "advisory"],
+    services: ["inception-design", "advisory"],
     context: "A B2B software company building a platform for airline irregular-operations (IROPS) management was extending its product for an airline pilot.",
     challenge: "Technical and domain assumptions hadn't been tested with airline stakeholders, and operations teams needed workflows that held up under real disruption.",
     approach: "Ran a pilot-readiness assessment with industry stakeholders, refined the core business logic, improved the operations-team user experience and prototyped an AI co-pilot to support agents during disruption events.",
@@ -221,7 +225,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "PropTech, residential community and facility management",
     year: 2025,
     duration: "5 months",
-    services: ["strategy", "advisory"],
+    services: ["inception-design", "advisory"],
     context: "A bootstrapped Central and Eastern European platform for multi-owner residential communities had unclear direction, onboarding friction and stalled momentum.",
     challenge: "The product served several roles (owners, residents, managers) without a clear core, and growth options were unclear.",
     approach: "Provided part-time product leadership: stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
@@ -246,7 +250,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "B2B content-management infrastructure",
     year: 2024,
     duration: "12 weeks, about 45 hours",
-    services: ["strategy"],
+    services: ["inception-design"],
     context: "An agency's in-house team was building a backend-as-a-service product for content-management use cases.",
     challenge: "The team lacked a shared definition of the product, its users and its scope.",
     approach: "Co-created the product vision, mission and value proposition, researched the competitive landscape and refined scope against the chosen positioning.",
@@ -318,7 +322,7 @@ export const faqs = [
 ];
 
 export const enquiryAreas = [
-  { value: "strategy", label: "Product inception and direction" },
+  { value: "inception-design", label: "Product Inception & Design" },
   { value: "development-enablement", label: "Product Development Enablement" },
   { value: "advisory", label: "Strategic product advisory" },
   { value: "not-sure", label: "Not sure yet" },

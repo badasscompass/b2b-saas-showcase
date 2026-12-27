@@ -70,9 +70,9 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
 const Services = () => {
   useScrollDepth(PAGE);
   useSEO({
-    title: `Services: Product Inception, Development Enablement, Advisory | ${site.name}`,
+    title: `Services: Product Inception & Design, Development Enablement, Advisory | ${site.name}`,
     description:
-      "Three service areas: Product inception and direction, Product Development Enablement, and Strategic product advisory. Problems addressed, typical activities and engagement formats.",
+      "Three service areas: Product Inception & Design, Product Development Enablement, and Strategic product advisory. Problems addressed, typical activities and engagement formats.",
     keywords: ["product management services", "product management consulting", "product development enablement", "product development", "product advisory", "Iva Rumora"],
     canonicalUrl: `${site.url}/services`,
     openGraph: { type: "website", url: `${site.url}/services` },

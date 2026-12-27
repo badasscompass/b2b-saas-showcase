@@ -11,7 +11,7 @@ Branch: `claude/ecstatic-wright-qyx1it` · Draft PR: badasscompass/b2b-saas-show
 - **Scope:** industry-agnostic, focused on complex, multi-stakeholder product and organisational challenges.
 - **Services:** three areas: (A) Product Strategy & Definition, (B) Product Operating Models & Governance, (C) Strategic Product Advisory.
   - **Title changed at your request (December 2026):** "Product Partner", offering "product management services and consulting". "Consultant" is no longer used as a title, and "strategic" is kept only in the advisory service name. The positioning statement on the site now reads "…complex challenges and ambitions into coherent digital products, clear requirements and actionable development strategies." (the brief's wording, quoted above, had "strategic ambitions").
-  - Renamed on the site at your request (December 2026): (1) Product inception and direction, (2) Product Development Enablement (replaced "Product Operations and Governance", with new scope), (3) Strategic product advisory. The site numbers them 1, 2, 3 instead of A, B, C, a nod to the three elements in LMN3.
+  - Renamed on the site at your request (December 2026): (1) Product Inception & Design (first renamed "Product inception and direction", then refined with new scope), (2) Product Development Enablement (replaced "Product Operations and Governance", with new scope), (3) Strategic product advisory. The site numbers them 1, 2, 3 instead of A, B, C, a nod to the three elements in LMN3.
 - **Pages:** Home, Services, Experience, About, Contact.
 - **Calls to action:** primary **Discuss a project**, secondary **Explore my work**.
 - **Look and tone:** editorial, minimalist, restrained colour; no buzzwords and no unsupported outcome promises.
@@ -45,7 +45,7 @@ Branch: `claude/ecstatic-wright-qyx1it` · Draft PR: badasscompass/b2b-saas-show
 | Page | URL | Content |
 |---|---|---|
 | **Home** | `/` | Title and positioning statement → short approach paragraph → three service cards → 2–3 featured case studies → "Who I work with" → contact invitation |
-| **Services** | `/services` (anchors `#strategy`, `#operating-models`, `#advisory`) | Per service: problems it addresses, typical activities (the brief's lists), typical outcomes (described, not promised). Then engagement formats: initial conversation → scoped engagement → ongoing advisory |
+| **Services** | `/services` (anchors `#inception-design`, `#development-enablement`, `#advisory`) | Per service: problems it addresses, typical activities (the brief's lists), typical outcomes (described, not promised). Then engagement formats: initial conversation → scoped engagement → ongoing advisory |
 | **Experience** | `/work` | 5–6 case studies, each with context, challenge, approach and outcome, tagged by service (A/B/C) and domain, anonymised where needed |
 | **About** | `/about` | Background, approach to complex problems, domain and cross-functional range, the independent model (LMN3 as the practice, specialists brought in when needed), speaking and writing |
 | **Contact** | `/contact` | Email, LinkedIn, Calendly link, form (name, email, organisation, area of interest, challenge), privacy note |
