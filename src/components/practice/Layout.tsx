@@ -15,11 +15,11 @@ const trackCta = (label: string, location: string) =>
 const FILLED = "bg-brand-action text-white hover:bg-brand-action-hover";
 const OUTLINED = "border border-brand-red text-brand-action hover:border-brand-action hover:bg-brand-action hover:text-white";
 
-export const PrimaryCta = ({ location, outlined = false, className = "" }: { location: string; outlined?: boolean; className?: string }) => (
+export const PrimaryCta = ({ location, outlined = false, compact = false, className = "" }: { location: string; outlined?: boolean; compact?: boolean; className?: string }) => (
   <Link
     to="/contact"
     onClick={() => trackCta(site.cta.primary, location)}
-    className={`inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-manrope font-semibold transition-colors ${outlined ? OUTLINED : FILLED} ${focus} ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-md ${compact ? "px-4 py-2 text-sm" : "px-6 py-3.5"} font-manrope font-semibold transition-colors ${outlined ? OUTLINED : FILLED} ${focus} ${className}`}
   >
     {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
   </Link>
@@ -115,6 +115,7 @@ const Header = () => {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E5E5E5] bg-[#FAFAF7]/95 backdrop-blur-sm">
       <Container className="flex h-[72px] items-center justify-between">
         <Link to="/" className={`flex items-center gap-3 ${focus}`} aria-label={`${site.name}, ${site.practice}: home`}>
+          {/* The file has 27px of empty space on each side; the negative margins line the mark up with the page. */}
           <img
             src="/lovable-uploads/logo-wordmark-448.webp"
             srcSet="/lovable-uploads/logo-wordmark-448.webp 448w, /lovable-uploads/logo-wordmark-896.webp 896w"
@@ -123,7 +124,7 @@ const Header = () => {
             width={116}
             height={44}
             decoding="async"
-            className="h-11 w-auto"
+            className="-ml-[27px] -mr-4 h-11 w-auto max-w-none"
           />
           <span className="h-8 w-px bg-[#E5E5E5]" aria-hidden="true" />
           <span className="leading-tight">
@@ -136,7 +137,7 @@ const Header = () => {
             <NavLink key={n.to} to={n.to} className={linkClass}>{n.label}</NavLink>
           ))}
           <a href={site.writing} target="_blank" rel="noopener noreferrer" className={`font-manrope text-[0.95rem] text-[#525252] hover:text-[#1A1A1A] ${focus}`}>Substack</a>
-          <PrimaryCta location="header" outlined className="px-4 py-2.5 text-sm" />
+          <PrimaryCta location="header" outlined compact />
         </nav>
         <button
           className={`rounded p-2 text-[#1A1A1A] md:hidden ${focus}`}
@@ -171,12 +172,12 @@ const Footer = () => (
         <p>{site.title}</p>
         <p className="mt-2">{site.practice} - {site.offering}</p>
       </div>
-      <ul className="space-y-2">
+      <ul className="[&_a]:inline-block [&_a]:py-1">
         <li><a className="hover:text-[#1A1A1A]" href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><a className="hover:text-[#1A1A1A]" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a className="hover:text-[#1A1A1A]" href={site.writing} target="_blank" rel="noopener noreferrer">Writing on Substack</a></li>
       </ul>
-      <ul className="space-y-2">
+      <ul className="[&_a]:inline-block [&_a]:py-1">
         {nav.map((n) => (
           <li key={n.to}><Link className="hover:text-[#1A1A1A]" to={n.to}>{n.label}</Link></li>
         ))}

@@ -359,10 +359,10 @@ export const about = {
 /* Links the About page to the startup health check. Adapted from the previous homepage. */
 export const healthCheck = {
   to: "/about/startup-health",
-  label: "Free Diagnostic",
+  label: "Free diagnostic",
   heading: "Is your startup an athlete — or running on vanity metrics?",
   text: "You know your monthly revenue. But do you know how well you keep customers, what each one costs to win, and what they're worth over time? Check your vital signs with an interactive fitness readout.",
-  cta: "Take the Test",
+  cta: "Take the test",
 };
 
 export const faqs = [

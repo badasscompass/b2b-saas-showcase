@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useSEO } from "@/hooks/useSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 import { analyticsService } from "@/services/analyticsService";
-import { ArrowRight, Heart, Clock, Activity, Calculator, Info, Flame, Scale, TrendingDown, Wind } from "lucide-react";
+import { ArrowRight, Heart, Clock, Activity, Info, Flame, Scale, TrendingDown, Wind } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface HealthMetric {
@@ -17,7 +17,6 @@ interface HealthMetric {
   kpi: string;
   analogy: string;
   icon: React.ReactNode;
-  color: string;
   description: string;
   insight: string;
   calculationMethod: string;
@@ -27,9 +26,8 @@ const healthMetrics: HealthMetric[] = [
   {
     id: "ltv",
     kpi: "LTV",
-    analogy: "Resilience Potential",
+    analogy: "Resilience potential",
     icon: <Activity className="w-6 h-6" />,
-    color: "#FFF33B",
     description: "Lifetime Value reflects endurance capacity. The longer customers stay and the more value they generate, the stronger and more resilient the system becomes.",
     insight: "Short LTV businesses lack endurance — they exhaust customer value faster than they can build sustained performance.",
     calculationMethod: "LTV = (Monthly ARPU × margin%) ÷ monthly churn%",
@@ -37,19 +35,17 @@ const healthMetrics: HealthMetric[] = [
   {
     id: "nrr",
     kpi: "NRR",
-    analogy: "Cardiovascular Health",
+    analogy: "Cardiovascular health",
     icon: <Heart className="w-6 h-6" />,
-    color: "#E8453F",
     description: "Net Revenue Retention is your cardiovascular resilience. If NRR is 115%, your existing organs are strengthening without external stimulus.",
     insight: "If it's 85%, you're constantly losing internal capacity and must compensate by acquiring more customers.",
     calculationMethod: "NRR = (Beginning revenue + expansions − contractions − churn) ÷ Beginning revenue × 100%",
   },
   {
     id: "margin",
-    kpi: "Gross Margin",
-    analogy: "Lung Capacity",
+    kpi: "Gross margin",
+    analogy: "Lung capacity",
     icon: <Wind className="w-6 h-6" />,
-    color: "#E87B50",
     description: "Margin reflects how effectively your lungs supply oxygen to your muscles during training — and how much strength (profit) remains after the effort (delivery costs). High margin means you can run a marathon; low margin means you're gasping for air.",
     insight: "You can have high MRR and still suffocate if margin is thin. Strong margins give you room to invest in growth.",
     calculationMethod: "Gross Margin (%) = (Revenue − service delivery costs) ÷ Revenue × 100%",
@@ -57,9 +53,8 @@ const healthMetrics: HealthMetric[] = [
   {
     id: "mrr",
     kpi: "MRR",
-    analogy: "Body Mass",
+    analogy: "Body mass",
     icon: <Scale className="w-6 h-6" />,
-    color: "#EA3E3A",
     description: "Monthly Recurring Revenue is like body mass. You can be heavy and unhealthy. You can be lean and powerful.",
     insight: "Big MRR doesn't tell you if the organism is viable — just that it's large.",
     calculationMethod: "MRR = Sum of all recurring revenue in the month",
@@ -67,9 +62,8 @@ const healthMetrics: HealthMetric[] = [
   {
     id: "cac",
     kpi: "CAC",
-    analogy: "Metabolic Cost",
+    analogy: "Metabolic cost",
     icon: <Flame className="w-6 h-6" />,
-    color: "#F4A42C",
     description: "Customer Acquisition Cost is metabolic cost. If it takes 3,000 calories to build 500 calories of muscle, your body collapses.",
     insight: "If LTV doesn't significantly exceed CAC, you're overtraining and under-recovering.",
     calculationMethod: "CAC = Total sales & marketing spend ÷ New customers acquired",
@@ -77,19 +71,17 @@ const healthMetrics: HealthMetric[] = [
   {
     id: "churn",
     kpi: "Churn",
-    analogy: "Muscle Loss",
+    analogy: "Muscle loss",
     icon: <TrendingDown className="w-6 h-6" />,
-    color: "#EA3E3A",
     description: "Churn is muscle loss. Every customer who leaves is strength you're not rebuilding — you shrink instead of grow.",
     insight: "High MRR + high churn = obesity. High NRR + controlled CAC = endurance athlete.",
     calculationMethod: "Churn = (Customers lost in period ÷ Customers at start) × 100%",
   },
   {
     id: "payback",
-    kpi: "Payback Period",
-    analogy: "Recovery Time",
+    kpi: "Payback period",
+    analogy: "Recovery time",
     icon: <Clock className="w-6 h-6" />,
-    color: "#F07A35",
     description: "If you sprint (acquire customers) but need 24 months to recover your energy, you better have serious reserves.",
     insight: "If recovery is 6–9 months, you can train repeatedly without cardiac arrest.",
     calculationMethod: "Payback (months) = CAC ÷ (Monthly ARPU × margin%)",
@@ -98,24 +90,17 @@ const healthMetrics: HealthMetric[] = [
 
 const MetricCard = ({ metric, isActive, onClick }: { metric: HealthMetric; isActive: boolean; onClick: () => void }) => (
   <button
+    type="button"
     onClick={onClick}
-    className={`w-full text-left p-4 md:p-5 rounded-xl border transition-all duration-300 group ${
-      isActive
-        ? "border-transparent bg-foreground/5 shadow-lg shadow-primary/10 scale-[1.02]"
-        : "border-border/50 hover:border-primary/30 hover:bg-foreground/[0.02]"
+    aria-expanded={isActive}
+    className={`w-full rounded-md border bg-white p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] md:p-5 ${
+      isActive ? "border-[#1A1A1A]" : "border-[#E5E5E5] hover:border-[#A3A3A3]"
     }`}
   >
     <div className="flex items-start gap-3">
-      <div
-        className="p-2 rounded-lg shrink-0 transition-colors duration-300"
-        style={{ backgroundColor: isActive ? `${metric.color}20` : undefined }}
-      >
-        <span style={{ color: isActive ? metric.color : "#A3A3A3" }} className="transition-colors duration-300">
-          {metric.icon}
-        </span>
-      </div>
+      <span className={`shrink-0 transition-colors ${isActive ? "text-brand-action" : "text-[#A3A3A3]"}`}>{metric.icon}</span>
       <div className="min-w-0">
-        <div className="flex items-baseline gap-2 mb-1">
+        <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-bold text-foreground font-manrope tracking-tight">{metric.kpi}</span>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -136,9 +121,9 @@ const MetricCard = ({ metric, isActive, onClick }: { metric: HealthMetric; isAct
           </span>
         </div>
         {isActive && (
-          <div className="animate-fade-up">
-            <p className="text-sm text-foreground leading-relaxed mb-2">{metric.description}</p>
-            <p className="text-xs text-muted-foreground italic leading-relaxed">{metric.insight}</p>
+          <div className="mt-2 animate-fade-up">
+            <p className="mb-2 leading-relaxed text-[#404040]">{metric.description}</p>
+            <p className="text-sm italic leading-relaxed text-[#525252]">{metric.insight}</p>
           </div>
         )}
       </div>
@@ -225,9 +210,9 @@ function getFitnessInterpretation(
 
   if (score >= 4) {
     return {
-      label: "Endurance Athlete",
+      label: "Endurance athlete",
       emoji: "🏃",
-      color: "#22c55e",
+      color: "#15803D",
       overall: "Your vitals support sustainable, product-led growth. Focus on execution and where to invest the upside.",
       details: [
         ...indicators,
@@ -238,9 +223,9 @@ function getFitnessInterpretation(
   }
   if (score >= 2) {
     return {
-      label: "Fit & Improving",
+      label: "Fit and improving",
       emoji: "💪",
-      color: "#F4A42C",
+      color: "#92400E",
       overall: "You're in good shape with clear levers. Improve one area from the readout before scaling spend.",
       details: [
         ...indicators,
@@ -251,9 +236,9 @@ function getFitnessInterpretation(
   }
   if (score >= 0) {
     return {
-      label: "Needs Attention",
+      label: "Needs attention",
       emoji: "🩺",
-      color: "#F07A35",
+      color: "#9A3412",
       overall: "Address the red or yellow vitals above before scaling. Fix one core lever first.",
       details: [
         ...indicators,
@@ -263,9 +248,9 @@ function getFitnessInterpretation(
     };
   }
   return {
-    label: "Critical Condition",
+    label: "Critical condition",
     emoji: "🚑",
-    color: "#EA3E3A",
+    color: "#D02E2A",
     overall: "Get economics to a sustainable level before growth. Use the readout to see which lever to fix first.",
     details: [
       ...indicators,
@@ -289,9 +274,9 @@ interface ReadoutConclusions {
 }
 
 const READOUT_CARD_CLASSES: Record<ReadoutStatus, { card: string; label: string }> = {
-  good: { card: "border-green-500/20 bg-green-500/5", label: "text-green-600" },
-  caution: { card: "border-amber-500/20 bg-amber-500/5", label: "text-amber-600" },
-  bad: { card: "border-destructive/20 bg-destructive/5", label: "text-destructive" },
+  good: { card: "border-green-500/20 bg-green-500/5", label: "text-green-700" },
+  caution: { card: "border-amber-500/20 bg-amber-500/5", label: "text-amber-800" },
+  bad: { card: "border-destructive/20 bg-destructive/5", label: "text-brand-action" },
 };
 
 function getReadoutConclusions(
@@ -372,22 +357,19 @@ const KPICalculator = () => {
   const hasOutput = ltv != null || payback != null;
 
   return (
-    <section className="border-t border-[#E5E5E5] bg-white section-padding container-padding">
-      <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#E5E5E5] text-brand-action mb-4 font-manrope">
-            <Calculator className="w-3.5 h-3.5" />
-            Fitness Readout
-          </div>
-          <Heading className="mb-3 text-3xl sm:text-4xl">Check Your Vital Signs</Heading>
-          <p className="text-muted-foreground font-manrope text-sm max-w-xl mx-auto leading-relaxed">
+    <section className="border-t border-[#E5E5E5] bg-white">
+      <Container className="py-20">
+        <div className="mb-10">
+          <SectionLabel>Fitness readout</SectionLabel>
+          <Heading className="mb-4 text-3xl leading-tight sm:text-4xl">Check your vital signs</Heading>
+          <p className="max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
             Enter your numbers once — see resilience (LTV), recovery speed, and fitness level.
           </p>
         </div>
 
         <div className="space-y-6">
           {/* Single input block */}
-          <div className="p-6 rounded-2xl border border-border/60 bg-background">
+          <div className="rounded-md border border-[#E5E5E5] bg-[#FAFAF7] p-6">
             <h3 className="text-lg font-bold text-foreground font-manrope mb-2 tracking-tight">
               Your vital inputs
             </h3>
@@ -426,7 +408,7 @@ const KPICalculator = () => {
                 <Input id="health-margin" type="number" placeholder="70" value={inputs.margin} onChange={handleChange("margin")} className="font-manrope" />
               </div>
               <div>
-                <Label htmlFor="health-churn" className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">Monthly Churn (%)</Label>
+                <Label htmlFor="health-churn" className="text-xs font-semibold text-muted-foreground font-manrope mb-1.5 block">Monthly churn (%)</Label>
                 <Input id="health-churn" type="number" placeholder="2" value={inputs.churn} onChange={handleChange("churn")} className="font-manrope" />
               </div>
               <div>
@@ -437,14 +419,14 @@ const KPICalculator = () => {
           </div>
 
           {/* Output block */}
-          <div className="p-6 md:p-8 rounded-2xl border border-border/60 bg-background">
+          <div className="rounded-md border border-[#E5E5E5] bg-[#FAFAF7] p-6">
             <h3 className="text-lg font-bold text-foreground font-manrope mb-2 tracking-tight">Your readout</h3>
             <div className="pt-6 pb-1 border-t border-border/50 mt-1">
             {hasOutput ? (
               <div className="space-y-6 animate-fade-up">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div
-                    className={`p-5 rounded-xl border flex flex-col ${conclusions ? READOUT_CARD_CLASSES[conclusions.resilience.status].card : "border-border/40 bg-foreground/[0.02]"}`}
+                    className={`p-5 rounded-md border flex flex-col ${conclusions ? READOUT_CARD_CLASSES[conclusions.resilience.status].card : "border-border/40 bg-foreground/[0.02]"}`}
                   >
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -469,7 +451,7 @@ const KPICalculator = () => {
                     )}
                   </div>
                   <div
-                    className={`p-5 rounded-xl border flex flex-col ${conclusions ? READOUT_CARD_CLASSES[conclusions.metabolic.status].card : "border-border/40 bg-foreground/[0.02]"}`}
+                    className={`p-5 rounded-md border flex flex-col ${conclusions ? READOUT_CARD_CLASSES[conclusions.metabolic.status].card : "border-border/40 bg-foreground/[0.02]"}`}
                   >
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -494,7 +476,7 @@ const KPICalculator = () => {
                     )}
                   </div>
                   <div
-                    className={`p-5 rounded-xl border flex flex-col ${conclusions ? READOUT_CARD_CLASSES[conclusions.recovery.status].card : "border-border/40 bg-foreground/[0.02]"}`}
+                    className={`p-5 rounded-md border flex flex-col ${conclusions ? READOUT_CARD_CLASSES[conclusions.recovery.status].card : "border-border/40 bg-foreground/[0.02]"}`}
                   >
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -535,7 +517,7 @@ const KPICalculator = () => {
                         {interpretation.details.slice(0, 3).map((d, i) => (
                           <span
                             key={i}
-                            className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium font-manrope bg-muted/60 text-foreground/90 border border-border/60"
+                            className="inline-flex items-center px-3 py-1.5 rounded-md text-xs font-medium font-manrope bg-muted/60 text-foreground/90 border border-border/60"
                           >
                             {d}
                           </span>
@@ -561,16 +543,35 @@ const KPICalculator = () => {
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 };
 
 /* ── Page ── */
 
+const SIDE_BY_SIDE = "(min-width: 1024px)"; // Tailwind lg
+
+const useSideBySide = () => {
+  const [matches, setMatches] = useState(() => window.matchMedia(SIDE_BY_SIDE).matches);
+  useEffect(() => {
+    const query = window.matchMedia(SIDE_BY_SIDE);
+    const update = () => setMatches(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return matches;
+};
+
 export default function StartupHealth() {
   const [activeMetric, setActiveMetric] = useState<string | null>("nrr");
-  const selected = healthMetrics.find((m) => m.id === activeMetric);
+  // On phones the list sits below the figure. Each keeps its own choice there, so an explanation
+  // opens next to whatever was tapped instead of showing twice.
+  const [figureMetric, setFigureMetric] = useState("nrr");
+  const [listMetric, setListMetric] = useState<string | null>(null);
+  const sideBySide = useSideBySide();
+  const openMetric = sideBySide ? activeMetric : listMetric;
+  const selected = healthMetrics.find((m) => m.id === figureMetric);
 
   useSEO({
     title: "Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics — LMN3",
@@ -675,12 +676,12 @@ export default function StartupHealth() {
     <PracticeLayout>
       <Container className="pb-12 pt-16 sm:pt-24">
         <nav aria-label="Breadcrumb" className="mb-8 font-manrope text-sm text-[#525252]">
-          <Link to="/about" className="underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#1A1A1A]">About</Link>
+          <Link to="/about" className="inline-block py-1 underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#1A1A1A]">About</Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">Startup health</span>
         </nav>
-        <SectionLabel>Free Diagnostic Framework</SectionLabel>
-        <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">Is Your Startup Healthy?</Heading>
+        <SectionLabel>Free diagnostic framework</SectionLabel>
+        <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">Is your startup healthy?</Heading>
         <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
           The real signal isn't one KPI — it's whether the organism recovers faster than it exhausts itself.
         </p>
@@ -688,15 +689,15 @@ export default function StartupHealth() {
       </Container>
 
         {/* Interactive Body Section */}
-        <section className="pb-16 md:pb-24 container-padding">
-          <div className="container mx-auto max-w-6xl">
+        <section>
+          <Container className="pb-20">
             <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
               {/* Body graphic: pointing at a part previews it, clicking or tapping selects it */}
               <div className="mx-auto w-full max-w-[30rem] lg:sticky lg:top-24 lg:col-span-2">
-                <HealthBody metrics={healthMetrics} active={activeMetric} onPreview={setActiveMetric} onSelect={handleMetricClick} />
-                {/* Where the list sits below the figure, show the selected explanation right here.
-                    It repeats the open card, so screen readers skip it. */}
-                <div aria-hidden="true" className="mt-6 rounded-md border border-[#E5E5E5] bg-white p-5 pl-6 font-manrope brand-edge-l lg:hidden">
+                <HealthBody metrics={healthMetrics} active={activeMetric} onPreview={(id) => { setActiveMetric(id); setFigureMetric(id); }} onSelect={(id) => { handleMetricClick(id); setFigureMetric(id); }} />
+                {/* Where the list sits below the figure, show the part picked in the figure right here.
+                    The figure is hidden from screen readers, which use the list, so this is too. */}
+                <div aria-hidden="true" className="mt-6 rounded-md border border-[#E5E5E5] bg-white p-5 font-manrope lg:hidden">
                   {selected ? (
                     <>
                       <p className="font-bold text-[#1A1A1A]">{selected.kpi} <span className="font-semibold text-brand-action">= {selected.analogy}</span></p>
@@ -711,38 +712,41 @@ export default function StartupHealth() {
 
               {/* Metric cards */}
               <div className="space-y-3 lg:col-span-3">
-                <Heading className="mb-6 text-3xl">The Diagnostic</Heading>
+                <Heading className="mb-6 text-3xl leading-tight sm:text-4xl">The diagnostic</Heading>
                 {healthMetrics.map((metric) => (
                   <MetricCard
                     key={metric.id}
                     metric={metric}
-                    isActive={activeMetric === metric.id}
-                    onClick={() => handleMetricClick(activeMetric === metric.id ? null : metric.id)}
+                    isActive={openMetric === metric.id}
+                    onClick={() => {
+                      const next = openMetric === metric.id ? null : metric.id;
+                      handleMetricClick(next);
+                      setListMetric(next);
+                    }}
                   />
                 ))}
               </div>
             </div>
-          </div>
+          </Container>
         </section>
 
         {/* Synthesis / Key Insight (quote) */}
-        <section className="border-t border-[#E5E5E5] section-padding container-padding">
-          <div className="container mx-auto max-w-3xl text-center">
-            <blockquote className="font-editorial text-2xl sm:text-3xl font-medium leading-snug mb-8 text-[#1A1A1A]">
-              "A startup can look big (high MRR) and still be{" "}
-              metabolically unhealthy."
+        <section className="border-t border-[#E5E5E5]">
+          <Container className="grid gap-8 py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <blockquote className="font-editorial text-2xl font-medium leading-snug text-[#1A1A1A] sm:text-3xl lg:col-span-5">
+              “A startup can look big (high MRR) and still be metabolically unhealthy.”
             </blockquote>
-            <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              <div className="p-5 rounded-xl border border-destructive/20 bg-destructive/5 text-left">
-                <p className="text-sm font-bold text-destructive mb-1.5 font-manrope tracking-tight">⚠ Warning Signal</p>
-                <p className="text-sm text-foreground font-manrope leading-relaxed">High MRR + Low NRR = Obesity</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div className="rounded-md border border-destructive/20 bg-destructive/5 p-5">
+                <p className="mb-1.5 font-manrope text-sm font-bold text-brand-action">⚠ Warning signal</p>
+                <p className="font-manrope leading-relaxed text-[#1A1A1A]">High MRR + low NRR = obesity</p>
               </div>
-              <div className="p-5 rounded-xl border border-green-500/20 bg-green-500/5 text-left">
-                <p className="text-sm font-bold text-green-600 mb-1.5 font-manrope tracking-tight">✓ Healthy Signal</p>
-                <p className="text-sm text-foreground font-manrope leading-relaxed">High NRR + Controlled CAC = Endurance Athlete</p>
+              <div className="rounded-md border border-green-500/20 bg-green-500/5 p-5">
+                <p className="mb-1.5 font-manrope text-sm font-bold text-green-700">✓ Healthy signal</p>
+                <p className="font-manrope leading-relaxed text-[#1A1A1A]">High NRR + controlled CAC = endurance athlete</p>
               </div>
             </div>
-          </div>
+          </Container>
         </section>
 
         {/* KPI Calculator */}
@@ -767,7 +771,7 @@ export default function StartupHealth() {
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
               >
-                Get a Free Fit-Check Call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Get a free fit-check call <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
                 to="/contact"
@@ -775,9 +779,9 @@ export default function StartupHealth() {
                   analyticsService.trackEvent("contact_click", { location: "startup_health_cta", label: "Get in Touch", category: "conversion" });
                   analyticsService.trackConversion("startup_health_get_in_touch", { conversion_type: "secondary", location: "startup_health_cta" });
                 }}
-                className="inline-flex items-center justify-center rounded-md border border-brand-red px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+                className="inline-flex items-center justify-center rounded-md border border-brand-red bg-white px-6 py-3.5 font-manrope font-semibold text-brand-action transition-colors hover:border-brand-action hover:bg-brand-action hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
               >
-                Send Your Fitness Notes
+                Send your fitness notes
               </Link>
             </div>
           </Container>

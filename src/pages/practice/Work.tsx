@@ -26,7 +26,8 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <header className="lg:col-span-5">
             <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
-              {study.domain} · {study.year}{study.duration && <> · <span className="whitespace-nowrap">{study.duration}</span></>}
+              {study.domain}
+              <span className="block">{study.year}{study.duration && ` · ${study.duration}`}</span>
             </p>
             <Heading as="h2" className="text-2xl leading-snug sm:text-[1.75rem]">{study.title}</Heading>
           </header>
@@ -42,7 +43,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
                 onClick={onToggle}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="inline-flex flex-shrink-0 items-center gap-2 self-start rounded-md font-manrope text-sm font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] sm:self-auto"
+                className="inline-flex flex-shrink-0 items-center gap-2 self-start rounded-md py-1 font-manrope text-sm font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] sm:self-auto"
               >
                 {open ? "Hide details" : "Read the full case"}
                 <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -135,7 +136,7 @@ const Work = () => {
           <button
             type="button"
             onClick={toggleAll}
-            className="self-start font-manrope text-sm font-semibold text-[#525252] underline underline-offset-4 hover:text-[#1A1A1A] lg:self-auto"
+            className="self-start py-1 font-manrope text-sm font-semibold text-[#525252] underline underline-offset-4 hover:text-[#1A1A1A] lg:self-auto"
           >
             {allOpen ? "Collapse all" : "Expand all"}
           </button>

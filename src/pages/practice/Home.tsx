@@ -79,7 +79,7 @@ const Home = () => {
               items={approach.principles.map((p) => ({
                 key: p.title.toLowerCase().replace(/[^a-z]+/g, "-"),
                 label: p.title.toLowerCase(),
-                content: <p className="brand-edge-l pl-4 font-manrope text-lg leading-relaxed text-[#1A1A1A]">{p.text}</p>,
+                content: <p className="border-l-2 border-[#E5E5E5] pl-4 font-manrope text-lg leading-relaxed text-[#1A1A1A]">{p.text}</p>,
               }))}
             />
           </div>
@@ -137,7 +137,7 @@ const Home = () => {
             <div>
               <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Organisations</h3>
               <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
-                {audience.organisations.map((o) => <li key={o} className="brand-edge-l pl-4">{o}</li>)}
+                {audience.organisations.map((o) => <li key={o} className="border-l-2 border-[#E5E5E5] pl-4">{o}</li>)}
               </ul>
             </div>
             <div>

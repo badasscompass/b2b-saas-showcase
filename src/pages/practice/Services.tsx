@@ -43,7 +43,7 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
         content: (
           <ul className="grid gap-3 sm:grid-cols-2">
             {service.problems.map((p) => (
-              <li key={p} className={`rounded-md border border-[#E5E5E5] brand-edge-l p-4 pl-5 font-manrope leading-relaxed text-[#1A1A1A] ${tone}`}>{p}</li>
+              <li key={p} className={`rounded-md border border-[#E5E5E5] p-4 font-manrope leading-relaxed text-[#1A1A1A] ${tone}`}>{p}</li>
             ))}
           </ul>
         ),
@@ -144,7 +144,7 @@ const Services = () => {
 
       <Section id="faq" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="max-w-3xl py-20">
-          <Heading className="mb-8 text-3xl">Common questions</Heading>
+          <Heading className="mb-8 text-3xl leading-tight sm:text-4xl">Common questions</Heading>
           <Accordion type="single" collapsible>
             {faqs.map((f, i) => (
               <AccordionItem key={f.q} value={`faq-${i}`}>

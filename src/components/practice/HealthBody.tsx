@@ -82,7 +82,7 @@ export const HealthBody = ({ metrics, active, onPreview, onSelect }: {
           {on && <circle cx={x} cy={y} r="8" fill="#EA3E3A" className="origin-center opacity-40 [transform-box:fill-box] motion-safe:animate-ping motion-reduce:hidden" />}
           <circle cx={x} cy={y} r="5" fill={on ? "#D02E2A" : "#FFFFFF"} stroke={on ? "#D02E2A" : "#1A1A1A"} strokeWidth="1.5" className={EASE} style={{ r: on ? 7 : 5 }} />
           <text x={right ? edge + 6 : edge - 6} y={y + 1} textAnchor={right ? "start" : "end"} fontFamily="Manrope, sans-serif" fill="#1A1A1A" className={EASE} style={{ opacity: !active || on ? 1 : 0.7 }}>
-            <tspan fontWeight="700" className="text-[18px] sm:text-[16px]">{kpi === "Payback Period" ? "Payback" : kpi}</tspan>
+            <tspan fontWeight="700" className="text-[18px] sm:text-[16px]">{kpi === "Payback period" ? "Payback" : kpi}</tspan>
             <tspan x={right ? edge + 6 : edge - 6} dy="16" fontSize="12" className="hidden sm:inline" fill={on ? "#D02E2A" : "#525252"} fontWeight="600">{analogy}</tspan>
           </text>
         </g>

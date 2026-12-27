@@ -78,7 +78,7 @@ const About = () => {
         <Container className="grid gap-10 py-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel>How I work</SectionLabel>
-            <Heading className="text-3xl leading-tight"><ApproachHeading /></Heading>
+            <Heading className="text-3xl leading-tight sm:text-4xl"><ApproachHeading /></Heading>
           </div>
           <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
             {approach.qualities.map((p) => (
@@ -95,7 +95,7 @@ const About = () => {
         <Container className="grid gap-8 py-16 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <SectionLabel>{healthCheck.label}</SectionLabel>
-            <Heading className="text-3xl leading-tight">{healthCheck.heading}</Heading>
+            <Heading className="text-3xl leading-tight sm:text-4xl">{healthCheck.heading}</Heading>
             <p className="mt-4 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">{healthCheck.text}</p>
           </div>
           <div className="md:col-span-4 md:text-right">
@@ -115,7 +115,7 @@ const About = () => {
           <div>
             <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Areas of expertise</h2>
             <ul className="space-y-3 font-manrope text-lg text-[#1A1A1A]">
-              {about.expertise.map((e) => <li key={e} className="brand-edge-l pl-4">{e}</li>)}
+              {about.expertise.map((e) => <li key={e} className="border-l-2 border-[#E5E5E5] pl-4">{e}</li>)}
             </ul>
           </div>
           <div>
