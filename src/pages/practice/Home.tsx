@@ -110,12 +110,12 @@ const Home = () => {
         </Container>
       </Section>
 
-      {/* 4. Selected experience */}
+      {/* 4. Selected work */}
       <Section id="experience" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="py-20">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <SectionLabel number="03">Selected experience</SectionLabel>
+              <SectionLabel number="03">Selected work</SectionLabel>
               <Heading className="max-w-2xl text-3xl leading-tight sm:text-4xl">Recent work across different domains</Heading>
             </div>
             <SecondaryCta location="home_experience" />
