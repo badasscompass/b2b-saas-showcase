@@ -5,6 +5,7 @@ import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, SecondaryCta, CaseStudySummary, ContactInvitation,
 } from "@/components/practice/Layout";
 import { SystemsDiagram } from "@/components/practice/SystemsDiagram";
+import { NumberedTabs } from "@/components/practice/NumberedTabs";
 import { useSEO } from "@/hooks/useSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 
@@ -65,14 +66,18 @@ const Home = () => {
           </div>
           <div className="lg:col-span-7">
             <p className="mb-10 font-manrope text-lg leading-relaxed text-[#374151]">{approach.text}</p>
-            <dl className="grid gap-8 sm:grid-cols-3">
-              {approach.principles.map((p) => (
-                <div key={p.title} className="border-t border-[#111827] pt-4">
-                  <dt className="mb-2 font-manrope font-bold">{p.title}</dt>
-                  <dd className="font-manrope text-[0.95rem] leading-relaxed text-[#4B5563]">{p.text}</dd>
-                </div>
-              ))}
-            </dl>
+            <NumberedTabs
+              id="principles"
+              label="How I work: principles"
+              page={PAGE}
+              event="home_tab_view"
+              panelClassName="sm:min-h-[8rem] pt-6"
+              items={approach.principles.map((p) => ({
+                key: p.title.toLowerCase().replace(/[^a-z]+/g, "-"),
+                label: p.title,
+                content: <p className="brand-edge-l pl-4 font-manrope text-lg leading-relaxed text-[#111827]">{p.text}</p>,
+              }))}
+            />
           </div>
         </Container>
       </Section>
