@@ -149,7 +149,7 @@ export const services: Service[] = [
 export const engagementFormats = [
   {
     name: "Initial conversation",
-    detail: "30–45 minutes, no charge",
+    detail: "30 minutes, no charge",
     text: "We discuss the challenge and its context. You get an honest view on whether, and how, I can help.",
   },
   {
