@@ -292,7 +292,7 @@ export const about = {
     "Product strategy and definition",
     "Product discovery and validation",
     "Requirements and solution definition",
-    "Multi-stakeholder alignment",
+    "Stakeholder insight and organisational synthesis",
     "Product roadmapping and prioritisation",
     "AI product development and evaluation",
   ],
