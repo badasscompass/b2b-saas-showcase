@@ -35,6 +35,19 @@ export const SecondaryCta = ({ location, className = "" }: { location: string; c
   </Link>
 );
 
+/** Opens the Calendly booking page. White fill keeps the red text readable on the tinted closing section. */
+export const BookCallCta = ({ location }: { location: string }) => (
+  <a
+    href={site.calendly}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={() => analyticsService.trackEvent("calendly_click", { category: "conversion", label: site.cta.call, location })}
+    className={`inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 font-manrope font-semibold transition-colors ${OUTLINED} ${focus}`}
+  >
+    {site.cta.call}
+  </a>
+);
+
 /** Small numbered label above a section heading, e.g. "01 — Services". */
 export const SectionLabel = ({ number, children }: { number?: string; children: ReactNode }) => (
   <p className="mb-4 flex items-center gap-3 font-manrope text-xs font-semibold uppercase tracking-[0.14em] text-[#525252]">
@@ -205,8 +218,8 @@ export const PracticeLayout = ({ children }: { children: ReactNode }) => (
 export const ContactInvitation = ({ page, inviteCollaborators = false }: { page: string; inviteCollaborators?: boolean }) => (
   <Section id="contact-invitation" page={page} className="relative bg-gradient-to-r from-brand-red/10 to-brand-orange/15">
     <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
-    <Container className="grid gap-8 py-20 md:grid-cols-12 md:items-end">
-      <div className="md:col-span-8">
+    <Container className="grid gap-8 py-20 lg:grid-cols-12 lg:items-end">
+      <div className="lg:col-span-7">
         <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl text-balance">
           Working on a complex product or service challenge?
         </h2>
@@ -218,14 +231,9 @@ export const ContactInvitation = ({ page, inviteCollaborators = false }: { page:
           <Link to="/contact?area=collaboration" onClick={() => trackCta("Collaborate", `${page}_invitation`)} className={`font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 ${focus}`}>collaborating on projects</Link>.
         </p>}
       </div>
-      <div className="md:col-span-4 md:text-right">
-        <Link
-          to="/contact"
-          onClick={() => trackCta(site.cta.primary, `${page}_invitation`)}
-          className="inline-flex items-center gap-2 rounded-md bg-brand-action px-6 py-3.5 font-manrope font-semibold text-white transition-colors hover:bg-brand-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
-        >
-          {site.cta.primary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+      <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+        <PrimaryCta location={`${page}_invitation`} />
+        <BookCallCta location={`${page}_invitation`} />
       </div>
     </Container>
   </Section>

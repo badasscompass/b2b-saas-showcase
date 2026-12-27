@@ -26,7 +26,7 @@ export const site = {
   calendly: "https://calendly.com/iva-lmn3/30min",
   portrait: "/lovable-uploads/195b913c-4f2a-4d17-9a3f-b9e1751cb51c.png", // TO CONFIRM: replace with a new professional portrait
   url: "https://lmn3.digital",
-  cta: { primary: "Discuss a project", secondary: "Explore my work" },
+  cta: { primary: "Discuss a project", secondary: "Explore my work", call: "Book a call" },
   responseTime: "usually within one working day", // TO CONFIRM
 };
 
