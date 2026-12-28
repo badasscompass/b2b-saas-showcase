@@ -7,6 +7,7 @@ import {
 import { SystemsDiagram } from "@/components/practice/SystemsDiagram";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
 import { usePageSEO } from "@/hooks/usePageSEO";
+import { useHolidaySeason } from "@/hooks/useHolidaySeason";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 
 const PAGE = "home";
@@ -14,6 +15,7 @@ const PAGE = "home";
 const Home = () => {
   useScrollDepth(PAGE);
   usePageSEO("/");
+  const holidays = useHolidaySeason();
 
 
   return (
@@ -38,8 +40,9 @@ const Home = () => {
             <SecondaryCta location="home_hero" />
           </div>
         </div>
-        <div className="hidden lg:col-span-5 lg:block">
-          <SystemsDiagram className="ml-auto w-full max-w-[27.5rem]" />
+        {/* On phones and small tablets the diagram only joins in for the holiday tree. */}
+        <div className={`${holidays ? "block" : "hidden"} lg:col-span-5 lg:block`}>
+          <SystemsDiagram className="mx-auto w-full max-w-[22rem] lg:mr-0 lg:max-w-[27.5rem]" />
         </div>
       </Container>
 

@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useHolidaySeason } from "@/hooks/useHolidaySeason";
 
 /**
  * Seasonal extra: turns the hero triangle into a Christmas tree. Shows from 1 December to 6 January, once per visit,
- * and leaves by itself or with its button. Purely decorative: clicks pass through to the diagram.
- * To remove it for good, delete this file and its one use in SystemsDiagram.tsx.
+ * and leaves by itself (20 seconds after it is first seen) or with its button. Purely decorative: clicks pass through to the diagram.
+ * To remove it for good, delete this file, its use in SystemsDiagram.tsx, and useHolidaySeason with its use in Home.tsx.
  */
 const VISIBLE_MS = 20_000;
 const FADE_MS = 700;
 const KEY = "holidayOverlaySeen";
 
-const inSeason = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 /* Browsers that block site data throw on access; the overlay then simply shows again. */
 const seen = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch { return false; } };
 const markSeen = () => { try { sessionStorage.setItem(KEY, "1"); } catch { /* shows again next time */ } };
@@ -65,12 +65,25 @@ const CSS = `
 export const HolidayOverlay = () => {
   const [state, setState] = useState<"off" | "on" | "leaving">("off");
 
+  const season = useHolidaySeason();
+  const ref = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    if (!inSeason() || seen()) return;
-    setState("on");
-    const timer = window.setTimeout(() => setState("leaving"), VISIBLE_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
+    if (season && !seen()) setState("on");
+  }, [season]);
+
+  /* On phones the tree sits below the first screen, so the countdown waits until it has been seen. */
+  useEffect(() => {
+    if (state !== "on" || !ref.current) return;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      timer = window.setTimeout(() => setState("leaving"), VISIBLE_MS);
+    }, { threshold: 0.4 });
+    observer.observe(ref.current);
+    return () => { observer.disconnect(); window.clearTimeout(timer); };
+  }, [state]);
 
   useEffect(() => {
     if (state !== "leaving") return;
@@ -81,7 +94,7 @@ export const HolidayOverlay = () => {
 
   if (state === "off") return null;
   return (
-    <div className="holiday pointer-events-none absolute inset-0" data-leaving={state === "leaving" ? "" : undefined}>
+    <div ref={ref} className="holiday pointer-events-none absolute inset-0" data-leaving={state === "leaving" ? "" : undefined}>
       <style>{CSS}</style>
       <svg viewBox="0 0 364 396" className="block h-auto w-full" fill="none" aria-hidden="true">
         {FLAKES.map((f, i) => (
@@ -100,7 +113,7 @@ export const HolidayOverlay = () => {
         type="button"
         onClick={() => setState("leaving")}
         aria-label="Happy holidays! Remove the decoration"
-        className="pointer-events-auto absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-white px-3 py-1.5 font-manrope text-xs font-semibold text-[#404040] hover:border-brand-red hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+        className="pointer-events-auto absolute -top-9 left-1/2 inline-flex -translate-x-1/2 whitespace-nowrap lg:left-auto lg:right-0 lg:top-0 lg:translate-x-0 items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-white px-3 py-1.5 font-manrope text-xs font-semibold text-[#404040] hover:border-brand-red hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
       >
         Happy holidays
         <X className="h-3.5 w-3.5" aria-hidden="true" />
