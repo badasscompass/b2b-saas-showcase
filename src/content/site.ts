@@ -201,7 +201,7 @@ export const audience = {
       roles: "Founders and CEOs",
       notFit: [
         "Extra hands for delivery, without a say in product decisions",
-        "A compensating connector for cross-team issues",
+        "A go-between to make up for cross-team issues",
         "A pitch deck without work on the product behind it",
       ],
       example: "proptech-regulation",
