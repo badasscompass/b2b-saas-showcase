@@ -113,17 +113,22 @@ const Services = () => {
         <Container className="py-20">
           <SectionLabel>Engagement formats</SectionLabel>
           <Heading className="mb-12 max-w-2xl text-3xl leading-tight sm:text-4xl">How we would work together</Heading>
-          <ol className="grid gap-10 sm:grid-cols-2 lg:gap-x-16">
+          <ol className="grid gap-10 md:grid-cols-3">
             {engagementFormats.map((f, i) => (
               <li key={f.name} className="border-t border-[#1A1A1A] pt-5">
                 <p className="mb-2 font-manrope text-sm text-[#525252]">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-manrope text-xl font-bold">{f.name}</h3>
                 <p className="mb-3 font-manrope text-sm font-semibold text-brand-action">{f.detail}</p>
                 <p className="font-manrope leading-relaxed text-[#404040]">{f.text}</p>
-                {f.example && (
-                  <Link to={f.example.to} className="mt-4 inline-block rounded-sm font-manrope font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]">
-                    {f.example.label}
-                  </Link>
+                {f.alternative && (
+                  <div className="mt-6 border-t border-[#D4D4D4] pt-5">
+                    <h3 className="font-manrope text-xl font-bold">{f.alternative.name}</h3>
+                    <p className="mb-3 font-manrope text-sm font-semibold text-brand-action">{f.alternative.detail}</p>
+                    <p className="font-manrope leading-relaxed text-[#404040]">{f.alternative.text}</p>
+                    <Link to={f.alternative.example.to} className="mt-4 inline-block rounded-sm font-manrope font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]">
+                      {f.alternative.example.label}
+                    </Link>
+                  </div>
                 )}
               </li>
             ))}

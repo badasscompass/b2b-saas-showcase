@@ -149,7 +149,15 @@ export const services: Service[] = [
   },
 ];
 
-export const engagementFormats: { name: string; detail: string; text: string; example?: { label: string; to: string } }[] = [
+interface EngagementFormat {
+  name: string;
+  detail: string;
+  text: string;
+  /** Another way to do the same kind of work, shown under it in the same column. */
+  alternative?: { name: string; detail: string; text: string; example: { label: string; to: string } };
+}
+
+export const engagementFormats: EngagementFormat[] = [
   {
     name: "Initial conversation",
     detail: "30 minutes, no charge",
@@ -159,17 +167,17 @@ export const engagementFormats: { name: string; detail: string; text: string; ex
     name: "Scoped engagement",
     detail: "Fixed scope, typically several weeks", // TO CONFIRM
     text: "A defined piece of work, such as a product definition, a functional specification or an assessment, with agreed outputs and timeline.",
+    alternative: {
+      name: "Or interim product leadership",
+      detail: "Embedded in your team, for an agreed period",
+      text: "I step in as your product lead while you hire, prepare for investment or go through a change. I set product direction and priorities, and prepare the handover.",
+      example: { label: "See an example in PropTech", to: "/work#proptech-regulation" },
+    },
   },
   {
     name: "Ongoing advisory",
     detail: "Monthly retainer",
     text: "Regular senior input on product decisions. The scope is adjusted as needs change.",
-  },
-  {
-    name: "Interim product leadership",
-    detail: "Embedded in your team, for an agreed period",
-    text: "I step in as your product lead while you hire, prepare for investment or go through a change. I set product direction and priorities, work with your team day to day, and prepare the handover to whoever takes over.",
-    example: { label: "See an example: interim Head of Product in PropTech", to: "/work#proptech-regulation" },
   },
 ];
 
