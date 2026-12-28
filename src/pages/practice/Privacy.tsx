@@ -3,7 +3,7 @@ import { PracticeLayout, Container, SectionLabel, Heading } from "@/components/p
 import { usePageSEO } from "@/hooks/usePageSEO";
 
 /*
- * Not legally reviewed yet. TO CONFIRM: postal address, a fixed retention period, the supervisory authority,
+ * Not legally reviewed yet. The postal address is left out at Iva's request. TO CONFIRM: the supervisory authority,
  * whether Clarity may run before consent, HubSpot's cookie settings, each provider's transfer safeguards,
  * and whether to self-host the fonts.
  * The services listed below are the ones this site's code actually loads
@@ -23,7 +23,7 @@ const sections: { heading: string; body: (string | string[])[] }[] = [
     body: [
       "When you send the enquiry form or email me, I process your name, email address, organisation and the content of your message, in order to reply and to discuss a possible engagement.",
       "Legal basis: steps taken at your request before entering into a contract, and my legitimate interest in responding to business enquiries (GDPR Article 6(1)(b) and (f)).",
-      "The form is delivered by email through Resend, and the site and form endpoint are hosted on Vercel. I keep enquiries only for as long as I need them to reply and discuss a possible engagement, unless we go on to work together.",
+      "The form is delivered by email through Resend, and the site and form endpoint are hosted on Vercel. I keep enquiries for 24 months, unless we go on to work together.",
     ],
   },
   {
