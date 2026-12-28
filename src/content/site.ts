@@ -204,8 +204,9 @@ export const audience = {
     },
   ],
   notFit: [
-    "Extra hands for delivery, without a say in product decisions",
+    // Same order as the groups above, so each point sits under the group it suits.
     "Someone to confirm a decision that's already been made",
+    "Extra hands for delivery, without a say in product decisions",
     "Day-to-day running of your organisation's operations",
   ],
 };
