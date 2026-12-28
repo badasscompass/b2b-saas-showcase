@@ -74,7 +74,7 @@ export const services: Service[] = [
     short: "inception and design",
     summary: "From an opportunity, challenge or stakeholder need to a meaningful product or service concept and a direction for developing it.",
     intro:
-      "Helping organisations translate business opportunities, complex challenges and stakeholder needs into meaningful product and service concepts, clearly defined propositions and development directions.",
+      "For ideas that aren't yet a clear product. I help you define who it is for, what it should do and why it matters, then make it visible through maps, diagrams and a prototype.",
     problems: [
       "An initiative has executive backing, but no shared view of what the product actually is.",
       "Several stakeholders, partners or user groups pull the scope in different directions.",
@@ -87,6 +87,7 @@ export const services: Service[] = [
       "Stakeholder and user needs analysis",
       "Service journeys and experience mapping",
       "Product vision and value proposition",
+      "Prototyping and concept testing",
       "Functional and capability definition",
       "Requirements and development roadmaps",
     ],
@@ -122,9 +123,9 @@ export const services: Service[] = [
         timing: "Once the concept is agreed",
       },
       {
-        name: "Requirements specification",
+        name: "Requirements outline",
         kind: "document",
-        format: "Structured document with requirements, constraints and open questions, supported by user flow diagrams",
+        format: "Short list of key requirements, constraints and open questions, with user flow diagrams",
         timing: "Before development starts",
       },
       {
@@ -142,7 +143,7 @@ export const services: Service[] = [
     short: "development enablement",
     summary: "From defined product concepts and requirements to a clear, feasible development approach.",
     intro:
-      "Helping organisations translate defined product concepts and requirements into actionable development approaches, ensuring clarity, feasibility and a sound fit between business needs and technical implementation.",
+      "For agreed concepts that aren't ready to build. I turn them into specifications, priorities and acceptance criteria that business and development teams read the same way.",
     // TO CONFIRM: problems drafted to match the new service description
     problems: [
       "The product concept is agreed, but the requirements aren't detailed enough to build from.",
@@ -151,8 +152,9 @@ export const services: Service[] = [
       "There is no shared definition of when a feature is complete and acceptable.",
     ],
     activities: [
-      "Functional decomposition and requirements elaboration",
+      "Breaking features down into detailed requirements",
       "Solution and feature definition",
+      "Feature prototyping",
       "Integration of business and technical requirements",
       "Development scope and dependency assessment",
       "Product feasibility and implementation assessment",
@@ -205,7 +207,7 @@ export const services: Service[] = [
     short: "advisory",
     summary: "Independent expertise and structured guidance for complex product and service decisions.",
     intro:
-      "Providing independent expertise and structured guidance to organisations navigating complex product and service decisions.",
+      "For decisions that need an independent, senior view. I assess the options and risks, tell you what I would do, and stay available as the product evolves.",
     problems: [
       "Leadership needs an independent view before a significant product commitment.",
       "A programme's scope, requirements or roadmap need an objective assessment.",
@@ -283,7 +285,7 @@ export const engagementFormats: EngagementFormat[] = [
   {
     name: "Ongoing advisory",
     detail: "Monthly retainer",
-    text: "Regular senior input on product decisions. The scope is adjusted as needs change.",
+    text: "A one-hour call weekly or every two weeks, and a short monthly report. The scope is adjusted as needs change.",
   },
 ];
 
