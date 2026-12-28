@@ -139,7 +139,7 @@ const Work = () => {
         <SectionLabel>Work</SectionLabel>
         <Heading as="h1" className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">Selected work</Heading>
         <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
-          A selection of recent engagements across different domains. Clients are described rather than named, to respect confidentiality.
+          A selection of recent engagements across different domains. More details are available on request.
         </p>
         <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-3" role="group" aria-label="Filter by service area">
