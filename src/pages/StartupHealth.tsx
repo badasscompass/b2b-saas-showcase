@@ -675,11 +675,6 @@ export default function StartupHealth() {
   return (
     <PracticeLayout>
       <Container className="pb-12 pt-16 sm:pt-24">
-        <nav aria-label="Breadcrumb" className="mb-8 font-manrope text-sm text-[#525252]">
-          <Link to="/about" className="inline-block py-1 underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-[#1A1A1A]">About</Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">Startup health</span>
-        </nav>
         <SectionLabel>Free diagnostic framework</SectionLabel>
         <Heading as="h1" className="text-4xl leading-[1.12] sm:text-5xl">Is your startup healthy?</Heading>
         <p className="mt-6 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040]">
