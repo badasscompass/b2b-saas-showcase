@@ -125,12 +125,14 @@ const Home = () => {
               );
             })}
           </ul>
-          <div className="mt-14 border-t border-[#E5E5E5] pt-8">
-            <h3 className="mb-5 font-manrope font-bold text-[#1A1A1A]">Probably not the right fit if you need</h3>
-            <ul className="grid gap-x-10 gap-y-3 font-manrope leading-relaxed text-[#404040] md:grid-cols-3">
+          <div className="mt-14 rounded-lg border border-[#E5E5E5] p-6 sm:p-8">
+            <Heading as="h3" className="mb-6 text-2xl leading-snug">Probably not the right fit if you need</Heading>
+            <ul className="grid gap-x-10 gap-y-5 font-manrope leading-relaxed text-[#1A1A1A] md:grid-cols-3">
               {audience.notFit.map((n) => (
-                <li key={n} className="flex gap-3">
-                  <X className="mt-1 h-4 w-4 shrink-0 text-[#6B6B6B]" aria-hidden="true" />
+                <li key={n} className="flex gap-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-brand-action" aria-hidden="true">
+                    <X className="h-4 w-4" strokeWidth={2.5} />
+                  </span>
                   {n}
                 </li>
               ))}
