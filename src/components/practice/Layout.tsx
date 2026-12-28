@@ -112,6 +112,7 @@ export const CaseStudySummary = ({ study }: { study: CaseStudy }) => (
   <article className="flex flex-col border-t border-[#1A1A1A] pt-6">
     <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">{study.domain}</p>
     <Heading as="h3" className="mb-4 text-2xl leading-snug">{study.title}</Heading>
+    {study.role && <p className="mb-3 font-manrope font-semibold leading-snug text-[#1A1A1A]">{study.role}</p>}
     <p className="mb-6 flex-1 font-manrope leading-relaxed text-[#404040]">{study.outcome}</p>
     <Link to={`/work#${study.id}`} className={`inline-flex items-center gap-2 font-manrope font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action ${focus}`}>
       Read the case <ArrowRight className="h-4 w-4" aria-hidden="true" />

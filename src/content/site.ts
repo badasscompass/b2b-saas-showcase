@@ -215,6 +215,8 @@ export interface CaseStudy {
   /** A year, or several for a repeat collaboration, e.g. "2024, 2025". */
   year: number | string;
   duration?: string;
+  /** Shown under the title when the role itself says something, e.g. an interim leadership position. */
+  role?: string;
   services: ServiceId[];
   context: string;
   challenge: string;
@@ -269,10 +271,11 @@ export const caseStudies: CaseStudy[] = [
     domain: "PropTech, residential community and facility management",
     year: 2025,
     duration: "5 months",
+    role: "Interim Head of Product during investment round preparation",
     services: ["inception-design", "advisory"],
     context: "A bootstrapped Central and Eastern European platform for multi-owner residential communities had unclear direction, onboarding friction and stalled momentum.",
     challenge: "The product served several roles (owners, residents, managers) without a clear core, and growth options were unclear.",
-    approach: "Provided part-time product leadership: stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
+    approach: "As interim Head of Product, stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
     outcome: "A growth path built on a compliance-driven module, connecting the existing community product to a scalable B2B opportunity.",
     featured: true,
   },

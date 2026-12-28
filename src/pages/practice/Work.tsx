@@ -30,6 +30,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
               <span className="block">{study.year}{study.duration && ` · ${study.duration}`}</span>
             </p>
             <Heading as="h2" className="text-2xl leading-snug sm:text-[1.75rem]">{study.title}</Heading>
+            {study.role && <p className="mt-3 font-manrope font-semibold text-[#1A1A1A]">{study.role}</p>}
           </header>
           <div className="lg:col-span-7">
             <div className="brand-edge-l mb-5 pl-4">
