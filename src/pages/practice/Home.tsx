@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { site, services, caseStudies, audience, approach } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, ApproachHeading, PrimaryCta, SecondaryCta, ContactInvitation,
@@ -114,19 +114,21 @@ const Home = () => {
                     <p>{g.text}</p>
                     <p className="mt-3 text-sm text-[#525252]">Usually with {g.roles}</p>
                   </div>
-                  <div className="mb-8 border-t border-[#E5E5E5] pt-6">
-                    <h4 className="mb-4 font-manrope font-bold text-[#1A1A1A]">Probably not the right fit if you need</h4>
-                    <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
+                  {/* Closed at first so it doesn't compete with the group and its example. The text is always in the page. */}
+                  <details className="group mb-8 self-start border-y border-[#E5E5E5]">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3 font-manrope text-sm font-semibold text-[#525252] hover:text-[#1A1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] [&::-webkit-details-marker]:hidden">
+                      Not the right fit if you need…
+                      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                    </summary>
+                    <ul className="space-y-2 pb-5 pt-1 font-manrope text-[0.95rem] leading-relaxed text-[#404040]">
                       {g.notFit.map((n) => (
                         <li key={n} className="flex gap-3">
-                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-brand-action" aria-hidden="true">
-                            <X className="h-3.5 w-3.5" strokeWidth={2.5} />
-                          </span>
+                          <X className="mt-1 h-4 w-4 shrink-0 text-brand-action" aria-hidden="true" />
                           {n}
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </details>
                   <div className="flex flex-col rounded-lg bg-[#FAFAF7] p-6">
                     <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">Example of work</p>
                     <p className="font-manrope font-semibold leading-snug text-[#1A1A1A]">{study.title}</p>

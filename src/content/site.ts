@@ -191,7 +191,7 @@ export const audience = {
       notFit: [
         "Someone to confirm a decision that's already been made",
         "A product owner only to keep an existing backlog moving",
-        "A large delivery team from a single supplier",
+        "Someone to sit in for you in corporate meetings",
       ],
       example: "aviation-operations",
     },
@@ -201,7 +201,7 @@ export const audience = {
       roles: "Founders and CEOs",
       notFit: [
         "Extra hands for delivery, without a say in product decisions",
-        "A development team to build the product for you",
+        "A compensating connector for cross-team issues",
         "A pitch deck without work on the product behind it",
       ],
       example: "proptech-regulation",
@@ -213,7 +213,7 @@ export const audience = {
       notFit: [
         "Day-to-day running of your organisation's operations",
         "Funding applications or grant reporting",
-        "Event organisation or general programme administration",
+        "Large-scale institutional work from the outside",
       ],
       example: "nren-think-do-tank",
     },
