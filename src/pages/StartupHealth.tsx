@@ -652,7 +652,7 @@ export default function StartupHealth() {
         {/* Synthesis / Key Insight (quote) */}
         <section className="border-t border-[#E5E5E5]">
           <Container className="grid gap-8 py-20 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <blockquote className="font-editorial text-2xl font-medium leading-snug text-[#1A1A1A] sm:text-3xl lg:col-span-5">
+            <blockquote className="font-editorial text-2xl font-bold leading-snug text-[#1A1A1A] sm:text-3xl lg:col-span-5">
               “A startup can look big (high MRR) and still be metabolically unhealthy.”
             </blockquote>
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -682,7 +682,7 @@ export default function StartupHealth() {
         <section className="relative bg-gradient-to-r from-brand-red/10 to-brand-orange/15">
           <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
           <Container className="py-20">
-            <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl">Ready to get back in shape?</h2>
+            <h2 className="font-editorial text-3xl font-bold leading-tight sm:text-4xl">Ready to get back in shape?</h2>
             <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#404040]">
               Helping founders and product teams build the habits and systems that keep the business fit — so you can grow without burning out your runway.
             </p>

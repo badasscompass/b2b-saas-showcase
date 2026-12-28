@@ -25,7 +25,7 @@ export default {
     extend: {
       fontFamily: {
         manrope: ['Manrope', 'sans-serif'],
-        editorial: ['Newsreader', 'Georgia', 'serif'],
+        editorial: ['Manrope', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

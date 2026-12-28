@@ -97,7 +97,7 @@ const Services = () => {
         <Section key={s.id} id={s.id} page={PAGE} className={`border-t border-[#E5E5E5] ${i % 2 === 0 ? "bg-white" : ""}`}>
           <Container className="grid gap-10 py-14 sm:py-16 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <span className="mb-4 inline-block pr-1 font-editorial text-6xl brand-gradient-text" aria-hidden="true">{s.number}</span>
+              <span className="mb-4 inline-block pr-1 font-editorial text-6xl font-bold brand-gradient-text" aria-hidden="true">{s.number}</span>
               <Heading className="mb-4 text-3xl leading-tight">{s.name}</Heading>
               <p className="font-manrope leading-relaxed text-[#404040]">{s.intro}</p>
             </div>

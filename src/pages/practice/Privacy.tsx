@@ -72,7 +72,7 @@ const Privacy = () => {
         <div className="mt-12 space-y-12">
           {sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="mb-4 font-editorial text-2xl text-[#1A1A1A]">{s.heading}</h2>
+              <h2 className="mb-4 font-editorial text-2xl font-bold text-[#1A1A1A]">{s.heading}</h2>
               <div className="space-y-4 font-manrope leading-relaxed text-[#404040]">
                 {s.body.map((b, i) =>
                   Array.isArray(b) ? (

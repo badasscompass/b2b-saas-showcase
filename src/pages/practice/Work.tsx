@@ -58,7 +58,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
             {details.map((d, i) => (
               <li key={d.key} className="rounded-md bg-[#FAFAF7] p-5">
                 <p className="mb-2 flex items-baseline gap-2 font-manrope text-sm font-bold text-[#1A1A1A]">
-                  <span className="font-editorial text-base font-medium text-brand-action">{i + 1}</span>
+                  <span className="font-editorial text-base font-bold text-brand-action">{i + 1}</span>
                   {d.label}
                 </p>
                 <p className="font-manrope leading-relaxed text-[#404040]">{study[d.key]}</p>

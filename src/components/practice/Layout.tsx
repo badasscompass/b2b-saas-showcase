@@ -57,7 +57,7 @@ export const SectionLabel = ({ number, children }: { number?: string; children: 
 );
 
 export const Heading = ({ as: Tag = "h2", children, className = "" }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string }) => (
-  <Tag className={`font-editorial font-medium tracking-tight text-[#1A1A1A] text-balance ${className}`}>{children}</Tag>
+  <Tag className={`font-editorial font-bold tracking-tight text-[#1A1A1A] text-balance ${className}`}>{children}</Tag>
 );
 
 /** Shared by Home and About: the approach heading with its middle word emphasised. */
@@ -220,7 +220,7 @@ export const ContactInvitation = ({ page, inviteCollaborators = false }: { page:
     <div className="brand-gradient-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
     <Container className="grid gap-8 py-20 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-7">
-        <h2 className="font-editorial text-3xl font-medium leading-tight sm:text-4xl text-balance">
+        <h2 className="font-editorial text-3xl font-bold leading-tight sm:text-4xl text-balance">
           Working on a complex product or service challenge?
         </h2>
         <p className="mt-4 max-w-2xl font-manrope leading-relaxed text-[#404040]">

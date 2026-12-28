@@ -78,7 +78,7 @@ const Home = () => {
           <ol className="grid gap-px overflow-hidden rounded-lg border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-3">
             {services.map((s) => (
               <li key={s.id} className="flex flex-col bg-[#FAFAF7] p-8">
-                <span className="mb-6 self-start pr-1 font-editorial text-5xl brand-gradient-text" aria-hidden="true">{s.number}</span>
+                <span className="mb-6 self-start pr-1 font-editorial text-5xl font-bold brand-gradient-text" aria-hidden="true">{s.number}</span>
                 <Heading as="h3" className="mb-3 text-2xl leading-snug">{s.name}</Heading>
                 <p className="mb-8 flex-1 font-manrope leading-relaxed text-[#404040]">{s.summary}</p>
                 <Link to={`/services#${s.id}`} className="self-start font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action">

@@ -91,7 +91,7 @@ export const EnquiryForm = () => {
     return (
       <div className="rounded-lg border border-[#E5E5E5] bg-white p-8" role="status">
         <CheckCircle className="mb-4 h-8 w-8 text-brand-action" aria-hidden="true" />
-        <p className="mb-2 font-editorial text-2xl text-[#1A1A1A]">Thank you. Your message has reached me.</p>
+        <p className="mb-2 font-editorial text-2xl font-bold text-[#1A1A1A]">Thank you. Your message has reached me.</p>
         <p className="font-manrope text-[#404040]">I'll reply personally, {site.responseTime}.</p>
       </div>
     );
