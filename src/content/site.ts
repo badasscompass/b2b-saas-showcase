@@ -8,6 +8,8 @@ export const site = {
   name: "Iva Rumora",
   practice: "LMN3",
   title: "Product Partner",
+  /** Shown under the name in the menu bar only. */
+  headerTitle: "Product Lead Partner",
   offering: "Product management services and consulting",
   // Homepage hero, top to bottom. Each headline question starts on its own line.
   headline: ["Going too fast without moving forward?", "Feeling stuck in the complexity of AI solutions?"],
