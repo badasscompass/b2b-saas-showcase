@@ -26,4 +26,5 @@ export default defineConfig(({ mode }) => ({
     },
   },
   base: '/', // Explicitly set the base URL
+  define: { __BUILT_YEAR__: new Date().getFullYear() },
 }));

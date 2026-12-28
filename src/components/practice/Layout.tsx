@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { site, nav, healthCheck, approach, type CaseStudy, services } from "@/content/site";
@@ -11,6 +11,12 @@ const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 
 const trackCta = (label: string, location: string) =>
   analyticsService.trackEvent("cta_click", { category: "conversion", label, location });
+
+/* The pages are pre-built, so after New Year the built year differs from the visitor's. This starts from the
+   built year and then updates, instead of causing a hydration error. */
+const BUILT_YEAR = __BUILT_YEAR__;
+const noSubscription = () => () => {};
+const CurrentYear = () => <>{useSyncExternalStore(noSubscription, () => new Date().getFullYear(), () => BUILT_YEAR)}</>;
 
 const OUTLINED = "border border-brand-red text-brand-action hover:border-brand-action hover:bg-brand-action hover:text-white";
 
@@ -187,7 +193,7 @@ const Footer = () => (
         <li><Link className="hover:text-[#1A1A1A]" to="/privacy">Privacy</Link></li>
       </ul>
     </Container>
-    <Container className="pb-10 font-manrope text-xs text-[#525252]">© {new Date().getFullYear()} {site.practice} · {site.name}</Container>
+    <Container className="pb-10 font-manrope text-xs text-[#525252]">© <CurrentYear /> {site.practice} · {site.name}</Container>
   </footer>
 );
 
