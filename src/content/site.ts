@@ -41,11 +41,11 @@ export const nav = [
 
 export type ServiceId = "inception-design" | "development-enablement" | "advisory";
 
-/** A deliverable with what it looks like and how often it comes. */
+/** A deliverable with what it looks like, and when or how often it comes. */
 export interface Deliverable {
   name: string;
   format: string;
-  frequency: string;
+  timing: string;
 }
 
 export interface Service {
@@ -57,7 +57,7 @@ export interface Service {
   intro: string;
   problems: string[];
   activities: string[];
-  outcomes: (string | Deliverable)[];
+  outcomes: Deliverable[];
 }
 
 export const services: Service[] = [
@@ -84,13 +84,38 @@ export const services: Service[] = [
       "Functional and capability definition",
       "Requirements and development roadmaps",
     ],
+    // TO CONFIRM: formats and timing
     outcomes: [
-      "Product concepts",
-      "Service blueprints",
-      "Journey maps",
-      "Requirements specifications",
-      "Capability maps",
-      "Development roadmaps",
+      {
+        name: "Product concept",
+        format: "Short document with the problem, the people it is for, the value proposition and the scope",
+        timing: "First, before detailed work",
+      },
+      {
+        name: "Journey map",
+        format: "One-page visual of the steps people take, what they need and where they get stuck",
+        timing: "Alongside the concept",
+      },
+      {
+        name: "Service blueprint",
+        format: "Diagram linking each step to the teams, systems and processes behind it",
+        timing: "Once the concept is agreed",
+      },
+      {
+        name: "Capability map",
+        format: "One-page overview of what the product must be able to do, grouped by priority",
+        timing: "Once the concept is agreed",
+      },
+      {
+        name: "Requirements specification",
+        format: "Structured document with requirements, constraints and open questions",
+        timing: "Before development starts",
+      },
+      {
+        name: "Development roadmap",
+        format: "Phased plan with priorities, dependencies and decision points",
+        timing: "At handover to development",
+      },
     ],
   },
   {
@@ -117,12 +142,33 @@ export const services: Service[] = [
       "Validation criteria and acceptance frameworks",
       "Product development approach and recommendations",
     ],
+    // TO CONFIRM: formats and timing
     outcomes: [
-      "Functional specifications",
-      "Solution outlines",
-      "Prioritised development scope",
-      "Acceptance frameworks",
-      "Implementation recommendations",
+      {
+        name: "Solution outline",
+        format: "Short document with diagrams of the main features, integrations and constraints",
+        timing: "First, before detailed work",
+      },
+      {
+        name: "Functional specification",
+        format: "Detailed description of features, rules and user flows that developers can build from",
+        timing: "Before development starts",
+      },
+      {
+        name: "Prioritised development scope",
+        format: "Ranked list of what to build first, what depends on what, and what is left out",
+        timing: "Before development, updated by phase",
+      },
+      {
+        name: "Acceptance framework",
+        format: "Checklist of the conditions each feature must meet to count as complete",
+        timing: "Before development, used at each release",
+      },
+      {
+        name: "Implementation recommendations",
+        format: "Short report on feasibility, risks and the approach I suggest",
+        timing: "At handover to development",
+      },
     ],
   },
   {
@@ -151,27 +197,27 @@ export const services: Service[] = [
       {
         name: "Strategic assessment",
         format: "Written report with findings, risks and options, and a call to go through it",
-        frequency: "Once, before a major decision",
+        timing: "Once, before a major decision",
       },
       {
         name: "Recommendation memo",
         format: "One to two pages with the options, the trade-offs and what I would do",
-        frequency: "Per decision",
+        timing: "Per decision",
       },
       {
         name: "Decision framework",
         format: "One-page set of criteria and priorities your team can reuse",
-        frequency: "Once, updated as priorities change",
+        timing: "Once, updated as priorities change",
       },
       {
         name: "Advisory session",
         format: "One-hour call on current product decisions, with written notes and next steps",
-        frequency: "Weekly or every two weeks",
+        timing: "Weekly or every two weeks",
       },
       {
         name: "Advisory report",
         format: "Short summary of decisions made, open risks and priorities for the month ahead",
-        frequency: "Monthly, with a retainer",
+        timing: "Monthly, with a retainer",
       },
     ],
   },

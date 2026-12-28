@@ -29,7 +29,7 @@ const ListCard = ({ items, tone, marker }: { items: (string | Deliverable)[]; to
                 <p className="font-semibold">{item.name}</p>
                 <p className="mt-0.5 leading-relaxed text-[#404040]">{item.format}</p>
               </div>
-              <p className="text-sm font-semibold leading-6 text-brand-action">{item.frequency}</p>
+              <p className="text-sm font-semibold leading-6 text-brand-action">{item.timing}</p>
             </div>
           )}
         </li>
