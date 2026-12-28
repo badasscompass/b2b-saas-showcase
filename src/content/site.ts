@@ -44,6 +44,8 @@ export type ServiceId = "inception-design" | "development-enablement" | "advisor
 /** A deliverable with what it looks like, and when or how often it comes. */
 export interface Deliverable {
   name: string;
+  /** Sets the icon. */
+  kind: "document" | "visual" | "prototype" | "session";
   format: string;
   timing: string;
 }
@@ -59,6 +61,10 @@ export interface Service {
   activities: string[];
   outcomes: Deliverable[];
 }
+
+/* Shown under the deliverables. TO CONFIRM: wording */
+export const deliverablesNote =
+  "I use AI tools to create diagrams and prototypes early, so ideas can be seen and tested before they are built. I check and refine each one myself.";
 
 export const services: Service[] = [
   {
@@ -88,32 +94,44 @@ export const services: Service[] = [
     outcomes: [
       {
         name: "Product concept",
-        format: "Short document with the problem, the people it is for, the value proposition and the scope",
+        kind: "document",
+        format: "Short document and a visual summary of the problem, the people it is for, the value proposition and the scope",
         timing: "First, before detailed work",
       },
       {
+        name: "Concept prototype",
+        kind: "prototype",
+        format: "Clickable prototype that lets users and stakeholders try the idea and respond to it",
+        timing: "Early, to test the concept",
+      },
+      {
         name: "Journey map",
+        kind: "visual",
         format: "One-page visual of the steps people take, what they need and where they get stuck",
         timing: "Alongside the concept",
       },
       {
         name: "Service blueprint",
+        kind: "visual",
         format: "Diagram linking each step to the teams, systems and processes behind it",
         timing: "Once the concept is agreed",
       },
       {
         name: "Capability map",
-        format: "One-page overview of what the product must be able to do, grouped by priority",
+        kind: "visual",
+        format: "One-page visual overview of what the product must be able to do, grouped by priority",
         timing: "Once the concept is agreed",
       },
       {
         name: "Requirements specification",
-        format: "Structured document with requirements, constraints and open questions",
+        kind: "document",
+        format: "Structured document with requirements, constraints and open questions, supported by user flow diagrams",
         timing: "Before development starts",
       },
       {
         name: "Development roadmap",
-        format: "Phased plan with priorities, dependencies and decision points",
+        kind: "visual",
+        format: "Visual timeline of phases, priorities, dependencies and decision points",
         timing: "At handover to development",
       },
     ],
@@ -146,26 +164,37 @@ export const services: Service[] = [
     outcomes: [
       {
         name: "Solution outline",
-        format: "Short document with diagrams of the main features, integrations and constraints",
+        kind: "document",
+        format: "Short document with diagrams of the main features, integrations and data flows",
         timing: "First, before detailed work",
       },
       {
+        name: "Feature prototype",
+        kind: "prototype",
+        format: "Interactive prototype of the least certain features, to settle how they should work",
+        timing: "Before development starts",
+      },
+      {
         name: "Functional specification",
-        format: "Detailed description of features, rules and user flows that developers can build from",
+        kind: "document",
+        format: "Detailed description of features and rules, with flow diagrams and screen sketches developers can build from",
         timing: "Before development starts",
       },
       {
         name: "Prioritised development scope",
-        format: "Ranked list of what to build first, what depends on what, and what is left out",
+        kind: "visual",
+        format: "Ranked list and dependency map showing what to build first and what is left out",
         timing: "Before development, updated by phase",
       },
       {
         name: "Acceptance framework",
+        kind: "document",
         format: "Checklist of the conditions each feature must meet to count as complete",
         timing: "Before development, used at each release",
       },
       {
         name: "Implementation recommendations",
+        kind: "document",
         format: "Short report on feasibility, risks and the approach I suggest",
         timing: "At handover to development",
       },
@@ -196,26 +225,31 @@ export const services: Service[] = [
     outcomes: [
       {
         name: "Strategic assessment",
-        format: "Written report with findings, risks and options, and a call to go through it",
+        kind: "document",
+        format: "Written report with findings, risks and options, a visual summary, and a call to go through it",
         timing: "Once, before a major decision",
       },
       {
         name: "Recommendation memo",
+        kind: "document",
         format: "One to two pages with the options, the trade-offs and what I would do",
         timing: "Per decision",
       },
       {
         name: "Decision framework",
-        format: "One-page set of criteria and priorities your team can reuse",
+        kind: "visual",
+        format: "One-page visual of criteria and priorities your team can reuse",
         timing: "Once, updated as priorities change",
       },
       {
         name: "Advisory session",
+        kind: "session",
         format: "One-hour call on current product decisions, with written notes and next steps",
         timing: "Weekly or every two weeks",
       },
       {
         name: "Advisory report",
+        kind: "document",
         format: "Short summary of decisions made, open risks and priorities for the month ahead",
         timing: "Monthly, with a retainer",
       },

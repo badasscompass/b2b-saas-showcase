@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { site, services, engagementFormats, faqs } from "@/content/site";
+import { site, services, engagementFormats, faqs, deliverablesNote } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
 import { Faq } from "@/components/practice/Faq";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
-import { Check } from "lucide-react";
+import { FileText, MessagesSquare, MousePointerClick, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Deliverable, Service } from "@/content/site";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
@@ -16,27 +16,29 @@ const card = (i: number) => (i % 2 === 0 ? "bg-[#FAFAF7]" : "bg-white");
 
 const PAGE = "services";
 
-/* Activities and deliverables share this layout; only the marker differs. */
-const ListCard = ({ items, tone, marker }: { items: (string | Deliverable)[]; tone: string; marker: ReactNode }) => (
+const ListCard = ({ tone, children }: { tone: string; children: ReactNode }) => (
   <div className={`rounded-md border border-[#1A1A1A]/15 p-6 ${tone}`}>
-    <ul className="space-y-3 font-manrope text-[#1A1A1A]">
-      {items.map((item) => (
-        <li key={typeof item === "string" ? item : item.name} className={`flex items-start gap-3 ${typeof item === "string" ? "" : "border-t border-[#E5E5E5] pt-3 first:border-t-0 first:pt-0"}`}>
-          <span className="mt-1 flex h-4 w-4 flex-shrink-0 items-center justify-center" aria-hidden="true">{marker}</span>
-          {typeof item === "string" ? item : (
-            <div className="grid flex-1 gap-1 sm:grid-cols-[1fr_11rem] sm:gap-6">
-              <div>
-                <p className="font-semibold">{item.name}</p>
-                <p className="mt-0.5 leading-relaxed text-[#404040]">{item.format}</p>
-              </div>
-              <p className="text-sm font-semibold leading-6 text-brand-action">{item.timing}</p>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
+    <ul className="space-y-3 font-manrope text-[#1A1A1A]">{children}</ul>
   </div>
 );
+
+const KIND_ICON = { document: FileText, visual: Workflow, prototype: MousePointerClick, session: MessagesSquare };
+
+const DeliverableItem = ({ item }: { item: Deliverable }) => {
+  const Icon = KIND_ICON[item.kind];
+  return (
+    <li className="flex items-start gap-3 border-t border-[#E5E5E5] pt-3 first:border-t-0 first:pt-0">
+      <Icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-action" strokeWidth={1.75} aria-hidden="true" />
+      <div className="grid flex-1 gap-1 sm:grid-cols-[1fr_11rem] sm:gap-6">
+        <div>
+          <p className="font-semibold">{item.name}</p>
+          <p className="mt-0.5 leading-relaxed text-[#404040]">{item.format}</p>
+        </div>
+        <p className="text-sm font-semibold leading-6 text-brand-action">{item.timing}</p>
+      </div>
+    </li>
+  );
+};
 
 const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
   <NumberedTabs
@@ -61,18 +63,26 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
         key: "activities",
         label: "Examples of activities",
         content: (
-          <ListCard
-            items={service.activities}
-            tone={tone}
-            marker={<span className="h-1.5 w-1.5 bg-brand-red" />}
-          />
+          <ListCard tone={tone}>
+            {service.activities.map((a) => (
+              <li key={a} className="flex items-start gap-3">
+                <span className="mt-1 flex h-4 w-4 flex-shrink-0 items-center justify-center" aria-hidden="true"><span className="h-1.5 w-1.5 bg-brand-red" /></span>
+                {a}
+              </li>
+            ))}
+          </ListCard>
         ),
       },
       {
         key: "outcomes",
         label: "Typical deliverables",
         content: (
-          <ListCard items={service.outcomes} tone={tone} marker={<Check className="h-4 w-4 text-brand-action" />} />
+          <>
+            <ListCard tone={tone}>{service.outcomes.map((o) => <DeliverableItem key={o.name} item={o} />)}</ListCard>
+            {service.outcomes.some((o) => o.kind === "prototype") && (
+              <p className="mt-4 font-manrope text-sm leading-relaxed text-[#404040]">{deliverablesNote}</p>
+            )}
+          </>
         ),
       },
     ]}
