@@ -1,6 +1,7 @@
 
 import React from 'react';
 import LazyLoadError from '../components/LazyLoadError';
+import { pageSeo } from '../content/seo';
 
 export interface RouteConfig {
   path: string;
@@ -30,45 +31,45 @@ export const routeConfig: RouteConfig[] = [
   {
     path: '/',
     component: React.lazy(() => import('../pages/practice/Home')),
-    title: 'Iva Rumora | Product Partner',
-    description: 'Turning your complex challenges into clearly defined products and actionable strategic direction.',
+    title: pageSeo['/'].title,
+    description: pageSeo['/'].description,
     preload: true
   },
   {
     path: '/services',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Services')),
-    title: 'Services | Iva Rumora',
-    description: 'Product Inception & Design, Product Development Enablement, and Strategic Product Advisory.'
+    title: pageSeo['/services'].title,
+    description: pageSeo['/services'].description
   },
   {
     path: '/work',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Work')),
-    title: 'Selected Work | Iva Rumora',
-    description: 'Selected product strategy, development enablement and advisory engagements across different domains.'
+    title: pageSeo['/work'].title,
+    description: pageSeo['/work'].description
   },
   {
     path: '/about',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/About')),
-    title: 'About | Iva Rumora',
-    description: 'Product partner offering product management services and consulting across strategy, product, organisation and technology.'
+    title: pageSeo['/about'].title,
+    description: pageSeo['/about'].description
   },
   {
     path: '/about/startup-health',
     component: createLazyComponentWithErrorHandler(() => import('../pages/StartupHealth')),
-    title: 'Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics',
-    description: 'An interactive check of seven SaaS metrics, with a calculator for your own numbers.'
+    title: pageSeo['/about/startup-health'].title,
+    description: pageSeo['/about/startup-health'].description
   },
   {
     path: '/contact',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/ContactPage')),
-    title: 'Discuss a project | Iva Rumora',
-    description: 'Tell me about your organisation and the challenge you are working on.'
+    title: pageSeo['/contact'].title,
+    description: pageSeo['/contact'].description
   },
   {
     path: '/privacy',
     component: createLazyComponentWithErrorHandler(() => import('../pages/practice/Privacy')),
-    title: 'Privacy notice | Iva Rumora',
-    description: 'How personal data is handled on this website.'
+    title: pageSeo['/privacy'].title,
+    description: pageSeo['/privacy'].description
   }
 ];
 

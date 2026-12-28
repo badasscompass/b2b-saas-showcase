@@ -2,17 +2,11 @@ import { Mail, Linkedin, Calendar } from "lucide-react";
 import { site } from "@/content/site";
 import { PracticeLayout, Container, SectionLabel, Heading } from "@/components/practice/Layout";
 import { EnquiryForm } from "@/components/practice/EnquiryForm";
-import { useSEO } from "@/hooks/useSEO";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import { analyticsService } from "@/services/analyticsService";
 
 const ContactPage = () => {
-  useSEO({
-    title: `Discuss a project | ${site.name}`,
-    description: `Contact ${site.name}, product partner for product management services and consulting. Tell me about your organisation and the challenge you're working on.`,
-    keywords: ["contact", "product partner", "Iva Rumora", "LMN3"],
-    canonicalUrl: `${site.url}/contact`,
-    openGraph: { type: "website", url: `${site.url}/contact` },
-  });
+  usePageSEO("/contact");
 
   const direct = "flex items-center gap-3 font-manrope text-[#1A1A1A] hover:text-brand-action";
 

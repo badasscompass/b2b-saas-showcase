@@ -24,8 +24,9 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/irumora/",
   writing: "https://irumora.substack.com/",
   calendly: "https://calendly.com/iva-lmn3/30min",
-  portrait: "/lovable-uploads/195b913c-4f2a-4d17-9a3f-b9e1751cb51c.png", // TO CONFIRM: replace with a new professional portrait
-  url: "https://lmn3.digital",
+  portrait: "/lovable-uploads/iva-rumora-portrait.webp", // TO CONFIRM: replace with a new professional portrait
+  // The live domain redirects to www, so search engines should be given the www address.
+  url: "https://www.lmn3.digital",
   cta: { primary: "Discuss a project", secondary: "Explore my work", call: "Book a call" },
   responseTime: "usually within one working day", // TO CONFIRM
 };
@@ -364,6 +365,30 @@ export const healthCheck = {
   text: "You know your monthly revenue. But do you know how well you keep customers, what each one costs to win, and what they're worth over time? Check your vital signs with an interactive fitness readout.",
   cta: "Take the test",
 };
+
+/* Startup health page. */
+export const healthFaqs = [
+  {
+    q: "How do you tell if a startup is healthy?",
+    a: "Look at how its metrics work together, not at one number. Monthly recurring revenue (MRR) shows size, net revenue retention (NRR) shows how well customers stay and grow, and customer acquisition cost (CAC) shows what growth costs. The real signal is whether the business recovers faster than it exhausts itself.",
+  },
+  {
+    q: "What does monthly recurring revenue (MRR) tell you?",
+    a: "MRR is like body mass. You can be heavy and unhealthy, or lean and powerful. A big MRR doesn't tell you if the business is viable, just that it's large.",
+  },
+  {
+    q: "What does net revenue retention (NRR) indicate?",
+    a: "NRR is like cardiovascular resilience. At 115%, your existing customers are expanding without external stimulus. At 85%, you're constantly losing capacity and must compensate by acquiring more customers.",
+  },
+  {
+    q: "What is a healthy LTV to CAC ratio for SaaS?",
+    a: "For software as a service (SaaS), a ratio of customer lifetime value (LTV) to CAC of 3x or above is generally seen as healthy. Below 3x, acquisition costs too much for the value it brings. At 5x or higher, the product can fund its own growth.",
+  },
+  {
+    q: "What is a good CAC payback period?",
+    a: "A payback period of 6–9 months is healthy: you can reinvest repeatedly. 9–18 months is manageable, but watch your margins. Over 18 months, you need serious reserves or better efficiency.",
+  },
+];
 
 export const faqs = [
   {

@@ -3,8 +3,8 @@ import { site, services, engagementFormats, faqs } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useSEO } from "@/hooks/useSEO";
+import { Faq } from "@/components/practice/Faq";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 import { Check } from "lucide-react";
 import type { Service } from "@/content/site";
@@ -72,23 +72,7 @@ const ServiceTabs = ({ service, tone }: { service: Service; tone: string }) => (
 
 const Services = () => {
   useScrollDepth(PAGE);
-  useSEO({
-    title: `Services: Product Inception & Design, Development Enablement, Advisory | ${site.name}`,
-    description:
-      "Three service areas: Product Inception & Design, Product Development Enablement, and Strategic Product Advisory. Problems addressed, examples of activities and engagement formats.",
-    keywords: ["product management services", "product management consulting", "product development enablement", "product development", "product advisory", "Iva Rumora"],
-    canonicalUrl: `${site.url}/services`,
-    openGraph: { type: "website", url: `${site.url}/services` },
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      itemListElement: services.map((s, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        item: { "@type": "Service", name: s.name, description: s.intro, provider: { "@type": "Person", name: site.name } },
-      })),
-    },
-  });
+  usePageSEO("/services");
 
   return (
     <PracticeLayout>
@@ -145,14 +129,7 @@ const Services = () => {
       <Section id="faq" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="max-w-3xl py-20">
           <Heading className="mb-8 text-3xl leading-tight sm:text-4xl">Common questions</Heading>
-          <Accordion type="single" collapsible>
-            {faqs.map((f, i) => (
-              <AccordionItem key={f.q} value={`faq-${i}`}>
-                <AccordionTrigger className="text-left font-manrope text-base font-semibold">{f.q}</AccordionTrigger>
-                <AccordionContent className="font-manrope text-base leading-relaxed text-[#404040]">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <Faq items={faqs} />
         </Container>
       </Section>
 

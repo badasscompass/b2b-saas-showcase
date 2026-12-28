@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { enquiryAreas, site } from "@/content/site";
@@ -23,7 +23,11 @@ export const EnquiryForm = () => {
   const [errors, setErrors] = useState<Errors>({});
   const started = useRef(false);
   const [params] = useSearchParams();
-  const [area, setArea] = useState(() => enquiryAreas.find((a) => a.value === params.get("area"))?.value ?? "not-sure");
+  const [area, setArea] = useState("not-sure");
+  useEffect(() => {
+    const linked = enquiryAreas.find((a) => a.value === params.get("area"));
+    if (linked) setArea(linked.value);
+  }, [params]);
   const collaboration = area === "collaboration";
 
   const onFirstInput = () => {

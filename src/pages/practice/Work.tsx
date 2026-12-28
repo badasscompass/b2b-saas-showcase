@@ -4,7 +4,7 @@ import { site, services, caseStudies, type CaseStudy, type ServiceId } from "@/c
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, ServiceTags, ContactInvitation,
 } from "@/components/practice/Layout";
-import { useSEO } from "@/hooks/useSEO";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 import { analyticsService } from "@/services/analyticsService";
 
@@ -16,7 +16,7 @@ const details = [
   { key: "approach", label: "Approach" },
 ] as const;
 
-const hashId = () => (typeof window === "undefined" ? "" : decodeURIComponent(window.location.hash.slice(1)));
+const hashId = () => decodeURIComponent(window.location.hash.slice(1));
 
 const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; onToggle: () => void }) => {
   const panelId = `${study.id}-details`;
@@ -73,7 +73,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
 const Work = () => {
   const [filter, setFilter] = useState<ServiceId | "all">("all");
   // A case linked from Home (/work#id) starts open, so the visitor lands on the full story.
-  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set(caseStudies.some((c) => c.id === hashId()) ? [hashId()] : []));
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     const onHash = () => {
@@ -82,19 +82,13 @@ const Work = () => {
       setFilter("all");
       setOpenIds((prev) => new Set(prev).add(id));
     };
+    onHash();
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   useScrollDepth(PAGE);
-  useSEO({
-    title: `Selected Work | ${site.name}`,
-    description:
-      "Selected product strategy, development enablement and advisory engagements, from education and research to aviation operations software and PropTech. Context, challenge, approach and outcome for each.",
-    keywords: ["product strategy case study", "product management case study", "Iva Rumora"],
-    canonicalUrl: `${site.url}/work`,
-    openGraph: { type: "website", url: `${site.url}/work` },
-  });
+  usePageSEO("/work");
 
   const shown = filter === "all" ? caseStudies : caseStudies.filter((c) => c.services.includes(filter));
   const allOpen = shown.length > 0 && shown.every((c) => openIds.has(c.id));

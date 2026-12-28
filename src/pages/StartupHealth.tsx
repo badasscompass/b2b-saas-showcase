@@ -1,12 +1,13 @@
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { PracticeLayout, Container, Heading, SectionLabel } from "@/components/practice/Layout";
 import { HealthBody } from "@/components/practice/HealthBody";
-import { site } from "@/content/site";
+import { Faq } from "@/components/practice/Faq";
+import { healthFaqs, site } from "@/content/site";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useSEO } from "@/hooks/useSEO";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 import { analyticsService } from "@/services/analyticsService";
 import { ArrowRight, Heart, Clock, Activity, Info, Flame, Scale, TrendingDown, Wind } from "lucide-react";
@@ -552,16 +553,12 @@ const KPICalculator = () => {
 
 const SIDE_BY_SIDE = "(min-width: 1024px)"; // Tailwind lg
 
-const useSideBySide = () => {
-  const [matches, setMatches] = useState(() => window.matchMedia(SIDE_BY_SIDE).matches);
-  useEffect(() => {
-    const query = window.matchMedia(SIDE_BY_SIDE);
-    const update = () => setMatches(query.matches);
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return matches;
+const onSideBySideChange = (update: () => void) => {
+  const query = window.matchMedia(SIDE_BY_SIDE);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
 };
+const useSideBySide = () => useSyncExternalStore(onSideBySideChange, () => window.matchMedia(SIDE_BY_SIDE).matches, () => true);
 
 export default function StartupHealth() {
   const [activeMetric, setActiveMetric] = useState<string | null>("nrr");
@@ -573,80 +570,7 @@ export default function StartupHealth() {
   const openMetric = sideBySide ? activeMetric : listMetric;
   const selected = healthMetrics.find((m) => m.id === figureMetric);
 
-  useSEO({
-    title: "Is Your Startup Healthy? | The Fitness Checklist for SaaS Metrics — LMN3",
-    description: "MRR is weight. NRR is cardiovascular health. CAC is metabolic cost. LTV is lifespan. Discover whether your startup is an endurance athlete or headed for cardiac arrest.",
-    keywords: ["startup health", "SaaS metrics", "unit economics", "MRR", "NRR", "CAC", "LTV", "churn", "startup KPIs", "product metrics", "LMN3"],
-    canonicalUrl: "https://lmn3.digital/about/startup-health",
-    openGraph: {
-      type: "article",
-      image: "https://lmn3.digital/lovable-uploads/lmn3_logo_white.jpg",
-      url: "https://lmn3.digital/about/startup-health",
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: "@LMN3",
-      creator: "@IvaRumora",
-    },
-    structuredData: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lmn3.digital/" },
-            { "@type": "ListItem", "position": 2, "name": "About", "item": "https://lmn3.digital/about" },
-            { "@type": "ListItem", "position": 3, "name": "Startup Health", "item": "https://lmn3.digital/about/startup-health" }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What does MRR tell you about startup health?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "MRR (Monthly Recurring Revenue) is like body mass. You can be heavy and unhealthy, or lean and powerful. Big MRR doesn't tell you if the organism is viable — just that it's large."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is a healthy LTV to CAC ratio for SaaS?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A healthy LTV:CAC ratio is 3x or above. Below 3x means your acquisition cost outweighs the value generated. 5x or higher indicates strong unit economics where the product can fund its own growth."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What does Net Revenue Retention (NRR) indicate?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "NRR is like cardiovascular resilience. If NRR is 115%, your existing customers are expanding without external stimulus. If it's 85%, you're constantly losing capacity and must compensate by acquiring more customers."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is a good CAC payback period for startups?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A payback period of 6–9 months is healthy — you can reinvest repeatedly. 9–18 months is manageable but watch margins. Over 18 months means you need serious reserves or must improve efficiency."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do you diagnose if a startup is healthy using metrics?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Think of it as a body: MRR is weight, NRR is cardiovascular health, CAC is metabolic cost, LTV is lifespan, payback period is recovery time, and churn is muscle loss. The real signal is whether the organism recovers faster than it exhausts itself."
-              }
-            }
-          ]
-        }
-      ]
-    },
-  });
+  usePageSEO("/about/startup-health");
 
   useScrollDepth("startup-health");
 
@@ -746,6 +670,13 @@ export default function StartupHealth() {
 
         {/* KPI Calculator */}
         <KPICalculator />
+
+        <section id="faq" className="border-t border-[#E5E5E5]">
+          <Container className="max-w-3xl py-20">
+            <Heading className="mb-8 text-3xl leading-tight sm:text-4xl">Common questions about startup metrics</Heading>
+            <Faq items={healthFaqs} />
+          </Container>
+        </section>
 
         {/* CTA */}
         <section className="relative bg-gradient-to-r from-brand-red/10 to-brand-orange/15">

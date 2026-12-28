@@ -1,15 +1,6 @@
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://lmn3.digital/sitemap.xml
-
-# Block common bot paths
 Disallow: /api/
-Disallow: /_next/
-Disallow: /admin/
-Disallow: /.well-known/
-# Hidden A/B test variant
-Disallow: /v2
-# Internal CARNET HUB drafts (also noindex in page meta)
 Disallow: /HUB/
+
+Sitemap: https://www.lmn3.digital/sitemap.xml

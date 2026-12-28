@@ -6,30 +6,14 @@ import {
 } from "@/components/practice/Layout";
 import { SystemsDiagram } from "@/components/practice/SystemsDiagram";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
-import { useSEO } from "@/hooks/useSEO";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 
 const PAGE = "home";
 
 const Home = () => {
   useScrollDepth(PAGE);
-  useSEO({
-    title: `${site.name} | ${site.title}`,
-    description: site.positioning,
-    keywords: ["Iva Rumora", "product partner", "product management services", "product management consulting", "product strategy", "product development enablement", "product development", "LMN3"],
-    canonicalUrl: `${site.url}/`,
-    openGraph: { type: "website", url: `${site.url}/` },
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: `${site.practice} · ${site.name}`,
-      url: site.url,
-      description: site.positioning,
-      founder: { "@type": "Person", name: site.name, jobTitle: site.title, sameAs: [site.linkedin, site.writing] },
-      areaServed: "Worldwide",
-      serviceType: services.map((s) => s.name),
-    },
-  });
+  usePageSEO("/");
 
   const featured = caseStudies.filter((c) => c.featured);
 

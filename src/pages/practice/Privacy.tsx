@@ -1,6 +1,6 @@
 import { site } from "@/content/site";
 import { PracticeLayout, Container, SectionLabel, Heading } from "@/components/practice/Layout";
-import { useSEO } from "@/hooks/useSEO";
+import { usePageSEO } from "@/hooks/usePageSEO";
 
 /*
  * DRAFT privacy notice: needs legal review before launch. TO CONFIRM.
@@ -59,11 +59,7 @@ const sections: { heading: string; body: (string | string[])[] }[] = [
 ];
 
 const Privacy = () => {
-  useSEO({
-    title: `Privacy notice | ${site.name}`,
-    description: "How personal data is handled on this website: enquiries, cookies, analytics and your rights.",
-    canonicalUrl: `${site.url}/privacy`,
-  });
+  usePageSEO("/privacy");
 
   return (
     <PracticeLayout>

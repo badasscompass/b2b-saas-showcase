@@ -6,31 +6,14 @@ import {
   PracticeLayout, Container, Section, SectionLabel, Heading, PrimaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
-import { useSEO } from "@/hooks/useSEO";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 
 const PAGE = "about";
 
 const About = () => {
   useScrollDepth(PAGE);
-  useSEO({
-    title: `About ${site.name} | ${site.title}`,
-    description: `${site.name} is an independent product partner, offering product management services and consulting across business strategy, product development, organisational structures and technology. LMN3 is her practice.`,
-    keywords: ["Iva Rumora", "product partner", "product management", "about", "LMN3"],
-    canonicalUrl: `${site.url}/about`,
-    openGraph: { type: "profile", url: `${site.url}/about`, image: `${site.url}${site.portrait}` },
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.title,
-      url: `${site.url}/about`,
-      image: `${site.url}${site.portrait}`,
-      sameAs: [site.linkedin, site.writing],
-      worksFor: { "@type": "Organization", name: site.practice, url: site.url },
-      knowsAbout: about.expertise,
-    },
-  });
+  usePageSEO("/about");
 
   return (
     <PracticeLayout>
