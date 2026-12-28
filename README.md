@@ -38,7 +38,7 @@ npm run dev
 
 **Preview locally, without using Vercel deployments**
 
-`npm run dev` opens the site at http://localhost:8080 and refreshes as files change. To check the finished version, run `npm run build` first.
+`npm run dev` opens the site at http://localhost:8080 and refreshes as files change.
 
 Pushes to `claude/*` branches are saved on GitHub but not deployed (`git.deploymentEnabled` in `vercel.json`). Pushing to `main` publishes the live site. For an online preview, push to a branch with another name, such as `preview`.
 
