@@ -9,6 +9,8 @@ export const site = {
   practice: "LMN3",
   title: "Product Lead Partner",
   offering: "Product management services and consulting",
+  /* Small label above the homepage headline. */
+  heroLabel: "Senior product leadership and consulting",
   // Homepage hero, top to bottom. Each headline question starts on its own line.
   headline: ["Going too fast without moving forward?", "Feeling stuck in the complexity of AI solutions?"],
   heroContext:
@@ -147,7 +149,7 @@ export const services: Service[] = [
   },
 ];
 
-export const engagementFormats = [
+export const engagementFormats: { name: string; detail: string; text: string; example?: { label: string; to: string } }[] = [
   {
     name: "Initial conversation",
     detail: "30 minutes, no charge",
@@ -160,8 +162,14 @@ export const engagementFormats = [
   },
   {
     name: "Ongoing advisory",
-    detail: "Retainer or interim leadership role",
-    text: "Regular senior input on a monthly retainer, or an interim leadership role within your organisation. The scope is adjusted as needs change.",
+    detail: "Monthly retainer",
+    text: "Regular senior input on product decisions. The scope is adjusted as needs change.",
+  },
+  {
+    name: "Interim product leadership",
+    detail: "Embedded in your team, for an agreed period",
+    text: "I step in as your product lead while you hire, prepare for investment or go through a change. I set product direction and priorities, work with your team day to day, and prepare the handover to whoever takes over.",
+    example: { label: "See an example: interim Head of Product in PropTech", to: "/work#proptech-regulation" },
   },
 ];
 
@@ -172,6 +180,11 @@ export const audience = {
     "Technology startups and scale-ups that need senior product expertise",
     "Research and innovation organisations",
     "Public-interest and mission-driven organisations",
+  ],
+  notFit: [
+    "Extra hands for delivery, without a say in product decisions",
+    "Someone to confirm a decision that's already been made",
+    "Day-to-day running of your organisation's operations",
   ],
   roles: ["Founders and CEOs", "Programme and Innovation Directors", "Chief Digital Officers", "Transformation Directors"],
 };

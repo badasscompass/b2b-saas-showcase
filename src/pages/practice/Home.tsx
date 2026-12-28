@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { site, services, caseStudies, audience, approach } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, ApproachHeading, PrimaryCta, SecondaryCta, CaseStudySummary, ContactInvitation,
@@ -23,7 +23,7 @@ const Home = () => {
       <Container className="grid gap-12 pb-16 pt-10 sm:py-24 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p className="mb-6 font-manrope text-sm font-semibold text-[#525252]">
-            {site.offering}
+            {site.heroLabel}
           </p>
           <Heading as="h1" className="text-[2rem] leading-[1.15] sm:text-[2.75rem] lg:text-5xl">
             {site.headline.map((q) => <span key={q} className="block [&+span]:mt-3">{q} </span>)}
@@ -128,6 +128,17 @@ const Home = () => {
               <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Usually with</h3>
               <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
                 {audience.roles.map((r) => <li key={r} className="border-l-2 border-[#E5E5E5] pl-4">{r}</li>)}
+              </ul>
+            </div>
+            <div className="border-t border-[#E5E5E5] pt-8 sm:col-span-2">
+              <h3 className="mb-4 font-manrope font-bold text-[#1A1A1A]">Probably not the right fit if you need</h3>
+              <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
+                {audience.notFit.map((n) => (
+                  <li key={n} className="flex gap-3">
+                    <X className="mt-1 h-4 w-4 shrink-0 text-[#6B6B6B]" aria-hidden="true" />
+                    {n}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
