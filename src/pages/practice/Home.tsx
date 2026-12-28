@@ -117,7 +117,6 @@ const Home = () => {
                   <div className="flex flex-col rounded-lg bg-[#FAFAF7] p-6">
                     <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">Example of work</p>
                     <p className="font-manrope font-semibold leading-snug text-[#1A1A1A]">{study.title}</p>
-                    {study.role && <p className="mt-2 font-manrope text-sm leading-relaxed text-[#525252]">{study.role}</p>}
                     <Link to={`/work#${study.id}`} aria-label={`Read the case: ${study.title}`} className="mt-auto inline-flex items-center gap-2 self-start pt-5 font-manrope font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action">
                       Read the case <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>

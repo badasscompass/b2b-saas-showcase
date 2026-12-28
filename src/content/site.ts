@@ -187,7 +187,7 @@ export const audience = {
     {
       name: "Established organisations and product teams",
       text: "Developing new digital products or transforming existing services.",
-      roles: "Chief Digital Officers and Transformation Directors",
+      roles: "Chief Digital Officers and VPs of R&D or Product",
       example: "aviation-operations",
     },
     {
