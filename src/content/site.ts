@@ -12,9 +12,9 @@ export const site = {
   /* Small label above the homepage headline. */
   heroLabel: "Senior product leadership and consulting",
   // Homepage hero, top to bottom. Each headline question starts on its own line.
-  headline: ["Going too fast without moving forward?", "Feeling stuck in the complexity of AI solutions?"],
+  headline: ["Going too fast, but not moving forward?", "Feeling stuck in the complexity of AI solutions?"],
   heroContext:
-    "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output? Which part of it is solutioning ‘fiction’, and which is value customers can recognise?",
+    "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output?",
   heroLead:
     "Let's start by sorting your product challenges through a human-centric lens, with elementary principles that still hold.",
   /* The logo tagline, set lightly along the sides of the hero diagram. */
