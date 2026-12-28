@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ImageIcon } from "lucide-react";
 import { site, services, caseStudies, type CaseStudy, type ServiceId } from "@/content/site";
 import {
   PracticeLayout, Container, Section, SectionLabel, Heading, ServiceTags, ContactInvitation,
 } from "@/components/practice/Layout";
 import { usePageSEO } from "@/hooks/usePageSEO";
+import { useIsPreviewSite } from "@/hooks/useIsPreviewSite";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 import { analyticsService } from "@/services/analyticsService";
 
@@ -18,13 +19,34 @@ const details = [
 
 const hashId = () => decodeURIComponent(window.location.hash.slice(1));
 
+/** The case's visual. Until one is supplied, previews show where it will go. */
+const Thumbnail = ({ image }: { image: CaseStudy["image"] }) => (
+  <figure>
+    <div className="aspect-[4/3] overflow-hidden rounded-lg border border-[#E5E5E5] bg-[#FAFAF7]">
+      {image ? (
+        <img src={image.src} alt={image.alt} width={960} height={720} loading="lazy" decoding="async" className="h-full w-full object-cover object-left-top" />
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center font-manrope text-sm text-[#6B6B6B]">
+          <ImageIcon className="h-6 w-6" aria-hidden="true" />
+          Image to be added
+        </div>
+      )}
+    </div>
+    {image?.caption && <figcaption className="mt-2 font-manrope text-sm text-[#525252]">{image.caption}</figcaption>}
+  </figure>
+);
+
 const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; onToggle: () => void }) => {
   const panelId = `${study.id}-details`;
+  const preview = useIsPreviewSite();
+  const visual = Boolean(study.image) || preview;
   return (
     <Section id={study.id} page={PAGE} className="border-b border-[#E5E5E5]">
       <Container className="py-10 sm:py-12">
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-          <header className="lg:col-span-5">
+        {/* With a visual: thumbnail on the left, text on the right. Without: heading on the left, outcome on the right. */}
+        <div className={visual ? "grid gap-6 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5" : "grid gap-6 lg:grid-cols-12 lg:gap-10"}>
+          {visual && <div className="w-44 md:col-span-4 md:row-span-2 md:w-auto"><Thumbnail image={study.image} /></div>}
+          <header className={visual ? "md:col-span-8" : "lg:col-span-5"}>
             <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
               {study.domain}
               <span className="block">{study.year}{study.duration && ` · ${study.duration}`}</span>
@@ -32,7 +54,7 @@ const CaseRow = ({ study, open, onToggle }: { study: CaseStudy; open: boolean; o
             <Heading as="h2" className="text-2xl leading-snug sm:text-[1.75rem]">{study.title}</Heading>
             {study.role && <p className="mt-3 font-manrope font-semibold text-[#1A1A1A]">{study.role}</p>}
           </header>
-          <div className="lg:col-span-7">
+          <div className={visual ? "md:col-span-8" : "lg:col-span-7"}>
             <div className="brand-edge-l mb-5 pl-4">
               <p className="mb-1 font-manrope text-xs font-bold uppercase tracking-[0.12em] text-brand-action">Outcome</p>
               <p className="font-manrope text-lg leading-relaxed text-[#1A1A1A]">{study.outcome}</p>

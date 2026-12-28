@@ -266,6 +266,11 @@ export interface CaseStudy {
   challenge: string;
   approach: string;
   outcome: string;
+  /**
+   * Small proof-of-work visual, e.g. a screenshot with client details removed. Put the file in public/work.
+   * Shown as 4:3, keeping the top left corner; at least 960 x 720 px. Without it, the live site shows the text only.
+   */
+  image?: { src: string; alt: string; caption?: string };
 }
 
 /* Anonymised by default. TO CONFIRM: which clients may be named. */
