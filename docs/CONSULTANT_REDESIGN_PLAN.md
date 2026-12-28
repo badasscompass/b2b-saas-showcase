@@ -1,5 +1,10 @@
 # Website update: review and plan
 
+> **Status, 28 December 2026:** the redesign went live on `main` on this date. The previous site is kept on
+> `backup/main-2026-12-28`. Changes since launch: Home leads with senior product leadership, and "Who I work with"
+> has three groups with an example of work each (replacing "Selected work"); Services offers interim product
+> leadership as an alternative to scoped work. The plan below is the original and is partly superseded.
+
 Branch: `claude/ecstatic-wright-qyx1it` · Draft PR: badasscompass/b2b-saas-showcase#17 · Revised December 2026 against the *Website Update Brief: Independent Strategic Product Consulting*
 
 > **About the evidence.** This review comes from reading the site's code and copy against the brief. I had no access to GA4 (Google Analytics 4), Microsoft Clarity or HubSpot data. The diagnosis of low engagement is my own judgement, not measured. Where a point rests on a standard, the standard is named.
