@@ -30,7 +30,7 @@ const faqGraph = (path: string, items: { q: string; a: string }[]) => ({
 export const pageSeo: Record<string, PageSeo> = {
   "/": {
     title: "Iva Rumora | Product Lead Partner, Product Management Consulting",
-    description: `${site.offering} by ${site.name}. ${site.positioning}`,
+    description: `${site.offering} by ${site.name}, B2B SaaS specialist. ${site.positioning}`,
     type: "website",
   },
   "/services": {
@@ -71,7 +71,7 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   "/about": {
     title: `About ${site.name} | Independent Product Lead Partner`,
-    description: `${site.name} is an independent product lead partner with 10 years of experience, from delivery and go-to-market to product leadership, working through ${site.practice}.`,
+    description: `${site.name} is an independent product lead partner specialising in B2B SaaS, UX, growth and onboarding, with 10 years of experience from delivery to product leadership.`,
     type: "profile",
     image: site.portrait,
   },

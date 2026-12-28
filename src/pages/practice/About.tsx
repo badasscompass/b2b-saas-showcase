@@ -26,6 +26,7 @@ const About = () => {
         {/* Second row, so the portrait starts level with the intro */}
         <div className="lg:col-span-7 lg:col-start-1">
           <p className="font-editorial text-2xl leading-snug text-[#1A1A1A]">{about.intro}</p>
+          <p className="brand-edge-l mt-6 pl-4 font-manrope text-lg leading-relaxed text-[#1A1A1A]">{about.focus}</p>
           <div className="mt-10">
             <NumberedTabs
               id="about-me"

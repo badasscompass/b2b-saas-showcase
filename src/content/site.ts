@@ -10,7 +10,7 @@ export const site = {
   title: "Product Lead Partner",
   offering: "Product management services and consulting",
   /* Small label above the homepage headline. */
-  heroLabel: "Senior product leadership and consulting",
+  heroLabel: "Senior product leadership · B2B SaaS specialist",
   // Homepage hero, top to bottom. Each headline question starts on its own line.
   headline: ["Going too fast, but not moving forward?", "Feeling stuck in the complexity of AI solutions?"],
   heroContext:
@@ -87,6 +87,7 @@ export const services: Service[] = [
       "Stakeholder and user needs analysis",
       "Service journeys and experience mapping",
       "Product vision and value proposition",
+      "UX and onboarding flows",
       "Prototyping and concept testing",
       "Functional and capability definition",
       "Requirements and development roadmaps",
@@ -219,6 +220,7 @@ export const services: Service[] = [
       "Independent assessment of product direction",
       "Strategic prioritisation and decision support",
       "Product and service fit assessment",
+      "UX, onboarding and growth reviews",
       "Product decision-making advice",
       "Identification of structural risks and dependencies",
     ],
@@ -530,6 +532,9 @@ export const caseStudies: CaseStudy[] = [
 export const about = {
   intro:
     "I'm Iva Rumora, an independent product lead partner. I bring 10 years of experience across diverse product-centred roles, from delivery and go-to-market (GTM) to product leadership.",
+  /* Shown under the intro on the About page. */
+  focus:
+    "I specialise in B2B software as a service (SaaS), with a particular interest in user experience (UX) and growth. Onboarding is where the two meet, and where I go deepest: helping new users reach value sooner.",
   // Shown as three tabs on the About page; labels are short summaries of each paragraph.
   paragraphs: [
     {
@@ -562,6 +567,8 @@ export const about = {
     "Stakeholder insight and synthesis",
     "Product roadmapping and prioritisation",
     "AI product development and evaluation",
+    "UX for B2B SaaS products",
+    "Product growth and user onboarding",
   ],
   credentials: [
     "Speaker at Product World Europe and Ladies of New Business: Product edition",
@@ -614,7 +621,7 @@ export const faqs = [
   },
   {
     q: "Do you work in a particular industry?",
-    a: "No. I've worked in fields as different as aviation, property technology, and education and research. What these projects share is the kind of question: one with many moving parts, where several people need to find a shared way forward.",
+    a: "I specialise in B2B software as a service (SaaS) rather than in one industry. I've worked in fields as different as aviation, property technology, and education and research. What these projects share is the kind of question: one with many moving parts, where several people need to find a shared way forward.",
   },
   {
     q: "Remote or on site?",
