@@ -72,7 +72,7 @@ export const services: Service[] = [
     number: "1",
     name: "Product Inception & Design",
     short: "inception and design",
-    summary: "From an opportunity, challenge or stakeholder need to a meaningful product or service concept and a direction for developing it.",
+    summary: "For ideas that aren't yet a clear product. I help you define it and make it visible.",
     intro:
       "For ideas that aren't yet a clear product. I help you define who it is for, what it should do and why it matters, then make it visible through maps, diagrams and a prototype.",
     problems: [
@@ -141,7 +141,7 @@ export const services: Service[] = [
     number: "2",
     name: "Product Development Enablement",
     short: "development enablement",
-    summary: "From defined product concepts and requirements to a clear, feasible development approach.",
+    summary: "For agreed concepts that aren't ready to build. I turn them into specifications and clear priorities.",
     intro:
       "For agreed concepts that aren't ready to build. I turn them into specifications, priorities and acceptance criteria that business and development teams read the same way.",
     // TO CONFIRM: problems drafted to match the new service description
@@ -205,7 +205,7 @@ export const services: Service[] = [
     number: "3",
     name: "Strategic Product Advisory",
     short: "advisory",
-    summary: "Independent expertise and structured guidance for complex product and service decisions.",
+    summary: "For decisions that need an independent, senior view of the options and risks.",
     intro:
       "For decisions that need an independent, senior view. I assess the options and risks, tell you what I would do, and stay available as the product evolves.",
     problems: [
