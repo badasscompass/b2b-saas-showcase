@@ -355,6 +355,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Restore a working delivery rhythm without pausing development.",
     approach: "Restructured the backlog, focused the first sprint on stabilising fixes, and in the second sprint resolved a contributor bottleneck that was causing conflicts. Agreed clearer working guidelines with the team.",
     outcome: "A functional delivery flow re-established within two sprints, with the main bottleneck cleared.",
+    image: {
+      src: "/work/travel-technology.webp",
+      alt: "Add Hotel form from a travel technology platform, with fields for rating, contracted rate, contact details, address and port.",
+      caption: "Hotel set-up form from the platform",
+    },
   },
   {
     id: "platform-positioning",
