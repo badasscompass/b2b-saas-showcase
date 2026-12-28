@@ -333,6 +333,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The product served several roles (owners, residents, managers) without a clear core, and growth options were unclear.",
     approach: "As interim Head of Product, stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
     outcome: "A growth path built on a compliance-driven module, connecting the existing community product to a scalable B2B opportunity.",
+    image: {
+      src: "/work/proptech-regulation.webp",
+      alt: "Funding readiness certificate for a building renovation: eligibility criteria for energy class, smart building and CO₂ reduction, and recommended funding programmes.",
+      caption: "Compliance module: funding readiness",
+    },
   },
   {
     id: "delivery-model",
