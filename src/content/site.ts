@@ -389,6 +389,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Decide what to fix, what to drop and where the product's edge lay.",
     approach: "Light-touch advisory through hourly sessions spread over the three months, covering priorities, user experience and value delivery.",
     outcome: "The product moved from beta to a functional state, with a clearer direction for its next phase.",
+    image: {
+      src: "/work/ai-developer-tools.webp",
+      alt: "AI developer tool showing a code editor next to a task board, with a backlog of development tasks.",
+      caption: "Code editor and task board, name removed",
+    },
   },
 ];
 
