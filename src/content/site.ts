@@ -378,7 +378,7 @@ export interface CaseStudy {
   outcome: string;
   /**
    * Small proof-of-work visual, e.g. a screenshot with client details removed. Put the file in public/work.
-   * Shown as 4:3, keeping the top left corner; at least 960 x 720 px. Without it, the live site shows the text only.
+   * Shown as 4:3, keeping the top left corner; at least 960 x 720 px. Without it, a faded logo is shown.
    */
   image?: { src: string; alt: string; caption?: string };
 }
