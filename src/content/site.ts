@@ -193,7 +193,7 @@ export const diagram: { label: string; intro: string; points: Record<DiagramKey,
 export const approach = {
   /* The middle word is set in italics. */
   heading: ["Most product problems aren't", "only", "product problems."],
-  text: "I work across business strategy, product development and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it in the rapidly changing era of AI.",
+  text: "With 10 years in product, from delivery to product leadership, I work across business strategy, product development and technology to help you get unstuck and bring your vision to market in a short time. Three principles guide how I do it in the rapidly changing era of AI.",
   // Home page tabs. TO CONFIRM: descriptions are drafts.
   principles: [
     { title: "Emerge", text: "Start with people and the problem. I look past symptoms and ready-made solutions to what is really needed, so that a clear product direction can emerge." },
@@ -316,7 +316,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const about = {
   intro:
-    "I'm Iva Rumora, an independent product partner. I bring 10 years of experience across diverse product-centred roles, from delivery to go-to-market (GTM).",
+    "I'm Iva Rumora, an independent product partner. I bring 10 years of experience across diverse product-centred roles, from delivery and go-to-market (GTM) to product leadership.",
   // Shown as three tabs on the About page; labels are short summaries of each paragraph.
   paragraphs: [
     {

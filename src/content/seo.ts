@@ -71,7 +71,7 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   "/about": {
     title: `About ${site.name} | Independent Product Partner`,
-    description: `${site.name} is an independent product partner with 10 years of experience across product roles, from delivery to go-to-market, working through ${site.practice}.`,
+    description: `${site.name} is an independent product partner with 10 years of experience, from delivery and go-to-market to product leadership, working through ${site.practice}.`,
     type: "profile",
     image: site.portrait,
   },
