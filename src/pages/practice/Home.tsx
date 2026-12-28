@@ -19,21 +19,21 @@ const Home = () => {
   return (
     <PracticeLayout>
       {/* 1. Positioning */}
-      <Container className="grid gap-12 pb-16 pt-10 sm:py-24 lg:grid-cols-12 lg:items-center">
+      <Container className="grid gap-12 pb-16 pt-6 sm:pb-20 sm:pt-12 lg:grid-cols-12 lg:items-center lg:pt-10 short:items-start short:pt-7">
         <div className="lg:col-span-7">
-          <p className="mb-6 font-manrope text-sm font-semibold text-[#525252]">
+          <p className="mb-4 font-manrope text-sm font-semibold text-[#525252]">
             {site.heroLabel}
           </p>
-          <Heading as="h1" className="text-[2rem] leading-[1.15] sm:text-[2.75rem] lg:text-5xl">
-            {site.headline.map((q) => <span key={q} className="block [&+span]:mt-3">{q} </span>)}
+          <Heading as="h1" className="text-[2rem] leading-[1.15] sm:text-[2.75rem] lg:text-5xl short:text-[2.5rem]">
+            {site.headline.map((q) => <span key={q} className="block [&+span]:mt-2">{q} </span>)}
           </Heading>
-          <p className="mt-6 max-w-xl font-manrope text-lg leading-relaxed text-[#404040]">
+          <p className="mt-5 max-w-2xl font-manrope text-lg leading-relaxed text-[#404040] short:text-base short:leading-relaxed">
             {site.heroContext}
           </p>
-          <p className="text-balance mt-6 max-w-xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
+          <p className="text-balance mt-5 max-w-2xl font-manrope text-xl font-semibold leading-snug text-[#1A1A1A]">
             {site.heroLead}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <PrimaryCta location="home_hero" />
             <SecondaryCta location="home_hero" />
           </div>

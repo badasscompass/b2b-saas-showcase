@@ -124,17 +124,17 @@ export const CookieConsent = () => {
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg z-50">
-      <div className="container mx-auto max-w-7xl">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 shadow-lg z-50">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col md:flex-row items-start justify-between gap-3 md:items-center md:gap-6">
           <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-900 mb-2 font-manrope">Cookie Consent</h3>
             <p className="text-gray-600 font-manrope text-sm">
+              <strong className="font-semibold text-gray-900">Cookie consent.</strong>{' '}
               This site uses analytics cookies to understand how it is used. They are set only if you click "Accept All".{' '}
               <a href="/privacy" className="underline text-gray-900">Privacy notice</a>
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+          <div className="flex flex-row gap-3 flex-shrink-0">
             <Button
               variant="outline"
               onClick={handleDecline}

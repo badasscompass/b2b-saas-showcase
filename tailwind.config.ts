@@ -23,6 +23,10 @@ export default {
       },
     },
     extend: {
+    	screens: {
+    		// Laptops with little height, so the hero buttons stay above the cookie bar.
+    		short: { raw: '(min-width: 1024px) and (max-height: 790px)' },
+    	},
       fontFamily: {
         manrope: ['Manrope', 'sans-serif'],
         editorial: ['Newsreader', 'Georgia', 'serif'],
