@@ -306,7 +306,7 @@ export const caseStudies: CaseStudy[] = [
     image: {
       src: "/work/aviation-operations.webp",
       alt: "Dashboard for a cancelled flight: hotel budget and costs, passengers grouped by needs action, monitoring and resolved, and a booking list with statuses.",
-      caption: "Operations dashboard, names blurred",
+      caption: "Operations dashboard (branding anonymised)",
     },
   },
   {
@@ -375,7 +375,7 @@ export const caseStudies: CaseStudy[] = [
     image: {
       src: "/work/content-platform.webp",
       alt: "Product website: the headline Backend? Handled. Frontend - all yours, a short value proposition, and an overview of key capabilities.",
-      caption: "Product website, name removed",
+      caption: "Product website (branding anonymised)",
     },
   },
   {
@@ -392,7 +392,7 @@ export const caseStudies: CaseStudy[] = [
     image: {
       src: "/work/ai-developer-tools.webp",
       alt: "AI developer tool showing a code editor next to a task board, with a backlog of development tasks.",
-      caption: "Code editor and task board, name removed",
+      caption: "Code editor and task board (branding anonymised)",
     },
   },
 ];
