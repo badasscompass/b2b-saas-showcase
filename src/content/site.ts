@@ -298,6 +298,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Technical and domain assumptions hadn't been tested with airline stakeholders, and operations teams needed workflows that held up under real disruption.",
     approach: "Ran a pilot-readiness assessment with industry stakeholders, refined the core business logic, improved the operations-team user experience and prototyped an AI co-pilot to support agents during disruption events.",
     outcome: "Pilot readiness validated, business logic refined, and the AI co-pilot concept prototyped for the next phase.",
+    image: {
+      src: "/work/aviation-operations.webp",
+      alt: "Dashboard for a cancelled flight: hotel budget and costs, passengers grouped by needs action, monitoring and resolved, and a booking list with statuses.",
+      caption: "Operations dashboard, names blurred",
+    },
   },
   {
     id: "music-streaming-contest",
