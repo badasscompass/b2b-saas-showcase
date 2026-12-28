@@ -482,6 +482,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "B2B content-management infrastructure",
     year: 2024,
     duration: "2 months",
+    country: "Croatia",
     services: ["inception-design"],
     context: "An agency's in-house team was building a backend-as-a-service product for content-management use cases.",
     challenge: "The team lacked a shared definition of the product, its users and its scope.",
@@ -511,7 +512,6 @@ export const caseStudies: CaseStudy[] = [
       caption: "Code editor and task board (branding anonymised)",
     },
   },
-  // TO CONFIRM: outcome and service tag
   {
     id: "banking-cx-research",
     title: "Comparing customer experience across Croatia's five largest banks",
