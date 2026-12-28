@@ -185,13 +185,13 @@ export const engagementFormats: EngagementFormat[] = [
 export const audience = {
   groups: [
     {
-      name: "Established companies",
+      name: "Established organisations and product teams",
       text: "Developing new digital products or transforming existing services.",
       roles: "Chief Digital Officers and Transformation Directors",
       example: "aviation-operations",
     },
     {
-      name: "Startups and scale-ups",
+      name: "Growth startups and scaleups",
       text: "Needing senior product expertise as the product takes shape or grows.",
       roles: "Founders and CEOs",
       example: "proptech-regulation",
