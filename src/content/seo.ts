@@ -29,7 +29,7 @@ const faqGraph = (path: string, items: { q: string; a: string }[]) => ({
 
 export const pageSeo: Record<string, PageSeo> = {
   "/": {
-    title: "Iva Rumora | Product Partner, Product Management Consulting",
+    title: "Iva Rumora | Product Lead Partner, Product Management Consulting",
     description: `${site.offering} by ${site.name}. ${site.positioning}`,
     type: "website",
   },
@@ -70,8 +70,8 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "/about": {
-    title: `About ${site.name} | Independent Product Partner`,
-    description: `${site.name} is an independent product partner with 10 years of experience, from delivery and go-to-market to product leadership, working through ${site.practice}.`,
+    title: `About ${site.name} | Independent Product Lead Partner`,
+    description: `${site.name} is an independent product lead partner with 10 years of experience, from delivery and go-to-market to product leadership, working through ${site.practice}.`,
     type: "profile",
     image: site.portrait,
   },
@@ -84,7 +84,7 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   "/contact": {
     title: `Contact ${site.name} | Discuss a Product Project`,
-    description: `Contact ${site.name}, product partner. Tell me about your organisation and the challenge you're working on, or book a free 30-minute call.`,
+    description: `Contact ${site.name}, product lead partner. Tell me about your organisation and the challenge you're working on, or book a free 30-minute call.`,
     type: "website",
   },
   "/privacy": {

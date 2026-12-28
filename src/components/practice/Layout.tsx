@@ -142,7 +142,7 @@ const Header = () => {
           <span className="h-8 w-px bg-[#E5E5E5]" aria-hidden="true" />
           <span className="leading-tight">
             <span className="block font-manrope text-[1.05rem] font-bold text-[#1A1A1A]">{site.name}</span>
-            <span className="hidden font-manrope text-xs text-[#525252] sm:block">{site.headerTitle}</span>
+            <span className="hidden font-manrope text-xs text-[#525252] sm:block">{site.title}</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
