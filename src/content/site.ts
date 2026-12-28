@@ -369,8 +369,8 @@ export const caseStudies: CaseStudy[] = [
     outcome: "A shared product definition and pitch used both internally and in external conversations.",
     image: {
       src: "/work/content-platform.webp",
-      alt: "Product website headline: Document Management and Metadata Storage Backend, with a Try it out button.",
-      caption: "Product website headline, name removed",
+      alt: "Product website: the headline Backend? Handled. Frontend - all yours, a short value proposition, and an overview of key capabilities.",
+      caption: "Product website, name removed",
     },
   },
   {
