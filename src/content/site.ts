@@ -181,20 +181,33 @@ export const engagementFormats: EngagementFormat[] = [
   },
 ];
 
+/* "Who I work with" on the home page: three groups, each with an example from caseStudies below. */
 export const audience = {
-  organisations: [
-    "Established companies developing new digital products or transforming existing services",
-    "Digital hubs and accelerators needing product advisors",
-    "Technology startups and scale-ups that need senior product expertise",
-    "Research and innovation organisations",
-    "Public-interest and mission-driven organisations",
+  groups: [
+    {
+      name: "Established companies",
+      text: "Developing new digital products or transforming existing services.",
+      roles: "Chief Digital Officers and Transformation Directors",
+      example: "aviation-operations",
+    },
+    {
+      name: "Startups and scale-ups",
+      text: "Needing senior product expertise as the product takes shape or grows.",
+      roles: "Founders and CEOs",
+      example: "proptech-regulation",
+    },
+    {
+      name: "Digital hubs, research and public-interest organisations",
+      text: "Needing a product advisor for innovation, research or mission-driven programmes.",
+      roles: "Programme and Innovation Directors",
+      example: "nren-think-do-tank",
+    },
   ],
   notFit: [
     "Extra hands for delivery, without a say in product decisions",
     "Someone to confirm a decision that's already been made",
     "Day-to-day running of your organisation's operations",
   ],
-  roles: ["Founders and CEOs", "Programme and Innovation Directors", "Chief Digital Officers", "Transformation Directors"],
 };
 
 export type DiagramKey = "strategy" | "organisation" | "technology" | "product";
@@ -243,7 +256,6 @@ export interface CaseStudy {
   challenge: string;
   approach: string;
   outcome: string;
-  featured?: boolean;
 }
 
 /* Anonymised by default. TO CONFIRM: which clients may be named. */
@@ -259,7 +271,6 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
     approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
     outcome: "A four-year operational and strategic trajectory, with key services, messaging and digital tools ready for the launch phase.",
-    featured: true,
   },
   {
     id: "aviation-operations",
@@ -272,7 +283,6 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Technical and domain assumptions hadn't been tested with airline stakeholders, and operations teams needed workflows that held up under real disruption.",
     approach: "Ran a pilot-readiness assessment with industry stakeholders, refined the core business logic, improved the operations-team user experience and prototyped an AI co-pilot to support agents during disruption events.",
     outcome: "Pilot readiness validated, business logic refined, and the AI co-pilot concept prototyped for the next phase.",
-    featured: true,
   },
   {
     id: "music-streaming-contest",
@@ -298,7 +308,6 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The product served several roles (owners, residents, managers) without a clear core, and growth options were unclear.",
     approach: "As interim Head of Product, stabilised the product core, redefined community types and roles, and improved onboarding. A short discovery-to-strategy sprint then examined upcoming EU regulatory mandates as a route to growth.",
     outcome: "A growth path built on a compliance-driven module, connecting the existing community product to a scalable B2B opportunity.",
-    featured: true,
   },
   {
     id: "delivery-model",

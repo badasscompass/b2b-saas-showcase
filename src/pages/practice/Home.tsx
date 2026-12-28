@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import { site, services, caseStudies, audience, approach } from "@/content/site";
 import {
-  PracticeLayout, Container, Section, SectionLabel, Heading, ApproachHeading, PrimaryCta, SecondaryCta, CaseStudySummary, ContactInvitation,
+  PracticeLayout, Container, Section, SectionLabel, Heading, ApproachHeading, PrimaryCta, SecondaryCta, ContactInvitation,
 } from "@/components/practice/Layout";
 import { SystemsDiagram } from "@/components/practice/SystemsDiagram";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
@@ -15,7 +15,6 @@ const Home = () => {
   useScrollDepth(PAGE);
   usePageSEO("/");
 
-  const featured = caseStudies.filter((c) => c.featured);
 
   return (
     <PracticeLayout>
@@ -94,53 +93,49 @@ const Home = () => {
         </Container>
       </Section>
 
-      {/* 4. Selected work */}
-      <Section id="experience" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
+      {/* 4. Who it's for, each with an example of work */}
+      <Section id="who" page={PAGE} className="border-t border-[#E5E5E5] bg-white">
         <Container className="py-20">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <SectionLabel number="03">Selected work</SectionLabel>
-              <Heading className="max-w-2xl text-3xl leading-tight sm:text-4xl">Recent projects across different domains</Heading>
+              <SectionLabel number="03">Who I work with</SectionLabel>
+              <Heading className="max-w-2xl text-3xl leading-tight sm:text-4xl">Organisations with substantive product and service challenges</Heading>
             </div>
-            <SecondaryCta location="home_experience" />
+            <div className="flex shrink-0 flex-col"><SecondaryCta location="home_who" /></div>
           </div>
-          <div className="grid gap-10 md:grid-cols-3">
-            {featured.map((c) => <CaseStudySummary key={c.id} study={c} />)}
-          </div>
-        </Container>
-      </Section>
-
-      {/* 5. Who it's for */}
-      <Section id="who" page={PAGE} className="border-t border-[#E5E5E5]">
-        <Container className="grid gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionLabel number="04">Who I work with</SectionLabel>
-            <Heading className="text-3xl leading-tight sm:text-4xl">Organisations with substantive product and service challenges</Heading>
-          </div>
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
-            <div>
-              <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Organisations</h3>
-              <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
-                {audience.organisations.map((o) => <li key={o} className="border-l-2 border-[#E5E5E5] pl-4">{o}</li>)}
-              </ul>
-            </div>
-            <div>
-              <h3 className="mb-4 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Usually with</h3>
-              <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
-                {audience.roles.map((r) => <li key={r} className="border-l-2 border-[#E5E5E5] pl-4">{r}</li>)}
-              </ul>
-            </div>
-            <div className="border-t border-[#E5E5E5] pt-8 sm:col-span-2">
-              <h3 className="mb-4 font-manrope font-bold text-[#1A1A1A]">Probably not the right fit if you need</h3>
-              <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
-                {audience.notFit.map((n) => (
-                  <li key={n} className="flex gap-3">
-                    <X className="mt-1 h-4 w-4 shrink-0 text-[#6B6B6B]" aria-hidden="true" />
-                    {n}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Subgrid keeps the headings, texts and examples level across the three columns. */}
+          <ul className="grid gap-x-10 gap-y-12 md:grid-cols-3 md:grid-rows-[auto_auto_auto] md:gap-y-0">
+            {audience.groups.map((g) => {
+              const study = caseStudies.find((c) => c.id === g.example)!;
+              return (
+                <li key={g.name} className="border-t border-[#1A1A1A] pt-6 md:row-span-3 md:grid md:grid-rows-subgrid">
+                  <Heading as="h3" className="mb-4 text-2xl leading-snug">{g.name}</Heading>
+                  <div className="mb-8 font-manrope leading-relaxed text-[#404040]">
+                    <p>{g.text}</p>
+                    <p className="mt-3 text-sm text-[#525252]">Usually with {g.roles}</p>
+                  </div>
+                  <div className="flex flex-col rounded-lg bg-[#FAFAF7] p-6">
+                    <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">Example of work</p>
+                    <p className="font-manrope font-semibold leading-snug text-[#1A1A1A]">{study.title}</p>
+                    {study.role && <p className="mt-2 font-manrope text-sm leading-relaxed text-[#525252]">{study.role}</p>}
+                    <Link to={`/work#${study.id}`} aria-label={`Read the case: ${study.title}`} className="mt-auto inline-flex items-center gap-2 self-start pt-5 font-manrope font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action">
+                      Read the case <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-14 border-t border-[#E5E5E5] pt-8">
+            <h3 className="mb-5 font-manrope font-bold text-[#1A1A1A]">Probably not the right fit if you need</h3>
+            <ul className="grid gap-x-10 gap-y-3 font-manrope leading-relaxed text-[#404040] md:grid-cols-3">
+              {audience.notFit.map((n) => (
+                <li key={n} className="flex gap-3">
+                  <X className="mt-1 h-4 w-4 shrink-0 text-[#6B6B6B]" aria-hidden="true" />
+                  {n}
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </Section>
