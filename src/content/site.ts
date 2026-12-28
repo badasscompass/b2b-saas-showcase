@@ -286,6 +286,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
     approach: "Developed a framework for community activation underlying existing services and tailored around the organisation's education and research pillars. Defined messaging, workflows and service designs for an early kick-off.",
     outcome: "A four-year operational and strategic trajectory, with key services, messaging and digital tools ready for the launch phase.",
+    image: {
+      src: "/work/think-do-tank.webp",
+      alt: "Prototype page in Croatian with theme cards for teachers: one active theme on continuous support, the next on recognition of digital work, each with a guiding question and expected result.",
+      caption: "Theme cards from the prototype, in Croatian",
+    },
   },
   {
     id: "aviation-operations",
@@ -362,6 +367,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The team lacked a shared definition of the product, its users and its scope.",
     approach: "Developed the product vision, mission and value proposition with the team, researched the competitive landscape and refined scope against the chosen positioning.",
     outcome: "A shared product definition and pitch used both internally and in external conversations.",
+    image: {
+      src: "/work/content-platform.webp",
+      alt: "Product website headline: Document Management and Metadata Storage Backend, with a Try it out button.",
+      caption: "Product website headline, name removed",
+    },
   },
   {
     id: "founder-advisory",
