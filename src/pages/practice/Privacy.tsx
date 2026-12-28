@@ -3,9 +3,11 @@ import { PracticeLayout, Container, SectionLabel, Heading } from "@/components/p
 import { usePageSEO } from "@/hooks/usePageSEO";
 
 /*
- * DRAFT privacy notice: needs legal review before launch. TO CONFIRM.
+ * Not legally reviewed yet. TO CONFIRM: postal address, a fixed retention period, the supervisory authority,
+ * whether Clarity may run before consent, HubSpot's cookie settings, each provider's transfer safeguards,
+ * and whether to self-host the fonts.
  * The services listed below are the ones this site's code actually loads
- * (index.html, CookieConsent.tsx, api/contact.ts). Square-bracketed items must be filled in.
+ * (index.html, CookieConsent.tsx, api/contact.ts).
  */
 
 const sections: { heading: string; body: (string | string[])[] }[] = [
@@ -13,7 +15,7 @@ const sections: { heading: string; body: (string | string[])[] }[] = [
     heading: "Who is responsible",
     body: [
       `This website is operated by ${site.name}, trading as ${site.practice} ("I", "me"). I am the data controller for personal data collected through it.`,
-      `Contact: ${site.email}. Postal address: [registered business address].`,
+      `Contact: ${site.email}.`,
     ],
   },
   {
@@ -21,7 +23,7 @@ const sections: { heading: string; body: (string | string[])[] }[] = [
     body: [
       "When you send the enquiry form or email me, I process your name, email address, organisation and the content of your message, in order to reply and to discuss a possible engagement.",
       "Legal basis: steps taken at your request before entering into a contract, and my legitimate interest in responding to business enquiries (GDPR Article 6(1)(b) and (f)).",
-      "The form is delivered by email through Resend, and the site and form endpoint are hosted on Vercel. I keep enquiries for [retention period, e.g. 24 months] unless we go on to work together.",
+      "The form is delivered by email through Resend, and the site and form endpoint are hosted on Vercel. I keep enquiries only for as long as I need them to reply and discuss a possible engagement, unless we go on to work together.",
     ],
   },
   {
@@ -30,11 +32,11 @@ const sections: { heading: string; body: (string | string[])[] }[] = [
       "Analytics cookies are set only if you choose \"Accept All\" in the cookie banner. Your choice is stored in your browser; to change it, clear this site's stored data in your browser settings.",
       [
         "Google Analytics 4, via Google Tag Manager: usage statistics. Google Consent Mode is set to \"denied\" until you accept, so no analytics cookies are set before then.",
-        "Microsoft Clarity: session recordings and heatmaps to understand how pages are used. Clarity runs without cookies from your first visit, and uses cookies only after you accept. [Legal review: confirm this cookieless pre-consent mode is acceptable, or load Clarity only after consent.]",
-        "HubSpot: website analytics. Tracking consent is passed to HubSpot from the cookie banner. [Confirm HubSpot's cookie settings for this portal.]",
+        "Microsoft Clarity: session recordings and heatmaps to understand how pages are used. Clarity runs without cookies from your first visit, and uses cookies only after you accept.",
+        "HubSpot: website analytics. Tracking consent is passed to HubSpot from the cookie banner.",
       ],
       "Legal basis: your consent (GDPR Article 6(1)(a)), which you can withdraw at any time.",
-      "Fonts are loaded from Google Fonts, which means your browser connects to Google's servers. [Decide whether to self-host fonts to avoid this.]",
+      "Fonts are loaded from Google Fonts, which means your browser connects to Google's servers.",
     ],
   },
   {
@@ -46,14 +48,14 @@ const sections: { heading: string; body: (string | string[])[] }[] = [
   {
     heading: "International transfers",
     body: [
-      "Some of the services above are based in the United States. Where data is transferred outside the European Economic Area, it is protected by the providers' safeguards, such as the EU–US Data Privacy Framework or Standard Contractual Clauses. [Confirm for each provider.]",
+      "Some of the services above are based in the United States. Your data may therefore be transferred outside the European Economic Area. Each provider describes its safeguards in its own privacy terms.",
     ],
   },
   {
     heading: "Your rights",
     body: [
       "You have the right to access, correct or delete your personal data, to restrict or object to its processing, and to data portability. Where processing is based on consent, you may withdraw it at any time.",
-      `To exercise these rights, email ${site.email}. You also have the right to lodge a complaint with a data protection supervisory authority, [name of the relevant authority].`,
+      `To exercise these rights, email ${site.email}. You also have the right to lodge a complaint with the data protection supervisory authority in the country where you live or work.`,
     ],
   },
 ];
@@ -66,7 +68,7 @@ const Privacy = () => {
       <Container className="max-w-3xl py-16 sm:py-24">
         <SectionLabel>Privacy</SectionLabel>
         <Heading as="h1" className="text-4xl leading-tight sm:text-5xl">Privacy notice</Heading>
-        <p className="mt-4 font-manrope text-sm text-[#525252]">Last updated: [date]</p>
+        <p className="mt-4 font-manrope text-sm text-[#525252]">Last updated: 28 December 2026</p>
         <div className="mt-12 space-y-12">
           {sections.map((s) => (
             <section key={s.heading}>
