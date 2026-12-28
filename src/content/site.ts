@@ -147,7 +147,6 @@ export const services: Service[] = [
       "Product decision-making advice",
       "Identification of structural risks and dependencies",
     ],
-    // TO CONFIRM: formats and frequencies
     outcomes: [
       {
         name: "Strategic assessment",
