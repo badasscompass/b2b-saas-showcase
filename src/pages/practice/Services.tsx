@@ -8,7 +8,7 @@ import { usePageSEO } from "@/hooks/usePageSEO";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Service } from "@/content/site";
+import type { Deliverable, Service } from "@/content/site";
 import { NumberedTabs } from "@/components/practice/NumberedTabs";
 
 /* Sections alternate white / off-white; cards take the opposite tone so they stand out. */
@@ -17,13 +17,21 @@ const card = (i: number) => (i % 2 === 0 ? "bg-[#FAFAF7]" : "bg-white");
 const PAGE = "services";
 
 /* Activities and deliverables share this layout; only the marker differs. */
-const ListCard = ({ items, tone, marker }: { items: string[]; tone: string; marker: ReactNode }) => (
+const ListCard = ({ items, tone, marker }: { items: (string | Deliverable)[]; tone: string; marker: ReactNode }) => (
   <div className={`rounded-md border border-[#1A1A1A]/15 p-6 ${tone}`}>
     <ul className="space-y-3 font-manrope text-[#1A1A1A]">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3">
+        <li key={typeof item === "string" ? item : item.name} className={`flex items-start gap-3 ${typeof item === "string" ? "" : "border-t border-[#E5E5E5] pt-3 first:border-t-0 first:pt-0"}`}>
           <span className="mt-1 flex h-4 w-4 flex-shrink-0 items-center justify-center" aria-hidden="true">{marker}</span>
-          {item}
+          {typeof item === "string" ? item : (
+            <div className="grid flex-1 gap-1 sm:grid-cols-[1fr_11rem] sm:gap-6">
+              <div>
+                <p className="font-semibold">{item.name}</p>
+                <p className="mt-0.5 leading-relaxed text-[#404040]">{item.format}</p>
+              </div>
+              <p className="text-sm font-semibold leading-6 text-brand-action">{item.frequency}</p>
+            </div>
+          )}
         </li>
       ))}
     </ul>

@@ -41,6 +41,13 @@ export const nav = [
 
 export type ServiceId = "inception-design" | "development-enablement" | "advisory";
 
+/** A deliverable with what it looks like and how often it comes. */
+export interface Deliverable {
+  name: string;
+  format: string;
+  frequency: string;
+}
+
 export interface Service {
   id: ServiceId;
   number: string;
@@ -50,7 +57,7 @@ export interface Service {
   intro: string;
   problems: string[];
   activities: string[];
-  outcomes: string[];
+  outcomes: (string | Deliverable)[];
 }
 
 export const services: Service[] = [
@@ -140,11 +147,33 @@ export const services: Service[] = [
       "Product decision-making advice",
       "Identification of structural risks and dependencies",
     ],
+    // TO CONFIRM: formats and frequencies
     outcomes: [
-      "Strategic assessments",
-      "Recommendations",
-      "Decision frameworks",
-      "Advisory reports",
+      {
+        name: "Strategic assessment",
+        format: "Written report with findings, risks and options, and a call to go through it",
+        frequency: "Once, before a major decision",
+      },
+      {
+        name: "Recommendation memo",
+        format: "One to two pages with the options, the trade-offs and what I would do",
+        frequency: "Per decision",
+      },
+      {
+        name: "Decision framework",
+        format: "One-page set of criteria and priorities your team can reuse",
+        frequency: "Once, updated as priorities change",
+      },
+      {
+        name: "Advisory session",
+        format: "One-hour call on current product decisions, with written notes and next steps",
+        frequency: "Weekly or every two weeks",
+      },
+      {
+        name: "Advisory report",
+        format: "Short summary of decisions made, open risks and priorities for the month ahead",
+        frequency: "Monthly, with a retainer",
+      },
     ],
   },
 ];
