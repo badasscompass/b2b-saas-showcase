@@ -436,7 +436,7 @@ export const healthFaqs = [
 export const faqs = [
   {
     q: "How are engagements priced?",
-    a: "Engagements typically range from €2,500 to €8,000, depending on scope and complexity. After an initial conversation I send a quote: a fixed fee for defined work, or a monthly fee for ongoing advisory.",
+    a: "Engagements typically range from €2,500 to €8,000, depending on scope and complexity. After an initial conversation I send a quote: a fixed fee for defined work, or a monthly fee for ongoing advisory. Interim roles are quoted separately.",
   },
   {
     q: "We already have a product team or a delivery partner. Does this still help?",
