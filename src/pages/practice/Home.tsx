@@ -103,16 +103,29 @@ const Home = () => {
             </div>
             <div className="flex shrink-0 flex-col"><SecondaryCta location="home_who" /></div>
           </div>
-          {/* Subgrid keeps the headings, texts and examples level across the three columns. */}
-          <ul className="grid gap-x-10 gap-y-12 md:grid-cols-3 md:grid-rows-[auto_auto_auto] md:gap-y-0">
+          {/* Subgrid keeps the headings, texts, lists and examples level across the three columns. */}
+          <ul className="grid gap-x-10 gap-y-12 md:grid-cols-3 md:grid-rows-[auto_auto_auto_auto] md:gap-y-0">
             {audience.groups.map((g) => {
               const study = caseStudies.find((c) => c.id === g.example)!;
               return (
-                <li key={g.name} className="border-t border-[#1A1A1A] pt-6 md:row-span-3 md:grid md:grid-rows-subgrid">
+                <li key={g.name} className="border-t border-[#1A1A1A] pt-6 md:row-span-4 md:grid md:grid-rows-subgrid">
                   <Heading as="h3" className="mb-4 text-2xl leading-snug">{g.name}</Heading>
-                  <div className="mb-8 font-manrope leading-relaxed text-[#404040]">
+                  <div className="mb-6 font-manrope leading-relaxed text-[#404040]">
                     <p>{g.text}</p>
                     <p className="mt-3 text-sm text-[#525252]">Usually with {g.roles}</p>
+                  </div>
+                  <div className="mb-8 border-t border-[#E5E5E5] pt-6">
+                    <h4 className="mb-4 font-manrope font-bold text-[#1A1A1A]">Probably not the right fit if you need</h4>
+                    <ul className="space-y-3 font-manrope leading-relaxed text-[#404040]">
+                      {g.notFit.map((n) => (
+                        <li key={n} className="flex gap-3">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-brand-action" aria-hidden="true">
+                            <X className="h-3.5 w-3.5" strokeWidth={2.5} />
+                          </span>
+                          {n}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                   <div className="flex flex-col rounded-lg bg-[#FAFAF7] p-6">
                     <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">Example of work</p>
@@ -125,19 +138,6 @@ const Home = () => {
               );
             })}
           </ul>
-          <div className="mt-14 rounded-lg border border-[#E5E5E5] p-6 sm:p-8">
-            <Heading as="h3" className="mb-6 text-2xl leading-snug">Probably not the right fit if you need</Heading>
-            <ul className="grid gap-x-10 gap-y-5 font-manrope leading-relaxed text-[#1A1A1A] md:grid-cols-3">
-              {audience.notFit.map((n) => (
-                <li key={n} className="flex gap-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-brand-action" aria-hidden="true">
-                    <X className="h-4 w-4" strokeWidth={2.5} />
-                  </span>
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </div>
         </Container>
       </Section>
 

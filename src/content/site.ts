@@ -181,33 +181,42 @@ export const engagementFormats: EngagementFormat[] = [
   },
 ];
 
-/* "Who I work with" on the home page: three groups, each with an example from caseStudies below. */
+/* "Who I work with" on the home page: three groups, each with what is not a good fit and an example from caseStudies below. */
 export const audience = {
   groups: [
     {
       name: "Established organisations and product teams",
       text: "Developing new digital products or transforming existing services.",
       roles: "Chief Digital Officers and VPs of R&D or Product",
+      notFit: [
+        "Someone to confirm a decision that's already been made",
+        "A product owner only to keep an existing backlog moving",
+        "A large delivery team from a single supplier",
+      ],
       example: "aviation-operations",
     },
     {
       name: "Growth startups and scaleups",
       text: "Needing senior product expertise as the product takes shape or grows.",
       roles: "Founders and CEOs",
+      notFit: [
+        "Extra hands for delivery, without a say in product decisions",
+        "A development team to build the product for you",
+        "A pitch deck without work on the product behind it",
+      ],
       example: "proptech-regulation",
     },
     {
       name: "Digital hubs, research and public-interest organisations",
       text: "Needing a product advisor for innovation, research or mission-driven programmes.",
       roles: "Programme and Innovation Directors",
+      notFit: [
+        "Day-to-day running of your organisation's operations",
+        "Funding applications or grant reporting",
+        "Event organisation or general programme administration",
+      ],
       example: "nren-think-do-tank",
     },
-  ],
-  notFit: [
-    // Same order as the groups above, so each point sits under the group it suits.
-    "Someone to confirm a decision that's already been made",
-    "Extra hands for delivery, without a say in product decisions",
-    "Day-to-day running of your organisation's operations",
   ],
 };
 
