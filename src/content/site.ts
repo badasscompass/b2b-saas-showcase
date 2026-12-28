@@ -14,7 +14,7 @@ export const site = {
   // Homepage hero, top to bottom. Each headline question starts on its own line.
   headline: ["Going too fast, but not moving forward?", "Feeling stuck in the complexity of AI solutions?"],
   heroContext:
-    "AI-driven development has accelerated delivery but created other challenges: what to do with so much newly created output?",
+    "AI-driven development has accelerated delivery but introduced other challenges: what to do with so much newly created output?",
   heroLead:
     "Let's start by sorting your product challenges through a human-centric lens, with elementary principles that still hold.",
   /* The logo tagline, set lightly along the sides of the hero diagram. */
