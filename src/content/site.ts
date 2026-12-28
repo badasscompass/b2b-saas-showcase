@@ -315,6 +315,11 @@ export const caseStudies: CaseStudy[] = [
     challenge: "The platform was generic. It needed a differentiator that would give people a reason to choose it.",
     approach: "Retrofitted the existing platform to a popular contest format, expanding the user interface (UI) design and adding AI capabilities and a social platform layer.",
     outcome: "A differentiated proposition built around the contest format, supported by an expanded UI, AI capabilities and a social layer.",
+    image: {
+      src: "/work/music-streaming-contest.webp",
+      alt: "Artist page of a music streaming platform: a featured single with streams, likes and comments, and buttons to like, share and play.",
+      caption: "Social layer: following artists",
+    },
   },
   {
     id: "proptech-regulation",
