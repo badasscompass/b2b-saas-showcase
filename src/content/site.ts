@@ -62,7 +62,7 @@ export interface Service {
   outcomes: Deliverable[];
 }
 
-/* Shown under the deliverables. TO CONFIRM: wording */
+/* Shown under the deliverables of services that include prototypes. */
 export const deliverablesNote =
   "I use AI tools to create diagrams and prototypes early, so ideas can be seen and tested before they are built. I check and refine each one myself.";
 
@@ -90,7 +90,6 @@ export const services: Service[] = [
       "Functional and capability definition",
       "Requirements and development roadmaps",
     ],
-    // TO CONFIRM: formats and timing
     outcomes: [
       {
         name: "Product concept",
@@ -160,7 +159,6 @@ export const services: Service[] = [
       "Validation criteria and acceptance frameworks",
       "Product development approach and recommendations",
     ],
-    // TO CONFIRM: formats and timing
     outcomes: [
       {
         name: "Solution outline",
