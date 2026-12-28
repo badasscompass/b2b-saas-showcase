@@ -176,7 +176,7 @@ ${services.map((s) => `- [${s.name}](${pageUrl("/services")}#${s.id}): ${s.summa
 
 ## Selected work
 
-${caseStudies.map((c) => `- [${c.title}](${pageUrl("/work")}#${c.id}) (${c.domain}, ${c.year}): ${c.role ? `${c.role}. ` : ""}${c.outcome}`).join("\n")}
+${caseStudies.map((c) => `- [${c.title}](${pageUrl("/work")}#${c.id}) (${c.domain}, ${c.year}${c.country ? `, client in ${c.country}` : ""}): ${c.role ? `${c.role}. ` : ""}${c.outcome}`).join("\n")}
 
 ## Common questions
 

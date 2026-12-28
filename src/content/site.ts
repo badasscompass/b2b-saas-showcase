@@ -367,6 +367,8 @@ export interface CaseStudy {
   /** A year, or several for a repeat collaboration, e.g. "2024, 2025". */
   year: number | string;
   duration?: string;
+  /** Where the client is based. */
+  country?: string;
   /** Shown under the title when the role itself says something, e.g. an interim leadership position. */
   role?: string;
   services: ServiceId[];
@@ -389,6 +391,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "National research and education network",
     year: 2026,
     duration: "3 months",
+    country: "Croatia",
     services: ["development-enablement", "inception-design"],
     context: "A national research and education network (NREN) set out to create a think-do tank as part of the digital transformation of education.",
     challenge: "The think-do tank had to be productised as a service within the organisation's existing boundaries, rather than set up as a separate entity.",
@@ -406,6 +409,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "Aviation operations software",
     year: 2026,
     duration: "3 months",
+    country: "Portugal",
     services: ["inception-design", "advisory"],
     context: "A B2B software company building a platform for airline irregular-operations (IROPS) management was extending its product for an airline pilot.",
     challenge: "Technical and domain assumptions hadn't been tested with airline stakeholders, and operations teams needed workflows that held up under real disruption.",
@@ -423,6 +427,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "Music streaming",
     year: 2026,
     duration: "1 month",
+    country: "Croatia",
     services: ["inception-design"],
     context: "A solo founder had built a music streaming platform with a strong focus on technical execution and less on its value proposition.",
     challenge: "The platform was generic. It needed a differentiator that would give people a reason to choose it.",
@@ -440,6 +445,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "PropTech, residential community and facility management",
     year: 2025,
     duration: "5 months",
+    country: "Slovenia",
     role: "Interim Head of Product during investment round preparation",
     services: ["inception-design", "advisory"],
     context: "A bootstrapped Central and Eastern European platform for multi-owner residential communities had unclear direction, onboarding friction and stalled momentum.",
@@ -458,6 +464,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "B2B travel technology",
     year: 2025,
     duration: "1 month",
+    country: "Portugal",
     services: ["development-enablement"],
     context: "A remote development team was absorbed in legacy refactoring, with no agreed processes and asynchronous bottlenecks slowing every release.",
     challenge: "Restore a working delivery rhythm without pausing development.",
@@ -492,6 +499,7 @@ export const caseStudies: CaseStudy[] = [
     domain: "AI developer tools",
     year: "2024, 2025",
     duration: "3 months",
+    country: "Spain",
     services: ["advisory"],
     context: "A solo founder had an unstable beta and unclear direction, while the AI developer-tool market was changing quickly.",
     challenge: "Decide what to fix, what to drop and where the product's edge lay.",
@@ -503,12 +511,14 @@ export const caseStudies: CaseStudy[] = [
       caption: "Code editor and task board (branding anonymised)",
     },
   },
-  // TO CONFIRM: outcome and service tag; duration still to be added
+  // TO CONFIRM: outcome and service tag
   {
     id: "banking-cx-research",
     title: "Comparing customer experience across Croatia's five largest banks",
     domain: "Banking, customer experience (CX) research",
     year: 2024,
+    duration: "1 month",
+    country: "Poland",
     services: ["advisory"],
     context: "A client wanted to understand the customer experience at the five largest banks in Croatia, both in person and in their digital products.",
     challenge: "Branch visits and apps are very different experiences, yet the findings had to be comparable from bank to bank.",
