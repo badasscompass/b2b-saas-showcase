@@ -54,7 +54,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "/work": {
     title: `Product Case Studies: Selected Work | ${site.name}`,
     description:
-      "Product case studies from aviation, PropTech, music streaming, education and AI developer tools: context, challenge, approach and outcome for each.",
+      "Product case studies from aviation, PropTech, banking, music streaming, education and AI developer tools: context, challenge, approach and outcome for each.",
     type: "website",
     graph: [
       {

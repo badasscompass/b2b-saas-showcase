@@ -503,6 +503,18 @@ export const caseStudies: CaseStudy[] = [
       caption: "Code editor and task board (branding anonymised)",
     },
   },
+  // TO CONFIRM: outcome and service tag; duration still to be added
+  {
+    id: "banking-cx-research",
+    title: "Comparing customer experience across Croatia's five largest banks",
+    domain: "Banking, customer experience (CX) research",
+    year: 2024,
+    services: ["advisory"],
+    context: "A client wanted to understand the customer experience at the five largest banks in Croatia, both in person and in their digital products.",
+    challenge: "Branch visits and apps are very different experiences, yet the findings had to be comparable from bank to bank.",
+    approach: "Visited branches as a mystery shopper to experience the service first-hand, and evaluated how business users are onboarded to each bank's mobile and desktop apps.",
+    outcome: "A comparable view of the five banks, covering in-branch service and digital onboarding for business users.",
+  },
 ];
 
 export const about = {
