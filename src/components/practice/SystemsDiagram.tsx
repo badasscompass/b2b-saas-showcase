@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { diagram, site, type DiagramKey } from "@/content/site";
+import { HolidayOverlay } from "@/components/practice/HolidayOverlay";
 
 /**
  * Hero diagram: product at the centre of strategy, organisation and technology.
@@ -88,6 +89,7 @@ export const SystemsDiagram = ({ className = "" }: { className?: string }) => {
             style={{ left: `${(h.x / W) * 100}%`, top: `${(h.y / H) * 100}%`, width: `${(h.w / W) * 100}%`, height: `${(h.h / H) * 100}%` }}
           />
         ))}
+        <HolidayOverlay />
       </div>
       {/* Fixed height, so the page doesn't move as the text changes. */}
       <p aria-live="polite" className="mx-auto mt-6 min-h-[4.5rem] max-w-sm text-center font-manrope text-sm leading-relaxed text-[#404040]">
