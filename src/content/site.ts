@@ -570,9 +570,10 @@ export const about = {
     "UX for B2B SaaS products",
     "Product growth and user onboarding",
   ],
+  /* Add a link with { before, link, to, after }. */
   credentials: [
     "Speaker at Product World Europe and Ladies of New Business: Product edition",
-    "Passion project: Kindline, an urban animal rescue app",
+    { before: "Passion project: ", link: "Kindline", to: "https://kindline.netlify.app", after: ", an urban animal rescue app" },
     "Writes on product practice on Substack",
   ],
 };

@@ -108,7 +108,17 @@ const About = () => {
           <div>
             <h2 className="mb-5 font-manrope text-sm font-bold uppercase tracking-[0.12em] text-[#525252]">Speaking, writing and projects</h2>
             <ul className="space-y-3 font-manrope text-lg text-[#404040]">
-              {about.credentials.map((c) => <li key={c} className="border-l-2 border-[#E5E5E5] pl-4">{c}</li>)}
+              {about.credentials.map((c) => (
+                <li key={typeof c === "string" ? c : c.link} className="border-l-2 border-[#E5E5E5] pl-4">
+                  {typeof c === "string" ? c : (
+                    <>
+                      {c.before}
+                      <a href={c.to} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1A1A1A] underline decoration-[#F4A42C] decoration-2 underline-offset-4 hover:text-brand-action">{c.link}</a>
+                      {c.after}
+                    </>
+                  )}
+                </li>
+              ))}
             </ul>
             <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
           </div>
