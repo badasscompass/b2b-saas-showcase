@@ -574,7 +574,7 @@ export const about = {
   credentials: [
     "Speaker at Product World Europe and Ladies of New Business: Product edition",
     { before: "Passion project: ", link: "KindLine", to: "https://kindline.netlify.app", after: ", an urban animal rescue app" },
-    "Writes on product practice on Substack",
+    { before: "Writes on product practice on ", link: "Substack", to: site.writing, after: "" },
   ],
 };
 

@@ -120,7 +120,6 @@ const About = () => {
                 </li>
               ))}
             </ul>
-            <a href={site.writing} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-manrope font-semibold underline decoration-[#F4A42C] decoration-2 underline-offset-4">Read my writing on Substack</a>
           </div>
         </Container>
       </Section>
