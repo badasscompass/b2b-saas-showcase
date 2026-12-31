@@ -573,7 +573,7 @@ export const about = {
   /* Add a link with { before, link, to, after }. */
   credentials: [
     "Speaker at Product World Europe and Ladies of New Business: Product edition",
-    { before: "Passion project: ", link: "Kindline", to: "https://kindline.netlify.app", after: ", an urban animal rescue app" },
+    { before: "Passion project: ", link: "KindLine", to: "https://kindline.netlify.app", after: ", an urban animal rescue app" },
     "Writes on product practice on Substack",
   ],
 };
